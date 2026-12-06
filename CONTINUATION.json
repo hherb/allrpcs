@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-10",
+  "updated": "2026-12-06",
   "timezone": "Australia/Sydney",
   "authority_order": [
     "Current direct owner instruction",
@@ -2413,11 +2413,12 @@
     "reopening_id": "owner-playability-continuation-2026-11-10",
     "authority_status": "owner_requested_playable_continuation_2026-11-10",
     "roadmap_item": "- [ ] Make the ending screen safe to navigate and return to title (#458).",
-    "missing_deliverable": "The ending screen has no isolated focus route or guard against Space bringing dialogue above it. Return to title and restoration after an ending need coverage in ordinary Main.",
-    "instructions": "Implemented and verified on codex/ending-screen-458. The ending contains keyboard focus, keeps Space holds out of dialogue, and guards the save buttons. Return to title reloads Main and Enter on Continue restores the pre-loss save. The Main-hosted regression also covers an in-session restore. Solution format/build, 6,188 tests and nine affected Godot launches passed. The older controls qualification runs against its frozen snapshot and still expects 29 rows when invoked against current Main (30). Remaining: review the ending-screen PR.",
+    "missing_deliverable": "Final review/publication of the ending-screen correction and an accurate CI handoff; implementation and local checks are complete, while acceptance/merge remain with the owner.",
+    "instructions": "PR #495 implements ending focus containment, held-Space isolation, save-button guards, real Return to title and Continue plus in-session restoration. Review on 2026-12-06 reproduced fourteen regressions caused by treating customization as the title in TogglesAllowed; the corrected guard blocks StartPanel and the ending while preserving existing customization/map/journal overlap. Solution format/build, all 6,188 tests through the installed in-process xUnit runner, twenty modal cases and nine focused ending/title/save/customization/Space launches pass. See docs/superpowers/evidence/2026-12-06-ending-screen-458-review.md. The original hosted smoke job also has a separate native sickhouse shutdown failure; automatic review blocked creating its follow-up issue. Preserve the local follow-up and do not rewrite frozen art validators or broaden retries. The reviewed correction is being published into the existing PR using the connected GitHub API because local Git writes are denied. On resumption, check PR #495 before repeating work: local HEAD remains fb1f741d. Leave acceptance/merge with the owner and keep all deferred work deferred.",
     "completion_condition": "A Main-hosted smoke check exercises the ending input boundary, Return to title and in-session restoration. The affected checks pass and the review branch is published.",
     "outputs": [
-      "game/SliceEndScreenSmokeCheck.cs"
+      "game/SliceEndScreenSmokeCheck.cs",
+      "docs/superpowers/evidence/2026-12-06-ending-screen-458-review.md"
     ],
     "boundary": "The separate #458 ending interaction follow-up, including the Enter conflict on the reloaded title. Disease progression, outcomes, save format, artwork and the owner playthrough requirement stay as before."
   },

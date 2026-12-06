@@ -27,10 +27,11 @@ public partial class ControlInputContext : Node
     /// <summary>Standalone predecessor scenes without this new owner retain their exact routing.</summary>
     public static bool WorldAllowed(Node owner) => Current is null || !GodotObject.IsInstanceValid(Current)
         || !Current.IsInsideTree() || Current.GetTree() != owner.GetTree() || !Current.Blocked;
-    /// <summary>Views can toggle themselves unless Controls, launch or the ending screen owns navigation.</summary>
+    /// <summary>Views can toggle themselves unless Controls, the title or the ending owns navigation.</summary>
     public static bool TogglesAllowed(Node owner) => Current is null || Current.GetTree() != owner.GetTree()
         || (Current.GetNodeOrNull<ControlSettingsPanel>("../ControlSettingsPanel")?.Visible != true
-            && !LaunchChoiceOpenFor(Current)
+            // Customization may overlap reading views; keep their existing open/close routes usable.
+            && Current.GetNodeOrNull<Control>("../SeekerCustomizationOverlay/StartPanel")?.Visible != true
             && !SliceEndPanelController.IsOpenFor(Current));
     /// <summary>Releases only the approved gameplay action states, leaving text/GUI actions untouched.</summary>
     public static void ReleaseOwnedActions()
