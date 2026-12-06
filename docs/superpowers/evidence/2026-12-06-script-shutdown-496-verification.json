@@ -3,7 +3,7 @@
   "date": "2026-12-06",
   "timezone": "Australia/Sydney",
   "scope_id": "script-shutdown-496",
-  "status": "local_checks_passed_hosted_ci_pending",
+  "status": "implemented_verified_published_owner_review_pending",
   "authority": "docs/superpowers/evidence/2026-12-06-script-shutdown-496-authority.json",
   "implementation": {
     "mechanism": "The wrapper sets ALLRPCS_CHECK_SHUTDOWN_GUARD=1 per launch. In a debug engine, CheckDeadline retains its existing shutdown finalizer/no-GC protection when opted in, independently of whether a positive frame deadline exists. Only a positive deadline enables _Process.",
@@ -124,12 +124,52 @@
     "full_root_quality": "Not repeated between phase exits under the recorded code-health D2 evidence regime; format/build/test and affected launches ran."
   },
   "hosted_ci": {
-    "status": "pending_publication"
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 47601782116,
+    "url": "https://github.com/hherb/allrpcs/actions/runs/47601782116",
+    "head_sha": "a8381c4df80ef891a48c81b957f9b959e09f198b",
+    "runner": "ubuntu-24.04",
+    "godot": "4.6.3.stable.mono.official.7d41c59c4",
+    "jobs": [
+      {
+        "id": 145931410482,
+        "name": "Unsigned development build (Linux x64)",
+        "conclusion": "success"
+      },
+      {
+        "id": 145931410696,
+        "name": "Pure C# quality and tests",
+        "conclusion": "success"
+      },
+      {
+        "id": 145931410759,
+        "name": "Python tooling and workflow lint",
+        "conclusion": "success"
+      },
+      {
+        "id": 145931410761,
+        "name": "Headless Godot smoke",
+        "conclusion": "success"
+      }
+    ],
+    "godot_smoke": {
+      "passed": 378,
+      "failed": 0,
+      "quarantined": 3,
+      "harness_assertions": 55,
+      "lifecycle_modes": 6,
+      "sickhouse": "Approved check passed and the process exited cleanly.",
+      "native_fatal_signature_found": false,
+      "mutex_retries": 0
+    }
   },
   "limits": [
     "The original hosted Linux crash is intermittent; passing repetition alone is not proof of a complete fix. The new probe directly verifies the formerly missing lifecycle protection.",
     "Some unchanged native checks still log engine resource-leak warnings; no broad leak-free claim is made.",
     "Accepted art, historical evidence, validators and retry policy remain unchanged.",
     "Owner review/merge and deferred playthrough/physical qualifications are separate."
-  ]
+  ],
+  "pull_request": "https://github.com/hherb/allrpcs/pull/498",
+  "evidence_reuse": "The final evidence-only commit preserves all five tested product/harness fingerprints. Reuse the successful code-commit CI; skip duplicate hosted execution for prose-only maintenance."
 }

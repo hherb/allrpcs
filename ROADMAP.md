@@ -110,9 +110,10 @@ packaging, and accessibility claims remain limited to their recorded evidence.
   378 Godot passes, zero failures and three existing quarantines
   (`docs/superpowers/evidence/2026-12-06-ending-screen-458-closure.json`).
 - [ ] Fix native shutdown failures after no-deadline script smoke checks pass (#496).
-  The owner-approved guard and lifecycle probes are implemented. Format/build, 6,188 tests,
-  55 harness assertions and 25 script launches pass locally. Hosted Linux CI and review
-  publication are in progress (`docs/superpowers/evidence/2026-12-06-script-shutdown-496-verification.json`).
+  Implemented and published as PR #498. Format/build, 6,188 tests, 55 harness assertions
+  and 25 script launches pass locally. Hosted Linux CI passes all four jobs (378 Godot
+  passes, zero failures, three existing quarantines). Owner review/merge remains outstanding
+  (`docs/superpowers/evidence/2026-12-06-script-shutdown-496-verification.json`).
 - [ ] Phase 5: game/ is organised by feature and Temporary* scaffolding is resolved.
 - [x] Smoke checks that reload Main stop logging "Handle is not initialized" (#486).
 - [x] Smoke launches stop aborting at .NET shutdown after a passing check (#476).

@@ -55,3 +55,7 @@ if needed. Any broader gameplay fix or changed failure policy requires a differe
 
 The owner approved implementation of this exact scope.
 The fresh-profile Ollama playthrough, physical sessions and accepted art remain deferred.
+
+Implementation is complete in [PR #498](https://github.com/hherb/allrpcs/pull/498);
+local and hosted Linux results are recorded in the [verification](../evidence/2026-12-06-script-shutdown-496-verification.json).
+Owner review/merge remains outstanding. No further implementation-scope decision is pending.
