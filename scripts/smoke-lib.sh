@@ -9,6 +9,8 @@
 # must be a decimal integer from 1 to 1073741793 without leading zeros, so the shell and
 # CheckDeadline (which parses an Int32) agree on it and the backstop still fits Godot's Int32
 # --quit-after (2 * 1073741793 + 60 = 2147483646); anything else returns 2.
+# Every launch also receives ALLRPCS_CHECK_SHUTDOWN_GUARD=1, retaining the autoload's debug-only
+# shutdown protection even for "-" launches, without adding a timer or changing script arguments.
 #
 # Per-launch environment assignments go after the deadline and are applied with env(1), so
 # they reach only that launch. (A "NAME=VALUE run_check ..." prefix would persist in the
@@ -34,6 +36,7 @@
 # Without the variable a counted failure is returned at once, so "set -e" callers stop there.
 
 unset ALLRPCS_CHECK_DEADLINE_FRAMES
+unset ALLRPCS_CHECK_SHUTDOWN_GUARD
 
 smoke_exception_pattern='^(ERROR: [A-Za-z_][A-Za-z0-9_.]*Exception: |SCRIPT ERROR: )'
 smoke_exception_status=3
@@ -132,9 +135,9 @@ smoke_launch()
 {
     smoke_launch_status=0
     if [ "$smoke_deadline" = - ]; then
-        env "$@" 2>&1 || smoke_launch_status=$?
+        env ALLRPCS_CHECK_SHUTDOWN_GUARD=1 "$@" 2>&1 || smoke_launch_status=$?
     else
-        env ALLRPCS_CHECK_DEADLINE_FRAMES="$smoke_deadline" "$@" \
+        env ALLRPCS_CHECK_SHUTDOWN_GUARD=1 ALLRPCS_CHECK_DEADLINE_FRAMES="$smoke_deadline" "$@" \
             --quit-after $((2 * smoke_deadline + 60)) 2>&1 || smoke_launch_status=$?
     fi
     echo "$smoke_launch_status" >"$smoke_status_file"

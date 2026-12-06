@@ -6,12 +6,14 @@ namespace Allrpcs.Game;
 
 /// <summary>
 /// Autoload that ends a smoke launch with exit code 124 when it outlives its frame budget.
-/// It frees itself (and is therefore inert in production) unless this is a debug build and
-/// <c>ALLRPCS_CHECK_DEADLINE_FRAMES</c> holds a positive integer; scripts/smoke-lib.sh sets it.
+/// In debug builds, a positive <c>ALLRPCS_CHECK_DEADLINE_FRAMES</c> enables the deadline and
+/// shutdown protection; <c>ALLRPCS_CHECK_SHUTDOWN_GUARD=1</c> enables protection alone.
+/// scripts/smoke-lib.sh sets these per launch. Otherwise the autoload frees itself.
 /// </summary>
 public sealed partial class CheckDeadline : Node
 {
     public const string EnvironmentVariable = "ALLRPCS_CHECK_DEADLINE_FRAMES";
+    public const string ShutdownEnvironmentVariable = "ALLRPCS_CHECK_SHUTDOWN_GUARD";
     public const int ExitCode = 124;
 
     // Teardown allocates far less; exceeding it only ends the region early.
@@ -23,21 +25,23 @@ public sealed partial class CheckDeadline : Node
 
     public override void _Ready()
     {
-        if (!OS.IsDebugBuild()
-            || !int.TryParse(
+        bool hasDeadline = OS.IsDebugBuild()
+            && int.TryParse(
                 System.Environment.GetEnvironmentVariable(EnvironmentVariable),
                 NumberStyles.None,
                 CultureInfo.InvariantCulture,
                 out deadlineFrames)
-            || deadlineFrames <= 0)
+            && deadlineFrames > 0;
+        armed = OS.IsDebugBuild() && (hasDeadline
+            || System.Environment.GetEnvironmentVariable(ShutdownEnvironmentVariable) == "1");
+        SetProcess(hasDeadline);
+        if (!armed)
         {
-            SetProcess(false);
             QueueFree();
             return;
         }
 
         ProcessMode = ProcessModeEnum.Always;
-        armed = true;
     }
 
     public override void _ExitTree()
@@ -45,7 +49,8 @@ public sealed partial class CheckDeadline : Node
         // An armed autoload leaves the tree only at shutdown, after the scene. A GC during the
         // native teardown that follows can collect engine-resource wrappers before Godot's
         // shutdown disposal reaches them; their late finalizers then hit the debug CRASH_COND in
-        // csharp_script.cpp (exit 134, #476). Drain finalizers and hold collections off instead.
+        // csharp_script.cpp (exit 134, #476/#496). Script checks opt in without a frame deadline.
+        // Drain finalizers and hold collections off instead.
         if (armed && GC.TryStartNoGCRegion(NoGCRegionBytes))
         {
             GC.WaitForPendingFinalizers();

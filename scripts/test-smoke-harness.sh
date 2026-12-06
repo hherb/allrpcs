@@ -51,6 +51,37 @@ expect 'throwing probe fails through the exception pattern' "$smoke_exception_st
 expect 'async-throwing probe fails through the exception pattern' "$smoke_exception_status" \
     "$(launch_status 30 godot --headless --path "$repository_root/game" res://SmokeHarnessAsyncThrowProbe.tscn)"
 
+# Require the marker after CheckDeadline has exited (or the inert observer has exited). A
+# --quit-after backstop alone must not turn a stalled or partially executed probe into a pass.
+shutdown_probe_result()
+{
+    probe_status=0
+    probe_output=$("$@" 2>&1) || probe_status=$?
+    probe_marker=$(printf '%s\n' "$probe_output" | sed -n '/^PASS: smoke shutdown probe: /p')
+    printf '%s/%s\n' "$probe_status" "$probe_marker"
+}
+
+expect 'no-deadline script retains protection through shutdown' '0/PASS: smoke shutdown probe: guarded' \
+    "$(shutdown_probe_result run_check - ALLRPCS_SMOKE_SHUTDOWN_PROBE=guarded \
+        godot --headless --path "$repository_root/game" --script "$script_dir/check-smoke-shutdown.gd" --quit-after 120)"
+expect 'numeric deadline retains protection and processing' '0/PASS: smoke shutdown probe: deadline' \
+    "$(shutdown_probe_result run_check 30 ALLRPCS_SMOKE_SHUTDOWN_PROBE=deadline \
+        godot --headless --path "$repository_root/game" --script "$script_dir/check-smoke-shutdown.gd")"
+expect 'ordinary launch without opt-in stays inert' '0/PASS: smoke shutdown probe: inert' \
+    "$(shutdown_probe_result env ALLRPCS_SMOKE_SHUTDOWN_PROBE=inert ALLRPCS_CHECK_SHUTDOWN_GUARD= \
+        godot --headless --path "$repository_root/game" --script "$script_dir/check-smoke-shutdown.gd" --quit-after 120)"
+expect 'legacy numeric deadline still protects without new opt-in' '0/PASS: smoke shutdown probe: deadline' \
+    "$(shutdown_probe_result env ALLRPCS_SMOKE_SHUTDOWN_PROBE=deadline ALLRPCS_CHECK_SHUTDOWN_GUARD= \
+        ALLRPCS_CHECK_DEADLINE_FRAMES=30 godot --headless --path "$repository_root/game" \
+        --script "$script_dir/check-smoke-shutdown.gd" --quit-after 120)"
+expect 'invalid deadline with explicit guard has no frame timer' '0/PASS: smoke shutdown probe: guarded' \
+    "$(shutdown_probe_result run_check - ALLRPCS_SMOKE_SHUTDOWN_PROBE=guarded ALLRPCS_CHECK_DEADLINE_FRAMES=invalid \
+        godot --headless --path "$repository_root/game" --script "$script_dir/check-smoke-shutdown.gd" --quit-after 120)"
+expect 'non-opt-in value with invalid deadline stays inert' '0/PASS: smoke shutdown probe: inert' \
+    "$(shutdown_probe_result env ALLRPCS_SMOKE_SHUTDOWN_PROBE=inert ALLRPCS_CHECK_SHUTDOWN_GUARD=0 \
+        ALLRPCS_CHECK_DEADLINE_FRAMES=invalid godot --headless --path "$repository_root/game" \
+        --script "$script_dir/check-smoke-shutdown.gd" --quit-after 120)"
+
 # Simulated native shutdown aborts: a fake godot on PATH counts its launches and replays a
 # scripted exit code and output per attempt.
 shim_dir=$(mktemp -d)
@@ -62,6 +93,7 @@ echo "$count" >"$SHIM_COUNT"
 eval "output=\${SHIM_OUTPUT_$count-}; code=\${SHIM_CODE_$count-0}"
 printf '%s\n' "Godot Engine v4.6.3.stable.mono.official" "$output"
 echo "leak probe: ${ALLRPCS_SMOKE_HARNESS_LEAK_CHECK-unset}" >"$SHIM_COUNT.env"
+printf '%s/%s\n' "${ALLRPCS_CHECK_SHUTDOWN_GUARD-unset}" "${ALLRPCS_CHECK_DEADLINE_FRAMES-unset}" >"$SHIM_COUNT.guard"
 echo "$*" >"$SHIM_COUNT.args"
 exit "$code"
 SHIM
@@ -87,6 +119,9 @@ mutex lock failed: Invalid argument'
 expect 'mutex abort after a check FAIL is not retried' 134/1 "$(shim_case)"
 export SHIM_OUTPUT_1='mutex lock failed: Invalid argument' SHIM_CODE_1=1
 expect 'other exit codes are not retried' 1/1 "$(shim_case)"
+export SHIM_OUTPUT_1='PASS: sickhouse fixture
+ERROR: FATAL: Condition "csharp_lang && !csharp_lang->script_bindings.is_empty()" is true.' SHIM_CODE_1=134
+expect 'script-bindings abort after PASS fails without retry' 134/1 "$(shim_case)"
 export SHIM_OUTPUT_1='ERROR: System.InvalidOperationException: shim probe' SHIM_CODE_1=0
 expect 'exception text fails a zero exit' "$smoke_exception_status/1" "$(shim_case)"
 export SHIM_OUTPUT_1='SCRIPT ERROR: Out of bounds get index '"'3'"' (on base: '"'Array'"')'
@@ -99,6 +134,13 @@ PATH="$shim_dir:$PATH"
 run_check - ALLRPCS_SMOKE_HARNESS_LEAK_CHECK=1 godot >/dev/null 2>&1 || failures=$((failures + 1))
 expect 'per-launch assignment reaches the launch' 'leak probe: 1' "$(cat "$shim_dir/count.env")"
 expect 'per-launch assignment does not leak' unset "${ALLRPCS_SMOKE_HARNESS_LEAK_CHECK-unset}"
+expect 'no-deadline launch receives shutdown opt-in without timer' '1/unset' "$(cat "$shim_dir/count.guard")"
+expect 'shutdown opt-in does not leak into the calling shell' unset "${ALLRPCS_CHECK_SHUTDOWN_GUARD-unset}"
+run_check 30 godot >/dev/null 2>&1 || failures=$((failures + 1))
+expect 'numeric launch receives both opt-in and deadline' '1/30' "$(cat "$shim_dir/count.guard")"
+expect 'numeric deadline does not leak into the calling shell' unset "${ALLRPCS_CHECK_DEADLINE_FRAMES-unset}"
+run_check - godot >/dev/null 2>&1 || failures=$((failures + 1))
+expect 'later no-deadline launch does not inherit a timer' '1/unset' "$(cat "$shim_dir/count.guard")"
 
 # Deadlines must be "-" or 1..1073741793 without leading zeros (CheckDeadline parses an Int32 and
 # the 2 * N + 60 backstop must fit Godot's Int32 --quit-after); anything else is rejected with 2

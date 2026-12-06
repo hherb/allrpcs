@@ -4,7 +4,8 @@
 
 An explicit smoke-only shutdown guard for script launches, with native lifecycle evidence
 and unchanged failure/retry semantics. This is a new testing-infrastructure scope proposed
-after the owner merged ending-screen PR #495. Implementation authority is not yet granted.
+after the owner merged ending-screen PR #495. The owner approved this exact scope on 2026-12-06; see
+[authority](../evidence/2026-12-06-script-shutdown-496-authority.json).
 
 ## Evidence and hypothesis
 
@@ -52,5 +53,5 @@ if needed. Any broader gameplay fix or changed failure policy requires a differe
 - Publish the bounded correction and an honest evidence record for review. Keep the
   issue open if the original failure persists or the available evidence is insufficient.
 
-The owner decision requested for this proposal is whether to implement this exact scope.
+The owner approved implementation of this exact scope.
 The fresh-profile Ollama playthrough, physical sessions and accepted art remain deferred.

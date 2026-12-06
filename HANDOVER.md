@@ -63,19 +63,20 @@ The previously blocked native shutdown follow-up is [#496](https://github.com/hh
 
 Roadmap item: - [ ] Fix native shutdown failures after no-deadline script smoke checks pass (#496).
 
-Missing deliverable: A reviewed smoke-only shutdown-guard correction and lifecycle/failure-
-propagation evidence for script launches. The exact proposal is prepared; the new implementation
-scope needs the owner decision.
+Missing deliverable: Hosted Linux CI observation and review-branch publication of the approved
+shutdown correction; implementation and local validation are complete.
 
-Ending-screen PR #495 was owner-merged at 5ba354e4; its final PR run 47591902688 passed all four
-jobs, with 378 Godot passes, zero failures and three existing quarantines. Closure is recorded in
-docs/superpowers/evidence/2026-12-06-ending-screen-458-closure.json. Issue #496 remains open: the
-existing CheckDeadline shutdown guard is inactive under run_check - because no numeric deadline is
-supplied. This is a confirmed coverage gap, not a reproduced root cause. Use
-docs/superpowers/plans/2026-12-06-script-shutdown-496.md as the concrete proposal. Obtain the one
-owner implementation decision, then complete the bounded guard, wrapper, native lifecycle probe,
-affected checks and review-branch publication in the same session. Do not change the accepted
-sickhouse script/validators or broaden retries. Preserve all deferred work.
+Owner approved the exact proposal on 2026-12-06 (docs/superpowers/evidence/2026-12-06-script-
+shutdown-496-authority.json). The wrapper now retains the debug-only shutdown guard for script
+launches without adding a frame timer. Native lifecycle probes verify protection at TreeExited,
+ordinary inactivity and existing numeric deadlines. Format/build, 6,188 standard-runner tests, 55
+harness assertions and 25 unchanged script launches (ten sickhouse repetitions) pass locally.
+Shipping policy, unchanged sickhouse byte/import validation, runner and continuation self-tests also
+pass. Evidence: docs/superpowers/evidence/2026-12-06-script-shutdown-496-verification.json. Publish
+the bounded correction and observe hosted Linux CI; record the result without repeating product
+checks for prose-only changes. The intermittent crash itself was not reproduced locally. Leave
+accepted sickhouse scripts/validators, retry policy and all deferred work unchanged. No further
+scope question is pending; review/merge remain with the owner.
 
 Done when: After the exact new implementation grant, no-deadline script launches explicitly retain
 the smoke shutdown guard; numeric deadlines and ordinary gameplay retain their prior behavior;
