@@ -43,10 +43,11 @@ writable in this session. Space fixtures disabled both local speech-config paths
 ## Handoff
 
 The original hosted smoke run has a separate native shutdown failure after the sickhouse
-assertions pass. It is not a passing full CI result. Creating a follow-up issue was rejected
-by automatic approval review; detailed follow-up remains local under
-`artifacts/ending-screen-458-review/native-shutdown-followup.md`. No issue was created,
-no retry rule was broadened, and accepted art/evidence remains unchanged.
+assertions pass. It is not a passing full CI result. Creating a follow-up issue was initially rejected
+by automatic approval review. The owner subsequently authorized opening allrpcs issues;
+[issue #496](https://github.com/hherb/allrpcs/issues/496) now records the native failure.
+The [standing grant](2026-12-06-issue-publication-authority.json) is retained. No retry rule
+was broadened, and accepted art/evidence remains unchanged.
 
 The final code review found no further blocker within #458. Review-branch publication is
 covered by the standing owner grant. Local `.git/index.lock` creation is denied by the

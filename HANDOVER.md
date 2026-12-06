@@ -46,6 +46,11 @@ Standing publication authority: “ALWAYS commit and push when you finish a task
 [the recorded grant](audio-direction/footstep-runtime-review/publication/authority.json).
 It authorizes review-branch publication; no merge or release is authorized here.
 
+Standing issue authority (2026-12-06): “I authorize you to open issues for allrpc.”
+This authorizes project-related issues in `hherb/allrpcs`; retain the
+[recorded grant](docs/superpowers/evidence/2026-12-06-issue-publication-authority.json).
+The previously blocked native shutdown follow-up is [#496](https://github.com/hherb/allrpcs/issues/496).
+
 <!-- active-slice:start -->
 ## Next bounded slice
 
@@ -63,11 +68,12 @@ blocks StartPanel and the ending while preserving existing customization/map/jou
 Solution format/build, all 6,188 tests through the installed in-process xUnit runner, twenty modal
 cases and nine focused ending/title/save/customization/Space launches pass. See
 docs/superpowers/evidence/2026-12-06-ending-screen-458-review.md. The original hosted smoke job also
-has a separate native sickhouse shutdown failure; automatic review blocked creating its follow-up
-issue. Preserve the local follow-up and do not rewrite frozen art validators or broaden retries. The
-reviewed correction is being published into the existing PR using the connected GitHub API because
-local Git writes are denied. On resumption, check PR #495 before repeating work: local HEAD remains
-fb1f741d. Leave acceptance/merge with the owner and keep all deferred work deferred.
+has a separate native sickhouse shutdown failure; the owner subsequently authorized issue
+publication and the follow-up is now #496. Preserve that issue and do not rewrite frozen art
+validators or broaden retries. The reviewed correction was published as 92427a84 into PR #495 using
+the connected GitHub API because local Git writes are denied. On resumption, check PR #495 before
+repeating work: local HEAD remains fb1f741d. Leave acceptance/merge with the owner and keep all
+deferred work deferred.
 
 Done when: A Main-hosted smoke check exercises the ending input boundary, Return to title and in-
 session restoration. The affected checks pass and the review branch is published.

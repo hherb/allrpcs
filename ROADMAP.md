@@ -108,7 +108,7 @@ packaging, and accessibility claims remain limited to their recorded evidence.
 - [ ] Make the ending screen safe to navigate and return to title (#458).
   PR #495 implements the ending boundary and real Main reload. The 2026-12-06 review
   fixed fourteen modal regressions; 6,188 tests and 29 affected launches pass locally.
-  Acceptance/merge and the separate hosted native shutdown follow-up remain outstanding.
+  Acceptance/merge and the separate hosted native shutdown follow-up (#496) remain outstanding.
 - [ ] Phase 5: game/ is organised by feature and Temporary* scaffolding is resolved.
 - [x] Smoke checks that reload Main stop logging "Handle is not initialized" (#486).
 - [x] Smoke launches stop aborting at .NET shutdown after a passing check (#476).
