@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-06",
+  "timezone": "Australia/Sydney",
+  "scope_id": "script-shutdown-496",
+  "owner_statement": "approved",
+  "context": "Direct reply to the request to implement the prepared #496 proposal: retain the existing shutdown guard during smoke script launches and add lifecycle regression checks.",
+  "proposal": "docs/superpowers/plans/2026-12-06-script-shutdown-496.md",
+  "status": "authorized",
+  "boundary": "Explicit smoke-only shutdown protection, wrapper environment and lifecycle/failure-propagation probes; preserve accepted art/evidence/validators and existing retry rules.",
+  "publication": "Standing commit/push authority; no merge or release."
+}

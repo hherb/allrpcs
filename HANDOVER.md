@@ -27,7 +27,9 @@ presentation (#494), the water cask and exit markers are separate scopes.
 The ending-screen correction (#458) is owner-merged as [PR #495](https://github.com/hherb/allrpcs/pull/495)
 on 2026-12-06. Final PR CI passed all four jobs (378 Godot passes, zero failures, three
 existing quarantines); retain the [closure](docs/superpowers/evidence/2026-12-06-ending-screen-458-closure.json).
-The intermittent script shutdown issue #496 stays open despite its later passing run.
+The approved script-shutdown follow-up [PR #498](https://github.com/hherb/allrpcs/pull/498) is implemented
+and verified locally and on hosted Linux; owner review/merge remains outstanding
+([evidence](docs/superpowers/evidence/2026-12-06-script-shutdown-496-verification.json)).
 
 Phase 3 and Phase 4 implementation items 1–6 are closed on main. The Phase 4 exit full
 quality gate passed on 2026-10-23 (218 stages, no retries;
@@ -63,19 +65,22 @@ The previously blocked native shutdown follow-up is [#496](https://github.com/hh
 
 Roadmap item: - [ ] Fix native shutdown failures after no-deadline script smoke checks pass (#496).
 
-Missing deliverable: A reviewed smoke-only shutdown-guard correction and lifecycle/failure-
-propagation evidence for script launches. The exact proposal is prepared; the new implementation
-scope needs the owner decision.
+Missing deliverable: Owner review/merge of PR #498. The approved implementation, local and hosted
+validation, evidence and review-branch publication are complete.
 
-Ending-screen PR #495 was owner-merged at 5ba354e4; its final PR run 47591902688 passed all four
-jobs, with 378 Godot passes, zero failures and three existing quarantines. Closure is recorded in
-docs/superpowers/evidence/2026-12-06-ending-screen-458-closure.json. Issue #496 remains open: the
-existing CheckDeadline shutdown guard is inactive under run_check - because no numeric deadline is
-supplied. This is a confirmed coverage gap, not a reproduced root cause. Use
-docs/superpowers/plans/2026-12-06-script-shutdown-496.md as the concrete proposal. Obtain the one
-owner implementation decision, then complete the bounded guard, wrapper, native lifecycle probe,
-affected checks and review-branch publication in the same session. Do not change the accepted
-sickhouse script/validators or broaden retries. Preserve all deferred work.
+Owner approved this exact scope on 2026-12-06; authority is recorded in
+docs/superpowers/evidence/2026-12-06-script-shutdown-496-authority.json. Implemented and published
+in PR #498 on codex/script-shutdown-496. The wrapper retains the debug-only shutdown guard for
+script launches independently of frame deadlines. Format/build, all 6,188 standard-runner tests, 55
+harness assertions and 25 unchanged script launches (ten sickhouse repetitions) pass locally. Hosted
+Linux run 47601782116 on a8381c4d passes all four jobs, including 378 Godot passes, zero failures
+and three existing quarantines. Evidence: docs/superpowers/evidence/2026-12-06-script-
+shutdown-496-verification.json. Final evidence-only maintenance preserves all five tested
+product/harness fingerprints and reuses that CI result. The intermittent crash itself was not
+reproduced locally; native probes directly verify the protection gap is closed. On resumption check
+PR #498 before doing more work. No additional scope or unchanged-area approval is pending; owner
+review/merge remains outstanding. Preserve accepted sickhouse scripts/validators, retry policy and
+all deferred work; do not repeat passing product checks for prose alone.
 
 Done when: After the exact new implementation grant, no-deadline script launches explicitly retain
 the smoke shutdown guard; numeric deadlines and ordinary gameplay retain their prior behavior;

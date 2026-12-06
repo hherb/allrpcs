@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-06",
+  "timezone": "Australia/Sydney",
+  "scope_id": "script-shutdown-496",
+  "status": "implemented_verified_published_owner_review_pending",
+  "authority": "docs/superpowers/evidence/2026-12-06-script-shutdown-496-authority.json",
+  "implementation": {
+    "mechanism": "The wrapper sets ALLRPCS_CHECK_SHUTDOWN_GUARD=1 per launch. In a debug engine, CheckDeadline retains its existing shutdown finalizer/no-GC protection when opted in, independently of whether a positive frame deadline exists. Only a positive deadline enables _Process.",
+    "lifecycle_proof": "A real --script launch checks guard retention and processing after five frames, then requires a marker from the guard TreeExited callback after observing GCSettings.LatencyMode == NoGCRegion. Ordinary launches instead verify an absent guard and no protected region.",
+    "failure_policy": "Unchanged: nonzero process exits and script/unhandled exceptions fail; only the diagnosed mutex-only native abort retries once with the identical command.",
+    "files": [
+      {
+        "path": "game/CheckDeadline.cs",
+        "sha256": "8cc19bea02d78f2bc7e755766bde80d732e2f8a56e9f2ec50c932d2506994a3e"
+      },
+      {
+        "path": "scripts/smoke-lib.sh",
+        "sha256": "11f9ec900a049b84df2ad8d894a9d9567a6a3e3c1300377adbc1f1e20011a243"
+      },
+      {
+        "path": "scripts/test-smoke-harness.sh",
+        "sha256": "31f28b8f0c2d036435069d10db53e28c9241c5ac62fa40ecdbcb48db5c0bd6cd"
+      },
+      {
+        "path": "game/SmokeHarnessShutdownProbe.cs",
+        "sha256": "1d7a5a8c4fb5752f05ccfd12c782d0284a038d9748e1ee7b6085295eb0f04ae0"
+      },
+      {
+        "path": "scripts/check-smoke-shutdown.gd",
+        "sha256": "1344d5f13139b324c46264dd1286fd9f10fc5546b72cd9564af9d128569c2520"
+      }
+    ]
+  },
+  "host": {
+    "os": "macOS 27.2.1 (26B131)",
+    "architecture": "arm64",
+    "godot": "4.6.3.stable.mono.official.7d41c59c4",
+    "dotnet_sdk": "8.0.130"
+  },
+  "regression_before_fix": {
+    "command": "sh scripts/test-smoke-harness.sh",
+    "failed_assertions": 5,
+    "description": "The completed probes failed for missing no-deadline guard retention, invalid-deadline guard retention and three missing wrapper environment assignments. Numeric and inert lifecycle cases passed. This reproduces the coverage defect, not the intermittent native crash."
+  },
+  "local_validation": {
+    "format": {
+      "command": "dotnet format Allrpcs.sln --no-restore --verify-no-changes",
+      "result": "passed"
+    },
+    "build": {
+      "command": "dotnet build Allrpcs.sln --no-restore --disable-build-servers --maxcpucount:1 --verbosity:minimal",
+      "result": "passed",
+      "warnings": 0,
+      "errors": 0
+    },
+    "tests": {
+      "command": "dotnet test Allrpcs.sln --no-build --no-restore -m:1 /nr:false",
+      "result": "passed",
+      "total": 6188,
+      "failed": 0,
+      "skipped": 0,
+      "assemblies": {
+        "Architecture": 42,
+        "Domain": 2899,
+        "Application": 1613,
+        "Infrastructure": 1634
+      },
+      "runner": "Standard dotnet test on the host; no in-process fallback was needed."
+    },
+    "harness": {
+      "command": "sh scripts/test-smoke-harness.sh",
+      "result": "passed",
+      "assertions": 55,
+      "native_lifecycle_modes": 6,
+      "pins": [
+        "guard lifetime and protected shutdown in no-deadline scripts",
+        "numeric deadline and legacy opt-in behavior",
+        "ordinary and invalid/non-opt-in launch inactivity",
+        "per-launch environment scoping and no inherited timers",
+        "fatal script-bindings exit 134 after PASS fails with no retry",
+        "existing deadline/exception/quarantine/collect-all behavior"
+      ]
+    },
+    "native_script_checks": {
+      "result": "passed",
+      "passed": 25,
+      "failed": 0,
+      "quarantined": 0,
+      "retries": 0,
+      "environment": {
+        "ALLRPCS_CHARACTER_MODEL_COMPOSITION_DISABLED": "1",
+        "ALLRPCS_ORDINARY_PARTICIPATION_SMOKE_MODEL": "1"
+      },
+      "wrapper": ". scripts/smoke-lib.sh; run_check - godot --headless --path \"$PWD/game\" --script \"$PWD/scripts/check-NAME.gd\"",
+      "once": [
+        "shipping-scene (--editor)",
+        "shrine-southern-road-runtime",
+        "woodland-shrine-runtime",
+        "woodland-village-edge-runtime",
+        "village-edge-stream-runtime",
+        "stream-laundry-runtime",
+        "closed-forest-runtime",
+        "building-gameplay",
+        "healer-sage-runtime",
+        "character-depth-order",
+        "stone-marker-art",
+        "herb-patch-art",
+        "wagon-clue-art",
+        "forest-gate-art",
+        "gameplay-view-repairs (ALLRPCS_CHARACTER_MODEL_SETTINGS_TEST_STORAGE=1)"
+      ],
+      "sickhouse_patient_bed_repetitions": 10
+    },
+    "other_checks": {
+      "shipping_policy_tests": 5,
+      "sickhouse_approved_byte_import_validator": "passed unchanged",
+      "quality_runner_self_tests": 23,
+      "continuation_regression_probes": 15,
+      "continuation_history_self_test": "passed",
+      "shell_syntax": "passed",
+      "git_diff_check": "passed"
+    },
+    "full_root_quality": "Not repeated between phase exits under the recorded code-health D2 evidence regime; format/build/test and affected launches ran."
+  },
+  "hosted_ci": {
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 47601782116,
+    "url": "https://github.com/hherb/allrpcs/actions/runs/47601782116",
+    "head_sha": "a8381c4df80ef891a48c81b957f9b959e09f198b",
+    "runner": "ubuntu-24.04",
+    "godot": "4.6.3.stable.mono.official.7d41c59c4",
+    "jobs": [
+      {
+        "id": 145931410482,
+        "name": "Unsigned development build (Linux x64)",
+        "conclusion": "success"
+      },
+      {
+        "id": 145931410696,
+        "name": "Pure C# quality and tests",
+        "conclusion": "success"
+      },
+      {
+        "id": 145931410759,
+        "name": "Python tooling and workflow lint",
+        "conclusion": "success"
+      },
+      {
+        "id": 145931410761,
+        "name": "Headless Godot smoke",
+        "conclusion": "success"
+      }
+    ],
+    "godot_smoke": {
+      "passed": 378,
+      "failed": 0,
+      "quarantined": 3,
+      "harness_assertions": 55,
+      "lifecycle_modes": 6,
+      "sickhouse": "Approved check passed and the process exited cleanly.",
+      "native_fatal_signature_found": false,
+      "mutex_retries": 0
+    }
+  },
+  "limits": [
+    "The original hosted Linux crash is intermittent; passing repetition alone is not proof of a complete fix. The new probe directly verifies the formerly missing lifecycle protection.",
+    "Some unchanged native checks still log engine resource-leak warnings; no broad leak-free claim is made.",
+    "Accepted art, historical evidence, validators and retry policy remain unchanged.",
+    "Owner review/merge and deferred playthrough/physical qualifications are separate."
+  ],
+  "pull_request": "https://github.com/hherb/allrpcs/pull/498",
+  "evidence_reuse": "The final evidence-only commit preserves all five tested product/harness fingerprints. Reuse the successful code-commit CI; skip duplicate hosted execution for prose-only maintenance."
+}
