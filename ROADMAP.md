@@ -105,10 +105,14 @@ packaging, and accessibility claims remain limited to their recorded evidence.
   - [x] 4.6 No evidence resolves at boot; residue is noticed on arrival, the dose tests the conclusion.
   - [ ] 4.7 Owner playtest from a fresh profile to the ending on local Ollama (exit gate passed
     2026-10-23; playtest in progress, findings in `docs/superpowers/evidence/phase4-owner-playtest.md`).
-- [ ] Make the ending screen safe to navigate and return to title (#458).
-  PR #495 implements the ending boundary and real Main reload. The 2026-12-06 review
-  fixed fourteen modal regressions; 6,188 tests and 29 affected launches pass locally.
-  Acceptance/merge and the separate hosted native shutdown follow-up (#496) remain outstanding.
+- [x] Make the ending screen safe to navigate and return to title (#458).
+  Owner-merged as PR #495 on 2026-12-06. Final PR CI passed all four jobs, including
+  378 Godot passes, zero failures and three existing quarantines
+  (`docs/superpowers/evidence/2026-12-06-ending-screen-458-closure.json`).
+- [ ] Fix native shutdown failures after no-deadline script smoke checks pass (#496).
+  The existing shutdown guard is inactive for these launches. A bounded smoke-only
+  guard/lifecycle proposal is prepared; implementation awaits the owner decision
+  (`docs/superpowers/plans/2026-12-06-script-shutdown-496.md`).
 - [ ] Phase 5: game/ is organised by feature and Temporary* scaffolding is resolved.
 - [x] Smoke checks that reload Main stop logging "Handle is not initialized" (#486).
 - [x] Smoke launches stop aborting at .NET shutdown after a passing check (#476).

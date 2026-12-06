@@ -24,6 +24,11 @@ the Sage half of #480 is deferred (the Sage never walks), and pinning the Seeker
 The approved [Forest gate](art-direction/forest-gate-art/README.md) merged as PR #493. Gate approach
 presentation (#494), the water cask and exit markers are separate scopes.
 
+The ending-screen correction (#458) is owner-merged as [PR #495](https://github.com/hherb/allrpcs/pull/495)
+on 2026-12-06. Final PR CI passed all four jobs (378 Godot passes, zero failures, three
+existing quarantines); retain the [closure](docs/superpowers/evidence/2026-12-06-ending-screen-458-closure.json).
+The intermittent script shutdown issue #496 stays open despite its later passing run.
+
 Phase 3 and Phase 4 implementation items 1–6 are closed on main. The Phase 4 exit full
 quality gate passed on 2026-10-23 (218 stages, no retries;
 [record](docs/superpowers/evidence/2026-10-23-phase4-exit-quality.json)). The fresh-profile
@@ -54,38 +59,37 @@ The previously blocked native shutdown follow-up is [#496](https://github.com/hh
 <!-- active-slice:start -->
 ## Next bounded slice
 
-**ending-screen-458 — Make the ending screen safe to navigate and return to title** (in_progress).
+**script-shutdown-496 — Cover smoke script launches with explicit shutdown protection** (in_progress).
 
-Roadmap item: - [ ] Make the ending screen safe to navigate and return to title (#458).
+Roadmap item: - [ ] Fix native shutdown failures after no-deadline script smoke checks pass (#496).
 
-Missing deliverable: Final review/publication of the ending-screen correction and an accurate CI
-handoff; implementation and local checks are complete, while acceptance/merge remain with the owner.
+Missing deliverable: A reviewed smoke-only shutdown-guard correction and lifecycle/failure-
+propagation evidence for script launches. The exact proposal is prepared; the new implementation
+scope needs the owner decision.
 
-PR #495 implements ending focus containment, held-Space isolation, save-button guards, real Return
-to title and Continue plus in-session restoration. Review on 2026-12-06 reproduced fourteen
-regressions caused by treating customization as the title in TogglesAllowed; the corrected guard
-blocks StartPanel and the ending while preserving existing customization/map/journal overlap.
-Solution format/build, all 6,188 tests through the installed in-process xUnit runner, twenty modal
-cases and nine focused ending/title/save/customization/Space launches pass. See
-docs/superpowers/evidence/2026-12-06-ending-screen-458-review.md. The original hosted smoke job also
-has a separate native sickhouse shutdown failure; the owner subsequently authorized issue
-publication and the follow-up is now #496. Preserve that issue and do not rewrite frozen art
-validators or broaden retries. The reviewed correction was published as 92427a84 into PR #495 using
-the connected GitHub API because local Git writes are denied. On resumption, check PR #495 before
-repeating work: local HEAD remains fb1f741d. Leave acceptance/merge with the owner and keep all
-deferred work deferred.
+Ending-screen PR #495 was owner-merged at 5ba354e4; its final PR run 47591902688 passed all four
+jobs, with 378 Godot passes, zero failures and three existing quarantines. Closure is recorded in
+docs/superpowers/evidence/2026-12-06-ending-screen-458-closure.json. Issue #496 remains open: the
+existing CheckDeadline shutdown guard is inactive under run_check - because no numeric deadline is
+supplied. This is a confirmed coverage gap, not a reproduced root cause. Use
+docs/superpowers/plans/2026-12-06-script-shutdown-496.md as the concrete proposal. Obtain the one
+owner implementation decision, then complete the bounded guard, wrapper, native lifecycle probe,
+affected checks and review-branch publication in the same session. Do not change the accepted
+sickhouse script/validators or broaden retries. Preserve all deferred work.
 
-Done when: A Main-hosted smoke check exercises the ending input boundary, Return to title and in-
-session restoration. The affected checks pass and the review branch is published.
+Done when: After the exact new implementation grant, no-deadline script launches explicitly retain
+the smoke shutdown guard; numeric deadlines and ordinary gameplay retain their prior behavior;
+lifecycle, harness and affected native checks pass; hosted Linux results and limits are recorded;
+the bounded review branch is published.
 
 Expected outputs:
 
-- `game/SliceEndScreenSmokeCheck.cs`
-- `docs/superpowers/evidence/2026-12-06-ending-screen-458-review.md`
+- `docs/superpowers/plans/2026-12-06-script-shutdown-496.md`
+- `docs/superpowers/evidence/2026-12-06-script-shutdown-496-verification.json`
 
-Boundary: The separate #458 ending interaction follow-up, including the Enter conflict on the
-reloaded title. Disease progression, outcomes, save format, artwork and the owner playthrough
-requirement stay as before.
+Boundary: Smoke-only lifetime protection for script launches and its harness/probes. No accepted
+art/evidence/validator edits, gameplay scope, retry broadening, deferred human qualification, owner
+playthrough, merge or release.
 <!-- active-slice:end -->
 
 ## Verification and local exceptions

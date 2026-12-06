@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-06",
+  "timezone": "Australia/Sydney",
+  "slice_id": "ending-screen-458",
+  "owner_action": {
+    "kind": "pull_request_merge",
+    "pull_request": "https://github.com/hherb/allrpcs/pull/495",
+    "merged_by": "hherb",
+    "merged_at_utc": "2026-12-06T02:47:08Z",
+    "reviewed_head": "639bc02e76b34b3dd4a41b176cdd16b65aa200da",
+    "merge_commit": "5ba354e4c71bbbeec4804924f831ed82ed8cb106"
+  },
+  "completion": {
+    "status": "merged",
+    "basis": "The owner merged the whole ending-screen correction after publication and a successful final PR workflow. No additional unchanged-view approval is needed.",
+    "local_evidence": "docs/superpowers/evidence/2026-12-06-ending-screen-458-review.md"
+  },
+  "final_pr_ci": {
+    "run_id": 47591902688,
+    "url": "https://github.com/hherb/allrpcs/actions/runs/47591902688",
+    "head_sha": "639bc02e76b34b3dd4a41b176cdd16b65aa200da",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 145900045266,
+        "name": "Pure C# quality and tests",
+        "conclusion": "success"
+      },
+      {
+        "id": 145900045350,
+        "name": "Unsigned development build (Linux x64)",
+        "conclusion": "success"
+      },
+      {
+        "id": 145900045358,
+        "name": "Headless Godot smoke",
+        "conclusion": "success"
+      },
+      {
+        "id": 145900045366,
+        "name": "Python tooling and workflow lint",
+        "conclusion": "success"
+      }
+    ],
+    "godot_smoke": {
+      "passed": 378,
+      "failed": 0,
+      "quarantined": 3,
+      "sickhouse": "Approved bed/patient check passed and the process exited cleanly in this run.",
+      "native_signature_found": false
+    }
+  },
+  "limits": [
+    "A passing later run does not resolve the intermittent native shutdown defect in issue #496.",
+    "The fresh-profile local-Ollama owner playthrough and all previously deferred scopes remain deferred.",
+    "No merge or release was performed by this continuation agent."
+  ]
+}
