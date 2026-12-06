@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-06",
+  "timezone": "Australia/Sydney",
+  "owner_statement": "I authorize you to open issues for allrpc",
+  "repository": "hherb/allrpcs",
+  "scope": "Standing authorization to open project-related GitHub issues for allrpcs, including the pending native Godot shutdown follow-up.",
+  "context": "Direct reply to the pending request to publish the prepared shutdown-crash issue after automatic approval review rejected its creation.",
+  "status": "authorized",
+  "created_issue": "https://github.com/hherb/allrpcs/issues/496",
+  "limits": "Issue publication only; does not change the active implementation slice, reopen accepted scopes, authorize merges or authorize releases."
+}

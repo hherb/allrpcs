@@ -21,9 +21,8 @@ broken strap (PR #485) merged and were closed ([stone](art-direction/stone-marke
 shutdown guard (PR #488), #467 save backup (PR #489), #462 Seeker reference gait (PR #490) and the Healer half of
 #480 (PR #492) merged and were closed ([Healer acceptance](docs/superpowers/evidence/2026-11-07-healer-reference-gait-480-owner-acceptance.json));
 the Sage half of #480 is deferred (the Sage never walks), and pinning the Seeker's accepted frames at HEAD is #491.
-The active slice below shows the approved structures-batch Forest gate at the closed deeper-forest gate
-([package](art-direction/forest-gate-art/README.md)); it awaits owner review of its PR. The water cask (no
-approved art) and exit markers still need their own owner request.
+The approved [Forest gate](art-direction/forest-gate-art/README.md) merged as PR #493. Gate approach
+presentation (#494), the water cask and exit markers are separate scopes.
 
 Phase 3 and Phase 4 implementation items 1–6 are closed on main. The Phase 4 exit full
 quality gate passed on 2026-10-23 (218 stages, no retries;
@@ -47,39 +46,46 @@ Standing publication authority: “ALWAYS commit and push when you finish a task
 [the recorded grant](audio-direction/footstep-runtime-review/publication/authority.json).
 It authorizes review-branch publication; no merge or release is authorized here.
 
+Standing issue authority (2026-12-06): “I authorize you to open issues for allrpc.”
+This authorizes project-related issues in `hherb/allrpcs`; retain the
+[recorded grant](docs/superpowers/evidence/2026-12-06-issue-publication-authority.json).
+The previously blocked native shutdown follow-up is [#496](https://github.com/hherb/allrpcs/issues/496).
+
 <!-- active-slice:start -->
 ## Next bounded slice
 
-**forest-gate-art — Replace the closed forest gate placeholder with the approved forest gate** (in_progress).
+**ending-screen-458 — Make the ending screen safe to navigate and return to title** (in_progress).
 
-Roadmap item: - [ ] Replace the closed forest gate placeholder with the approved forest gate.
+Roadmap item: - [ ] Make the ending screen safe to navigate and return to title (#458).
 
-Missing deliverable: The closed deeper-forest gate in Main is a red greybox line; the approved
-structures-batch woodland-04 Forest gate is not shown, and there is no byte/import validator, native
-check, captures or package for it.
+Missing deliverable: Final review/publication of the ending-screen correction and an accurate CI
+handoff; implementation and local checks are complete, while acceptance/merge remain with the owner.
 
-Implemented and verified on branch claude/forest-gate-art (2026-11-07): GateArt, a byte copy of
-structures-batch woodland-04 scaled 3/7, is a child of ClosedGate/Line2D whose own stroke is hidden
-by self_modulate, so TryInstallAccess hides line and art together; post feet stand on (696, 200) and
-(792, 200). validate-forest-gate-art.py and check-forest-gate-art.gd run in smoke; full gate passed
-on 2f481ced (219 stages, no retries; art-direction/forest-gate-art/verification.json). Remaining:
-owner review of the PR; then close the scope on owner direction. Remaining greybox markers (water
-cask, exit markers) need their own owner request.
+PR #495 implements ending focus containment, held-Space isolation, save-button guards, real Return
+to title and Continue plus in-session restoration. Review on 2026-12-06 reproduced fourteen
+regressions caused by treating customization as the title in TogglesAllowed; the corrected guard
+blocks StartPanel and the ending while preserving existing customization/map/journal overlap.
+Solution format/build, all 6,188 tests through the installed in-process xUnit runner, twenty modal
+cases and nine focused ending/title/save/customization/Space launches pass. See
+docs/superpowers/evidence/2026-12-06-ending-screen-458-review.md. The original hosted smoke job also
+has a separate native sickhouse shutdown failure; the owner subsequently authorized issue
+publication and the follow-up is now #496. Preserve that issue and do not rewrite frozen art
+validators or broaden retries. The reviewed correction was published as 92427a84 into PR #495 using
+the connected GitHub API because local Git writes are denied. On resumption, check PR #495 before
+repeating work: local HEAD remains fb1f741d. Leave acceptance/merge with the owner and keep all
+deferred work deferred.
 
-Done when: Ordinary Main shows the approved forest gate at the unchanged closed gate, hidden once
-Forester access opens it; affected checks pass with retained evidence; the branch is
-committed/pushed with a PR.
+Done when: A Main-hosted smoke check exercises the ending input boundary, Return to title and in-
+session restoration. The affected checks pass and the review branch is published.
 
 Expected outputs:
 
-- `art-direction/forest-gate-art/README.md`
-- `art-direction/forest-gate-art/verification.json`
-- `art-direction/forest-gate-art/capture-evidence.json`
+- `game/SliceEndScreenSmokeCheck.cs`
+- `docs/superpowers/evidence/2026-12-06-ending-screen-458-review.md`
 
-Boundary: Closed-gate presentation and dependent verification/documentation/publication only. Gate
-collision, the approach boundaries, the gate marker and label, the access rule, navigation, saves
-and the accepted forest-path terrain stay unchanged. No other placeholder replacement, merge or
-release.
+Boundary: The separate #458 ending interaction follow-up, including the Enter conflict on the
+reloaded title. Disease progression, outcomes, save format, artwork and the owner playthrough
+requirement stay as before.
 <!-- active-slice:end -->
 
 ## Verification and local exceptions
