@@ -8,7 +8,8 @@ using Godot;
 namespace Allrpcs.Game;
 
 /// <summary>
-/// Offers Continue or New game at launch when a save exists. Without a save it offers
+/// Offers Continue or New game at launch, and explicit backup recovery if Continue fails.
+/// Without a save it offers
 /// "Start as &lt;name&gt;" for the last confirmed Seeker profile, where New game changes the Seeker,
 /// or opens customization when none is remembered.
 /// </summary>
@@ -16,6 +17,8 @@ public partial class NewGameStartPanelController : Control
 {
     internal const string MissingStatusText = "No save was found. Choose New game.";
     internal const string FailedStatusText = "The save could not be loaded. Choose New game.";
+    internal const string BackupOfferText = "Could not load this save. Try the previous save, then save again to keep it.";
+    internal const string BackupFailedText = "Could not load the backup. Retry Continue or choose New game.";
     private const string SavedTitleText = "A SAVED JOURNEY WAITS";
     private const string RememberedTitleText = "NO SAVED JOURNEY YET";
 
@@ -32,6 +35,7 @@ public partial class NewGameStartPanelController : Control
     private Label status = null!;
     // Set while Continue reads "Start as <name>" because no save exists: the Seeker it starts as.
     private SeekerCustomizationSelectionState? rememberedSelection;
+    private bool backupOffered;
 
     /// <inheritdoc />
     public override void _Ready()
@@ -61,6 +65,7 @@ public partial class NewGameStartPanelController : Control
     {
         rememberedProfile = new FileSaveDocumentStore(RememberedProfilePath());
         rememberedSelection = null;
+        backupOffered = false;
         if (!SaveDocumentStorageController.HasSavedDocument())
         {
             if (LoadRemembered() is not { } profile || DecideRemembered(profile) is not { } selected)
@@ -97,14 +102,29 @@ public partial class NewGameStartPanelController : Control
             return;
         }
 
-        SaveDocumentReadStatus result = storage.LoadCurrent();
+        // Never silently roll back: the player must activate the newly labelled button.
+        bool loadingBackup = backupOffered;
+        SaveDocumentReadStatus result = loadingBackup ? storage.LoadBackup() : storage.LoadCurrent();
         if (result != SaveDocumentReadStatus.Loaded)
         {
-            status.Text = result == SaveDocumentReadStatus.Missing ? MissingStatusText : FailedStatusText;
+            backupOffered = !loadingBackup && storage.HasBackup();
+            continueButton.Text = backupOffered ? "LOAD BACKUP" : "CONTINUE";
+            status.Text = result switch
+            {
+                _ when loadingBackup => BackupFailedText,
+                _ when backupOffered => BackupOfferText,
+                SaveDocumentReadStatus.Missing => MissingStatusText,
+                _ => FailedStatusText,
+            };
             return;
         }
 
         Close();
+        if (loadingBackup)
+        {
+            ControlSettingsController.SetGuidance(
+                GetNode<Label>("../../CommandOverlay/SaveLoadPanel/Status"), "BACKUP LOADED");
+        }
         // A save taken before customization still needs a Seeker.
         if (customization.CurrentState.SelectedProfile is null) { _ = menu.TryOpen(); }
     }

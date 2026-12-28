@@ -15,12 +15,15 @@ public partial class SaveDocumentStorageController : Node
 
     private SaveSnapshotJsonController jsonController = null!;
     private FileSaveDocumentStore documentStore = null!;
+    private string backupPath = null!;
 
     /// <inheritdoc />
     public override void _Ready()
     {
         jsonController = GetNode<SaveSnapshotJsonController>("../SaveSnapshotJsonController");
-        documentStore = new FileSaveDocumentStore(CurrentFilePath());
+        string path = CurrentFilePath();
+        documentStore = new FileSaveDocumentStore(path);
+        backupPath = FileSaveDocumentStore.BackupPathFor(path);
     }
 
     /// <summary>Captures and stores the complete current state when it is initialized.</summary>
@@ -40,9 +43,17 @@ public partial class SaveDocumentStorageController : Node
     /// <summary>
     /// Loads and restores the complete current document, preserving missing and failure outcomes.
     /// </summary>
-    public SaveDocumentReadStatus LoadCurrent()
+    public SaveDocumentReadStatus LoadCurrent() => Restore(documentStore);
+
+    /// <summary>Presence offers a choice, not a guarantee that the previous save is valid.</summary>
+    internal bool HasBackup() => File.Exists(backupPath);
+
+    /// <summary>Reads the previous generation without replacing or repairing the current file.</summary>
+    internal SaveDocumentReadStatus LoadBackup() => Restore(new FileSaveDocumentStore(backupPath));
+
+    private SaveDocumentReadStatus Restore(FileSaveDocumentStore store)
     {
-        SaveDocumentReadResult result = documentStore.Load();
+        SaveDocumentReadResult result = store.Load();
         if (result.Status != SaveDocumentReadStatus.Loaded)
         {
             return result.Status;

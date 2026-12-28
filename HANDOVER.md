@@ -27,9 +27,8 @@ presentation (#494), the water cask and exit markers are separate scopes.
 The ending-screen correction (#458) is owner-merged as [PR #495](https://github.com/hherb/allrpcs/pull/495)
 on 2026-12-06. Final PR CI passed all four jobs (378 Godot passes, zero failures, three
 existing quarantines); retain the [closure](docs/superpowers/evidence/2026-12-06-ending-screen-458-closure.json).
-The approved script-shutdown follow-up [PR #498](https://github.com/hherb/allrpcs/pull/498) is implemented
-and verified locally and on hosted Linux; owner review/merge remains outstanding
-([evidence](docs/superpowers/evidence/2026-12-06-script-shutdown-496-verification.json)).
+The owner merged the script-shutdown follow-up [PR #498](https://github.com/hherb/allrpcs/pull/498)
+on 2026-12-06 ([closure](docs/superpowers/evidence/2026-12-28-script-shutdown-496-closure.json)).
 
 Phase 3 and Phase 4 implementation items 1–6 are closed on main. The Phase 4 exit full
 quality gate passed on 2026-10-23 (218 stages, no retries;
@@ -61,40 +60,32 @@ The previously blocked native shutdown follow-up is [#496](https://github.com/hh
 <!-- active-slice:start -->
 ## Next bounded slice
 
-**script-shutdown-496 — Cover smoke script launches with explicit shutdown protection** (in_progress).
+**journey-backup-recovery — Recover a playable journey after a damaged save** (in_progress).
 
-Roadmap item: - [ ] Fix native shutdown failures after no-deadline script smoke checks pass (#496).
+Roadmap item: - [ ] Test long sessions, repeated saves, corrupt-save recovery, and schema
+migrations.
 
-Missing deliverable: Owner review/merge of PR #498. The approved implementation, local and hosted
-validation, evidence and review-branch publication are complete.
+Missing deliverable: Complete the full quality gate and review-branch publication for the locally
+tested Load backup choice.
 
-Owner approved this exact scope on 2026-12-06; authority is recorded in
-docs/superpowers/evidence/2026-12-06-script-shutdown-496-authority.json. Implemented and published
-in PR #498 on codex/script-shutdown-496. The wrapper retains the debug-only shutdown guard for
-script launches independently of frame deadlines. Format/build, all 6,188 standard-runner tests, 55
-harness assertions and 25 unchanged script launches (ten sickhouse repetitions) pass locally. Hosted
-Linux run 47601782116 on a8381c4d passes all four jobs, including 378 Godot passes, zero failures
-and three existing quarantines. Evidence: docs/superpowers/evidence/2026-12-06-script-
-shutdown-496-verification.json. Final evidence-only maintenance preserves all five tested
-product/harness fingerprints and reuses that CI result. The intermittent crash itself was not
-reproduced locally; native probes directly verify the protection gap is closed. On resumption check
-PR #498 before doing more work. No additional scope or unchanged-area approval is pending; owner
-review/merge remains outstanding. Preserve accepted sickhouse scripts/validators, retry policy and
-all deferred work; do not repeat passing product checks for prose alone.
+On 2026-12-28 the owner selected 'Implement Load backup' after the isolated reproduction. After a
+failed Continue with a backup present, use the existing button for a separate, explicit Load backup
+choice. Keep New game available and use full restoration validation without writing either file.
+Verify repeated saves, corrupt and missing backups, restored character memory and normal resaving
+with disposable files.
 
-Done when: After the exact new implementation grant, no-deadline script launches explicitly retain
-the smoke shutdown guard; numeric deadlines and ordinary gameplay retain their prior behavior;
-lifecycle, harness and affected native checks pass; hosted Linux results and limits are recorded;
-the bounded review branch is published.
+Done when: Demonstrate the failure and recovery with isolated saves, protect both generations on
+read, document the recovery path and limits, and publish the tested change for review.
 
 Expected outputs:
 
-- `docs/superpowers/plans/2026-12-06-script-shutdown-496.md`
-- `docs/superpowers/evidence/2026-12-06-script-shutdown-496-verification.json`
+- `game/NewGameStartPanelController.cs`
+- `game/SaveDocumentStorageController.cs`
+- `game/SaveContinueRelaunchCheck.cs`
+- `docs/superpowers/evidence/2026-12-28-journey-backup-recovery.md`
 
-Boundary: Smoke-only lifetime protection for script launches and its harness/probes. No accepted
-art/evidence/validator edits, gameplay scope, retry broadening, deferred human qualification, owner
-playthrough, merge or release.
+Boundary: Phase 11 journey recovery only. No real player files, backup writer or schema changes,
+automatic rollback, accepted artwork, deferred owner playthrough, merge or release.
 <!-- active-slice:end -->
 
 ## Verification and local exceptions

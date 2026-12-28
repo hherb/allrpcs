@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "slice_id": "script-shutdown-496",
+  "date": "2026-12-28",
+  "owner_action": {
+    "kind": "pull_request_merge",
+    "pull_request": "https://github.com/hherb/allrpcs/pull/498",
+    "merged_by": "hherb",
+    "merged_at_utc": "2026-12-06T03:24:59Z",
+    "reviewed_head": "295b7600bc2d781b2be37eb4c0b96ca31b8da865",
+    "merge_commit": "210f6afce5e16250f04b045344a0058f70be5ce5"
+  },
+  "verification": "docs/superpowers/evidence/2026-12-06-script-shutdown-496-verification.json",
+  "status": "Owner merged the reviewed branch. No change to shutdown protection or the retry policy."
+}

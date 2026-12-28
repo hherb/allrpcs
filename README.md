@@ -725,6 +725,14 @@ evidence only; they do not package, sign, notarize, publish, or distribute the g
 godot --path game
 ```
 
+Choose **Continue** to resume a saved journey. If Continue fails and a previous save
+exists, the same button changes to **Load backup**. Choose it to try that earlier
+checkpoint, or choose **New game** to start over. Nothing rolls back automatically.
+After **BACKUP LOADED**, check your progress and press **Save** (default Q) to make
+it current. Until you save, neither file changes and normal Load still reads the
+original save. If the backup also fails, the title stays open and you can retry
+Continue or start a new game.
+
 Use W, A, S, and D to move the gold placeholder Seeker around the 3200-by-1800 test region. Its
 ground is the repeated production quiet-moss tile; every route, landmark, stream, character, label,
 and boundary above it remains greybox presentation. The Seeker's named default speed is 240 pixels
@@ -1029,12 +1037,16 @@ type.
 `FileSaveDocumentStore` is the local Infrastructure adapter. It requires one trusted absolute path,
 writes strict UTF-8 without a byte-order mark to a unique sibling temporary file, flushes it before
 same-directory replacement that keeps the replaced document as one `<file>.bak` backup generation
-(#467; rename it back to recover an overwritten save; the remembered Seeker profile gets the same
+(#467; the remembered Seeker profile gets the same
 `user://seeker-profile-v1.json.bak`, and a locked or read-only backup reports a failed save), and
 reports expected I/O, access, encoding, and platform failures without treating empty or invalid
 UTF-8 data as a loaded save. `SaveDocumentStorageController`
 composes that adapter at the fixed Godot `user://save-v1.json` path with exact capture and complete
-preflighted restoration. The ordinary `SaveLoadInputController` delegates only to those operations.
+preflighted restoration. On a failed Continue, the start panel can offer a separate
+read of `user://save-v1.json.bak` through the same validation and restoration path.
+The first explicit save after recovery rotates the rejected primary into the backup
+slot as usual. A backup alone does not trigger Continue at startup. The ordinary
+`SaveLoadInputController` still reads only the primary.
 Once explicit map and route state exists, an explicit Q or Save-button action may initialize the same
 safe journal that J would compose, so saving does not depend on an undocumented journal-open step;
 incomplete map or route state remains inert without initializing the journal and now explicitly asks
