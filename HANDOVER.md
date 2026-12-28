@@ -65,17 +65,18 @@ The previously blocked native shutdown follow-up is [#496](https://github.com/hh
 Roadmap item: - [ ] Test long sessions, repeated saves, corrupt-save recovery, and schema
 migrations.
 
-Missing deliverable: Complete the full quality gate and review-branch publication for the locally
-tested Load backup choice.
+Missing deliverable: Owner review and merge of playability/recover-journey. Implementation, full
+local quality and review-branch publication are complete.
 
-On 2026-12-28 the owner selected 'Implement Load backup' after the isolated reproduction. After a
-failed Continue with a backup present, use the existing button for a separate, explicit Load backup
-choice. Keep New game available and use full restoration validation without writing either file.
-Verify repeated saves, corrupt and missing backups, restored character memory and normal resaving
-with disposable files.
+On 2026-12-28 the owner selected 'Implement Load backup' after the isolated reproduction. Commit
+74fa1f20 offers the previous save only after a failed Continue. Full validation and explicit
+resaving were verified on disposable journeys. All 219 quality stages passed, including 6,188 .NET
+tests and 378 Godot passes with three existing quarantines. On resumption check whether the branch
+has merged before changing the queue. Do not repeat the implementation decision or rerun product
+checks for prose. No owner playthrough is inferred.
 
-Done when: Demonstrate the failure and recovery with isolated saves, protect both generations on
-read, document the recovery path and limits, and publish the tested change for review.
+Done when: Verify owner merge of the published recovery change and record closure. Keep the broader
+Phase 11 item open for long sessions and migration coverage.
 
 Expected outputs:
 

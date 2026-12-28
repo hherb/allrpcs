@@ -43,3 +43,14 @@ hypotheses. Some launches logged Godot cleanup warnings; the hypothesis check
 also reported resources in use at exit. The runner self-tests (23) and continuation
 probes (15 plus Git history) passed. These checks do not stand in for a human
 Ollama playthrough, long-session testing or the full migration matrix.
+
+## Full gate and review handoff
+
+The root `./quality.sh` passed all **219 stages** on
+`74fa1f20dc1dc66f38e4285ba87e44e4a97a8e8a` on 2026-12-28, 22:32 to 23:24 AEDT.
+Each stage took one attempt. The Godot suite reported 378 passes and three
+existing quarantines (#437, #448 and #439); those three checks also passed on
+this run. The local report is `artifacts/quality-current/summary.json`, with
+the relaunch check in `36-product-10-1.log`. The tested commit was pushed to
+`origin/playability/recover-journey`. Subsequent handover edits are prose and
+ledger only. No merge, hosted result or release is claimed.
