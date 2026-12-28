@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-06",
+  "updated": "2026-12-28",
   "timezone": "Australia/Sydney",
   "authority_order": [
     "Current direct owner instruction",
@@ -1350,6 +1350,16 @@
           "sha256": "cff9c7d0ee4cc24ce666c84c848d1018c8129a0e88a3a0e2a5f1f7f9e25371a3"
         }
       ]
+    },
+    {
+      "id": "script-shutdown-496",
+      "reason": "The owner merged PR #498 on 2026-12-06. Script shutdown protection and lifecycle tests are complete. Preserve all prior evidence and retry limits.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/2026-12-28-script-shutdown-496-closure.json",
+          "sha256": "3912dcd2324ebabb78875624fd4bfd3c3a04cc04ef72142d88075b465d19b471"
+        }
+      ]
     }
   ],
   "closed_workstreams": [
@@ -1994,6 +2004,16 @@
           "sha256": "cff9c7d0ee4cc24ce666c84c848d1018c8129a0e88a3a0e2a5f1f7f9e25371a3"
         }
       ]
+    },
+    {
+      "id": "script-shutdown-496",
+      "reason": "The owner merged PR #498 on 2026-12-06. Script shutdown protection and lifecycle tests are complete. Preserve all prior evidence and retry limits.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/2026-12-28-script-shutdown-496-closure.json",
+          "sha256": "3912dcd2324ebabb78875624fd4bfd3c3a04cc04ef72142d88075b465d19b471"
+        }
+      ]
     }
   ],
   "reopenings": [
@@ -2426,21 +2446,22 @@
     }
   ],
   "active_slice": {
-    "id": "script-shutdown-496",
-    "title": "Cover smoke script launches with explicit shutdown protection",
+    "id": "journey-backup-recovery",
+    "title": "Recover a playable journey after a damaged save",
     "status": "in_progress",
-    "workstream": "script-shutdown-496",
-    "reopening_id": "owner-playability-continuation-2026-11-10",
-    "authority_status": "owner_approved_exact_script_shutdown_scope_2026-12-06",
-    "roadmap_item": "- [ ] Fix native shutdown failures after no-deadline script smoke checks pass (#496).",
-    "missing_deliverable": "Owner review/merge of PR #498. The approved implementation, local and hosted validation, evidence and review-branch publication are complete.",
-    "instructions": "Owner approved this exact scope on 2026-12-06; authority is recorded in docs/superpowers/evidence/2026-12-06-script-shutdown-496-authority.json. Implemented and published in PR #498 on codex/script-shutdown-496. The wrapper retains the debug-only shutdown guard for script launches independently of frame deadlines. Format/build, all 6,188 standard-runner tests, 55 harness assertions and 25 unchanged script launches (ten sickhouse repetitions) pass locally. Hosted Linux run 47601782116 on a8381c4d passes all four jobs, including 378 Godot passes, zero failures and three existing quarantines. Evidence: docs/superpowers/evidence/2026-12-06-script-shutdown-496-verification.json. Final evidence-only maintenance preserves all five tested product/harness fingerprints and reuses that CI result. The intermittent crash itself was not reproduced locally; native probes directly verify the protection gap is closed. On resumption check PR #498 before doing more work. No additional scope or unchanged-area approval is pending; owner review/merge remains outstanding. Preserve accepted sickhouse scripts/validators, retry policy and all deferred work; do not repeat passing product checks for prose alone.",
-    "completion_condition": "After the exact new implementation grant, no-deadline script launches explicitly retain the smoke shutdown guard; numeric deadlines and ordinary gameplay retain their prior behavior; lifecycle, harness and affected native checks pass; hosted Linux results and limits are recorded; the bounded review branch is published.",
+    "workstream": "journey-backup-recovery",
+    "authority_status": "owner_approved_load_backup_2026-12-28",
+    "roadmap_item": "- [ ] Test long sessions, repeated saves, corrupt-save recovery, and schema migrations.",
+    "missing_deliverable": "Owner review and merge of playability/recover-journey. Implementation, full local quality and review-branch publication are complete.",
+    "instructions": "On 2026-12-28 the owner selected 'Implement Load backup' after the isolated reproduction. Commit 74fa1f20 offers the previous save only after a failed Continue. Full validation and explicit resaving were verified on disposable journeys. All 219 quality stages passed, including 6,188 .NET tests and 378 Godot passes with three existing quarantines. On resumption check whether the branch has merged before changing the queue. Do not repeat the implementation decision or rerun product checks for prose. No owner playthrough is inferred.",
+    "completion_condition": "Verify owner merge of the published recovery change and record closure. Keep the broader Phase 11 item open for long sessions and migration coverage.",
     "outputs": [
-      "docs/superpowers/plans/2026-12-06-script-shutdown-496.md",
-      "docs/superpowers/evidence/2026-12-06-script-shutdown-496-verification.json"
+      "game/NewGameStartPanelController.cs",
+      "game/SaveDocumentStorageController.cs",
+      "game/SaveContinueRelaunchCheck.cs",
+      "docs/superpowers/evidence/2026-12-28-journey-backup-recovery.md"
     ],
-    "boundary": "Smoke-only lifetime protection for script launches and its harness/probes. No accepted art/evidence/validator edits, gameplay scope, retry broadening, deferred human qualification, owner playthrough, merge or release."
+    "boundary": "Phase 11 journey recovery only. No real player files, backup writer or schema changes, automatic rollback, accepted artwork, deferred owner playthrough, merge or release."
   },
   "deferred_slices": [
     {

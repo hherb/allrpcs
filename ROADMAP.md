@@ -109,11 +109,9 @@ packaging, and accessibility claims remain limited to their recorded evidence.
   Owner-merged as PR #495 on 2026-12-06. Final PR CI passed all four jobs, including
   378 Godot passes, zero failures and three existing quarantines
   (`docs/superpowers/evidence/2026-12-06-ending-screen-458-closure.json`).
-- [ ] Fix native shutdown failures after no-deadline script smoke checks pass (#496).
-  Implemented and published as PR #498. Format/build, 6,188 tests, 55 harness assertions
-  and 25 script launches pass locally. Hosted Linux CI passes all four jobs (378 Godot
-  passes, zero failures, three existing quarantines). Owner review/merge remains outstanding
-  (`docs/superpowers/evidence/2026-12-06-script-shutdown-496-verification.json`).
+- [x] Fix native shutdown failures after no-deadline script smoke checks pass (#496).
+  Owner-merged as PR #498 on 2026-12-06
+  (`docs/superpowers/evidence/2026-12-28-script-shutdown-496-closure.json`).
 - [ ] Phase 5: game/ is organised by feature and Temporary* scaffolding is resolved.
 - [x] Smoke checks that reload Main stop logging "Handle is not initialized" (#486).
 - [x] Smoke launches stop aborting at .NET shutdown after a passing check (#476).
@@ -382,6 +380,9 @@ Acceptance:
 - [ ] Complete remappable keyboard, mouse, and controller controls.
 - [ ] Complete keyboard-only navigation and screen-reader evaluation for text-heavy UI.
 - [ ] Test long sessions, repeated saves, corrupt-save recovery, and schema migrations.
+  - [x] In a disposable journey, repeat saves, reject a damaged primary, explicitly load
+    the previous checkpoint, then save and Continue again. Long sessions and the
+    broader migration matrix remain open.
 - [ ] Test local-model performance and constrained hardware behaviour.
 - [ ] Test provider rate limits, outages, cancellation, and credential removal.
 - [ ] Ensure diagnostics exclude credentials and dialogue content by default.

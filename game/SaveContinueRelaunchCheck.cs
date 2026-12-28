@@ -12,7 +12,8 @@ namespace Allrpcs.Game;
 /// Proves save → relaunch → continue: a fresh Main offers Continue, and continuing restores the
 /// transcript and character memory, the Seeker profile with its route access, and both body
 /// positions, without reopening customization. A save taken before customization continues into
-/// customization, and an unreadable save keeps the panel open until New game. Without a save, a
+/// customization. A rejected save can be recovered explicitly from the previous generation;
+/// neither failed reads nor recovery change the files. Without a save, a
 /// remembered Seeker this build cannot rebuild opens customization instead of offering Start as.
 /// </summary>
 public partial class SaveContinueRelaunchCheck : Node
@@ -30,7 +31,13 @@ public partial class SaveContinueRelaunchCheck : Node
     /// <inheritdoc />
     public override async void _Ready()
     {
-        if (OS.GetEnvironment(EnvironmentVariable) != "1") { return; }
+        if (DebugTestEnvironment.GetEnvironment(EnvironmentVariable) != "1") { return; }
+        if (!SaveDocumentStorageController.IsIsolatedSmokeCheck())
+        {
+            GD.PushError("Journey checks require disposable storage.");
+            GetTree().Quit(1);
+            return;
+        }
         string path = SaveDocumentStorageController.CurrentFilePath();
         try
         {
@@ -87,8 +94,7 @@ public partial class SaveContinueRelaunchCheck : Node
                 Require(Section(saved, section) == Section(resaved, section), $"The continued {section} matches the save exactly.");
             }
 
-            second.QueueFree();
-            await Frames(2);
+            await CheckJourneyRecovery(second, path);
 
             Node early = await Launch();
             InitializeMap(early);
@@ -107,6 +113,7 @@ public partial class SaveContinueRelaunchCheck : Node
             uncustomized.QueueFree();
             await Frames(2);
 
+            MainFlowCheckSteps.DeleteSave(path);
             File.WriteAllText(path, "{");
             Node corrupt = await Launch();
             (start, menu, seeker) = StartPanel(corrupt);
@@ -114,6 +121,7 @@ public partial class SaveContinueRelaunchCheck : Node
             start.GetNode<Button>("Continue").EmitSignal(BaseButton.SignalName.Pressed);
             await Frames(2);
             Require(start.Visible && !menu.Visible && !seeker.IsPhysicsProcessing()
+                && start.GetNode<Button>("Continue").Text == "CONTINUE"
                 && start.GetNode<Label>("Status").Text == NewGameStartPanelController.FailedStatusText,
                 "An unreadable save keeps the start panel open with the failure status.");
             // New game asks again, filled in; an appearance this build lacks leaves its prompt.
@@ -150,6 +158,100 @@ public partial class SaveContinueRelaunchCheck : Node
             File.Delete(NewGameStartPanelController.RememberedProfilePath());
             GetTree().Quit(1);
         }
+    }
+
+    private async Task CheckJourneyRecovery(Node session, string path)
+    {
+        string backup = FileSaveDocumentStore.BackupPathFor(path);
+        Button save = session.GetNode<Button>("CommandOverlay/SaveLoadPanel/Save");
+        string previous = File.ReadAllText(path);
+        Node2D body = session.GetNode<Node2D>("Seeker");
+        Vector2 checkpoint = body.GlobalPosition;
+        for (int step = 1; step <= 3; step++)
+        {
+            checkpoint = body.GlobalPosition;
+            body.GlobalPosition = SeekerMoved + Vector2.Right * (step * 4);
+            save.EmitSignal(BaseButton.SignalName.Pressed);
+            Require(session.GetNode<Label>("CommandOverlay/SaveLoadPanel/Status").Text == SaveLoadInputController.SavedStatusText
+                && File.ReadAllText(backup) == previous && File.ReadAllText(path) != previous,
+                $"Save {step} retained precisely the preceding journey.");
+            previous = File.ReadAllText(path);
+        }
+
+        session.QueueFree();
+        await Frames(4);
+        byte[] intact = File.ReadAllBytes(backup);
+        File.WriteAllText(path, "{");
+        Node attempt = await Launch();
+        var (start, menu, seeker) = StartPanel(attempt);
+        start.Begin();
+        Button resume = start.GetNode<Button>("Continue");
+        Label status = start.GetNode<Label>("Status");
+        void OfferBackup()
+        {
+            Require(resume.Text == "CONTINUE", "The primary save is always tried first.");
+            resume.EmitSignal(BaseButton.SignalName.Pressed);
+            Require(start.Visible && !menu.Visible && !seeker.IsPhysicsProcessing()
+                && resume.Text == "LOAD BACKUP" && resume.HasFocus()
+                && start.GetNode<Button>("NewGame").IsVisibleInTree()
+                && status.Text == NewGameStartPanelController.BackupOfferText
+                && File.ReadAllText(path) == "{" && File.ReadAllBytes(backup).SequenceEqual(intact),
+                "The player must choose recovery; neither file changed.");
+        }
+
+        // The file can change between offering recovery and activating the button.
+        foreach (bool removed in new[] { false, true })
+        {
+            OfferBackup();
+            if (removed) { File.Delete(backup); }
+            else { File.WriteAllText(backup, "{}"); }
+            resume.EmitSignal(BaseButton.SignalName.Pressed);
+            Require(start.Visible && !menu.Visible && !seeker.IsPhysicsProcessing()
+                && resume.Text == "CONTINUE" && status.Text == NewGameStartPanelController.BackupFailedText
+                && File.ReadAllText(path) == "{" && (removed ? !File.Exists(backup) : File.ReadAllText(backup) == "{}"),
+                "An invalid or missing backup keeps the title and does not write either file.");
+            File.WriteAllBytes(backup, intact);
+        }
+
+        OfferBackup();
+        await Frames(2);
+        Require(start.Visible && status.GetCombinedMinimumSize().Y <= 60
+            && resume.GetThemeFont("font").GetStringSize(resume.Text, fontSize: resume.GetThemeFontSize("font_size")).X
+                <= resume.Size.X - resume.GetThemeStylebox("normal").GetMinimumSize().X,
+            "The recovery choice fits the existing title controls and waits for input.");
+        attempt.GetNode<Button>("CommandOverlay/SaveLoadPanel/Save").EmitSignal(BaseButton.SignalName.Pressed);
+        Require(File.ReadAllText(path) == "{" && File.ReadAllBytes(backup).SequenceEqual(intact),
+            "Save cannot overwrite either file while recovery is offered.");
+        resume.EmitSignal(BaseButton.SignalName.Pressed);
+        await Frames(2);
+        Require(!start.Visible && !menu.Visible && seeker.IsPhysicsProcessing()
+            && seeker.GlobalPosition == checkpoint && File.ReadAllText(path) == "{"
+            && File.ReadAllBytes(backup).SequenceEqual(intact)
+            && attempt.GetNode<SeekerCustomizationSelectionSceneSource>("SeekerCustomizationSelectionSceneSource")
+                .CurrentState.SelectedProfile?.Identity.DisplayName == "Mara"
+            && attempt.GetNode<Label>("CommandOverlay/SaveLoadPanel/Status").Text == "BACKUP LOADED",
+            "The explicit choice resumed the previous position without changing either file.");
+        string restored = Assert(attempt.GetNode<SaveSnapshotJsonController>("SaveSnapshotJsonController")
+            .CaptureSerialized(), "Recovered journey can be saved again.");
+        foreach (string section in new[] { "characterMemory", "continuation" })
+        {
+            Require(Section(File.ReadAllText(backup), section) == Section(restored, section),
+                $"Recovery retained the exact {section}.");
+        }
+
+        attempt.GetNode<Button>("CommandOverlay/SaveLoadPanel/Save").EmitSignal(BaseButton.SignalName.Pressed);
+        Require(File.ReadAllText(path) == restored && File.ReadAllText(backup) == "{",
+            "Only the next explicit Save makes the recovered journey current and rotates the old file.");
+        attempt.QueueFree();
+        await Frames(4);
+        Node relaunched = await Launch();
+        (start, menu, seeker) = StartPanel(relaunched);
+        start.Begin();
+        start.GetNode<Button>("Continue").EmitSignal(BaseButton.SignalName.Pressed);
+        Require(!start.Visible && !menu.Visible && seeker.GlobalPosition == checkpoint,
+            "The resaved journey continues normally despite the damaged older generation.");
+        relaunched.QueueFree();
+        await Frames(4);
     }
 
     private async Task<Node> Launch()
