@@ -22,7 +22,9 @@ shutdown guard (PR #488), #467 save backup (PR #489), #462 Seeker reference gait
 #480 (PR #492) merged and were closed ([Healer acceptance](docs/superpowers/evidence/2026-11-07-healer-reference-gait-480-owner-acceptance.json));
 the Sage half of #480 is deferred (the Sage never walks), and pinning the Seeker's accepted frames at HEAD is #491.
 The approved [Forest gate](art-direction/forest-gate-art/README.md) merged as PR #493. Gate approach
-presentation (#494), the water cask and exit markers are separate scopes.
+presentation (#494) is the active slice; the water cask and exit markers are separate scopes. Journey
+backup recovery merged as PR #499 and was closed on 2026-12-29
+([closure](docs/superpowers/evidence/2026-12-29-journey-backup-recovery-closure.json)).
 
 The ending-screen correction (#458) is owner-merged as [PR #495](https://github.com/hherb/allrpcs/pull/495)
 on 2026-12-06. Final PR CI passed all four jobs (378 Godot passes, zero failures, three
@@ -60,33 +62,35 @@ The previously blocked native shutdown follow-up is [#496](https://github.com/hh
 <!-- active-slice:start -->
 ## Next bounded slice
 
-**journey-backup-recovery — Recover a playable journey after a damaged save** (in_progress).
+**forest-gate-greybox-494 — Stop greybox drawings around the closed forest gate** (in_progress).
 
-Roadmap item: - [ ] Test long sessions, repeated saves, corrupt-save recovery, and schema
-migrations.
+Roadmap item: - [ ] The complete opening region has a coherent, accessible visual and audio
+identity, and all
 
-Missing deliverable: Owner review and merge of playability/recover-journey. Implementation, full
-local quality and review-branch publication are complete.
+Missing deliverable: Owner review and merge of playability/forest-gate-greybox (#494).
+Implementation, affected checks, captures and review-branch publication are complete.
 
-On 2026-12-28 the owner selected 'Implement Load backup' after the isolated reproduction. Commit
-74fa1f20 offers the previous save only after a failed Continue. Full validation and explicit
-resaving were verified on disposable journeys. All 219 quality stages passed, including 6,188 .NET
-tests and 378 Godot passes with three existing quarantines. On resumption check whether the branch
-has merged before changing the queue. Do not repeat the implementation decision or rerun product
-checks for prose. No owner playthrough is inferred.
+On 2026-12-29 the owner asked to continue towards playability. The approach-boundary strokes and the
+clearing's ClosedForestPathOpening polygon keep Visible and collision but draw nothing
+(self_modulate alpha 0), as the gate line did in PR #493. scripts/check-forest-gate-greybox.gd
+passes with the change and fails without it; closed-forest-path, terrain-ground, background-route
+and navigation smokes and check-forest-gate-art pass. The dirt path offset west of the gate is
+accepted terrain and stays out of scope. On resumption check whether the branch merged before
+changing the queue.
 
-Done when: Verify owner merge of the published recovery change and record closure. Keep the broader
-Phase 11 item open for long sessions and migration coverage.
+Done when: Verify owner merge of the published change and record closure; close #494 except the
+terrain path offset.
 
 Expected outputs:
 
-- `game/NewGameStartPanelController.cs`
-- `game/SaveDocumentStorageController.cs`
-- `game/SaveContinueRelaunchCheck.cs`
-- `docs/superpowers/evidence/2026-12-28-journey-backup-recovery.md`
+- `game/Main.tscn`
+- `scripts/check-forest-gate-greybox.gd`
+- `scripts/capture-forest-gate-greybox.gd`
+- `art-direction/forest-gate-greybox/README.md`
 
-Boundary: Phase 11 journey recovery only. No real player files, backup writer or schema changes,
-automatic rollback, accepted artwork, deferred owner playthrough, merge or release.
+Boundary: Presentation of the two approach strokes and the gate-opening polygon only. No collision,
+navigation, accepted terrain or artwork, frozen forest-gate-art evidence, other region openings,
+merge or release.
 <!-- active-slice:end -->
 
 ## Verification and local exceptions
