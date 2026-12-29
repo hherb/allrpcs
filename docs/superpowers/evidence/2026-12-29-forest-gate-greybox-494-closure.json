@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "slice_id": "forest-gate-greybox-494",
+  "date": "2026-12-29",
+  "owner_action": {
+    "kind": "pull_request_merge",
+    "pull_request": "https://github.com/hherb/allrpcs/pull/500",
+    "merged_by": "hherb",
+    "merged_at_utc": "2026-12-29T03:41:14Z",
+    "reviewed_head": "b67b90dee17a74cd84a69324122e866ce81f3440",
+    "merge_commit": "ba7715075d630615ac6d0c5172bb7f8159d49595"
+  },
+  "verification": "art-direction/forest-gate-greybox/README.md",
+  "status": "All four PR checks passed. Issue #494 closed for the two approach strokes and the gate-opening polygon only. No change to navigation, collision or the accepted terrain path offset."
+}

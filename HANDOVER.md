@@ -22,7 +22,9 @@ shutdown guard (PR #488), #467 save backup (PR #489), #462 Seeker reference gait
 #480 (PR #492) merged and were closed ([Healer acceptance](docs/superpowers/evidence/2026-11-07-healer-reference-gait-480-owner-acceptance.json));
 the Sage half of #480 is deferred (the Sage never walks), and pinning the Seeker's accepted frames at HEAD is #491.
 The approved [Forest gate](art-direction/forest-gate-art/README.md) merged as PR #493. Gate approach
-presentation (#494) is the active slice; the water cask and exit markers are separate scopes. Journey
+presentation (#494) merged as [PR #500](https://github.com/hherb/allrpcs/pull/500) and closed
+on 2026-12-29 ([closure](docs/superpowers/evidence/2026-12-29-forest-gate-greybox-494-closure.json)).
+The terrain offset, water cask and exit markers are separate scopes. Journey
 backup recovery merged as PR #499 and was closed on 2026-12-29
 ([closure](docs/superpowers/evidence/2026-12-29-journey-backup-recovery-closure.json)).
 
@@ -62,35 +64,24 @@ The previously blocked native shutdown follow-up is [#496](https://github.com/hh
 <!-- active-slice:start -->
 ## Next bounded slice
 
-**forest-gate-greybox-494 — Stop greybox drawings around the closed forest gate** (in_progress).
+**journey-long-session — Verify journey continuity across a long session** (ready).
 
-Roadmap item: - [ ] The complete opening region has a coherent, accessible visual and audio
-identity, and all
+Roadmap item: - [ ] Test long sessions, repeated saves, corrupt-save recovery, and schema
+migrations.
 
-Missing deliverable: Owner review and merge of playability/forest-gate-greybox (#494).
-Implementation, affected checks, captures and review-branch publication are complete.
+Missing deliverable: A reproducible long-session check comparing saved and resumed journey state.
 
-On 2026-12-29 the owner asked to continue towards playability. The approach-boundary strokes and the
-clearing's ClosedForestPathOpening polygon keep Visible and collision but draw nothing
-(self_modulate alpha 0), as the gate line did in PR #493. scripts/check-forest-gate-greybox.gd
-passes with the change and fails without it; closed-forest-path, terrain-ground, background-route
-and navigation smokes and check-forest-gate-art pass. The dirt path offset west of the gate is
-accepted terrain and stays out of scope. On resumption check whether the branch merged before
-changing the queue.
+Use a disposable profile. Exercise ordinary travel and interactions across 100 save cycles, then
+relaunch and compare progress, inventory and world time with the final checkpoint.
 
-Done when: Verify owner merge of the published change and record closure; close #494 except the
-terrain path offset.
+Done when: Record the cycle count and state comparison, with a reproducible failure if a mismatch
+occurs. Keep schema migration coverage open.
 
 Expected outputs:
 
-- `game/Main.tscn`
-- `scripts/check-forest-gate-greybox.gd`
-- `scripts/capture-forest-gate-greybox.gd`
-- `art-direction/forest-gate-greybox/README.md`
+- `docs/superpowers/evidence/journey-long-session.md`
 
-Boundary: Presentation of the two approach strokes and the gate-opening polygon only. No collision,
-navigation, accepted terrain or artwork, frozen forest-gate-art evidence, other region openings,
-merge or release.
+Boundary: Test only. No real saves, runtime changes, recovery rework or owner playthrough claims.
 <!-- active-slice:end -->
 
 ## Verification and local exceptions
