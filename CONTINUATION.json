@@ -1370,6 +1370,26 @@
           "sha256": "8ab7f6449282ce7c95b9fb53c61a3e6abcda92b9e6a9743078feb7a5132f7aef"
         }
       ]
+    },
+    {
+      "id": "forest-gate-greybox-494",
+      "reason": "PR #500 merged and issue #494 closed on 2026-12-29. The terrain offset remains outside the overlay cleanup.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/2026-12-29-forest-gate-greybox-494-closure.json",
+          "sha256": "fb01b3372badc5b392d8ba7fd694c4fd817b44a63abda1a171c7ba306317120f"
+        }
+      ]
+    },
+    {
+      "id": "journey-long-session",
+      "reason": "PR #502 merged into the #501 review branch. The 100-save cold-relaunch exercise is complete; extended soak and migrations remain separate.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/journey-long-session.md",
+          "sha256": "36267c9091934d98a245bc083beecd4d528a69c4b06eb17037b4ab0e8f2220fb"
+        }
+      ]
     }
   ],
   "closed_workstreams": [
@@ -2034,6 +2054,26 @@
           "sha256": "8ab7f6449282ce7c95b9fb53c61a3e6abcda92b9e6a9743078feb7a5132f7aef"
         }
       ]
+    },
+    {
+      "id": "forest-gate-greybox-494",
+      "reason": "PR #500 merged and issue #494 closed on 2026-12-29. The terrain offset remains outside the overlay cleanup.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/2026-12-29-forest-gate-greybox-494-closure.json",
+          "sha256": "fb01b3372badc5b392d8ba7fd694c4fd817b44a63abda1a171c7ba306317120f"
+        }
+      ]
+    },
+    {
+      "id": "journey-long-session",
+      "reason": "PR #502 merged into the #501 review branch. The 100-save cold-relaunch exercise is complete; extended soak and migrations remain separate.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/journey-long-session.md",
+          "sha256": "36267c9091934d98a245bc083beecd4d528a69c4b06eb17037b4ab0e8f2220fb"
+        }
+      ]
     }
   ],
   "reopenings": [
@@ -2466,22 +2506,19 @@
     }
   ],
   "active_slice": {
-    "id": "forest-gate-greybox-494",
-    "title": "Stop greybox drawings around the closed forest gate",
-    "status": "in_progress",
-    "workstream": "forest-gate-greybox-494",
-    "authority_status": "owner_requested_playability_continuation_2026-12-29",
-    "roadmap_item": "- [ ] The complete opening region has a coherent, accessible visual and audio identity, and all",
-    "missing_deliverable": "Owner review and merge of playability/forest-gate-greybox (#494). Implementation, affected checks, captures and review-branch publication are complete.",
-    "instructions": "On 2026-12-29 the owner asked to continue towards playability. The approach-boundary strokes and the clearing's ClosedForestPathOpening polygon keep Visible and collision but draw nothing (self_modulate alpha 0), as the gate line did in PR #493. scripts/check-forest-gate-greybox.gd passes with the change and fails without it; closed-forest-path, terrain-ground, background-route and navigation smokes and check-forest-gate-art pass. The dirt path offset west of the gate is accepted terrain and stays out of scope. On resumption check whether the branch merged before changing the queue.",
-    "completion_condition": "Verify owner merge of the published change and record closure; close #494 except the terrain path offset.",
+    "id": "journey-schema-roundtrip",
+    "title": "Verify older journeys through migration and resave",
+    "status": "ready",
+    "workstream": "journey-schema-roundtrip",
+    "authority_status": "test_only_disposable_fixtures",
+    "roadmap_item": "- [ ] Test long sessions, repeated saves, corrupt-save recovery, and schema migrations.",
+    "missing_deliverable": "A cross-version check of supported legacy saves through current-format resave and reload.",
+    "instructions": "Reuse existing migration fixtures. Compare supported progress, inventory and world time after conversion and reload, accounting for documented defaults.",
+    "completion_condition": "Record a result or reproducible mismatch for every supported legacy version. Keep extended soak separate.",
     "outputs": [
-      "game/Main.tscn",
-      "scripts/check-forest-gate-greybox.gd",
-      "scripts/capture-forest-gate-greybox.gd",
-      "art-direction/forest-gate-greybox/README.md"
+      "docs/superpowers/evidence/journey-schema-roundtrip.md"
     ],
-    "boundary": "Presentation of the two approach strokes and the gate-opening polygon only. No collision, navigation, accepted terrain or artwork, frozen forest-gate-art evidence, other region openings, merge or release."
+    "boundary": "Disposable fixtures only. No player files, runtime or schema changes."
   },
   "deferred_slices": [
     {

@@ -381,8 +381,9 @@ Acceptance:
 - [ ] Complete keyboard-only navigation and screen-reader evaluation for text-heavy UI.
 - [ ] Test long sessions, repeated saves, corrupt-save recovery, and schema migrations.
   - [x] In a disposable journey, repeat saves, reject a damaged primary, explicitly load
-    the previous checkpoint, then save and Continue again. Long sessions and the
-    broader migration matrix remain open.
+    the previous checkpoint, then save and Continue again.
+  - [x] [100 disposable saves and a cold Continue](docs/superpowers/evidence/journey-long-session.md)
+    preserved progress, inventory and world time. Extended soak and migrations remain open.
 - [ ] Test local-model performance and constrained hardware behaviour.
 - [ ] Test provider rate limits, outages, cancellation, and credential removal.
 - [ ] Ensure diagnostics exclude credentials and dialogue content by default.
