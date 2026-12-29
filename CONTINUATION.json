@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "timezone": "Australia/Sydney",
   "authority_order": [
     "Current direct owner instruction",
@@ -1360,6 +1360,16 @@
           "sha256": "3912dcd2324ebabb78875624fd4bfd3c3a04cc04ef72142d88075b465d19b471"
         }
       ]
+    },
+    {
+      "id": "journey-backup-recovery",
+      "reason": "The owner merged PR #499 on 2026-12-28. Load backup after a failed Continue is complete. Keep the Phase 11 long-session and migration item open.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/2026-12-29-journey-backup-recovery-closure.json",
+          "sha256": "8ab7f6449282ce7c95b9fb53c61a3e6abcda92b9e6a9743078feb7a5132f7aef"
+        }
+      ]
     }
   ],
   "closed_workstreams": [
@@ -2014,6 +2024,16 @@
           "sha256": "3912dcd2324ebabb78875624fd4bfd3c3a04cc04ef72142d88075b465d19b471"
         }
       ]
+    },
+    {
+      "id": "journey-backup-recovery",
+      "reason": "The owner merged PR #499 on 2026-12-28. Load backup after a failed Continue is complete. Keep the Phase 11 long-session and migration item open.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/2026-12-29-journey-backup-recovery-closure.json",
+          "sha256": "8ab7f6449282ce7c95b9fb53c61a3e6abcda92b9e6a9743078feb7a5132f7aef"
+        }
+      ]
     }
   ],
   "reopenings": [
@@ -2446,22 +2466,22 @@
     }
   ],
   "active_slice": {
-    "id": "journey-backup-recovery",
-    "title": "Recover a playable journey after a damaged save",
+    "id": "forest-gate-greybox-494",
+    "title": "Stop greybox drawings around the closed forest gate",
     "status": "in_progress",
-    "workstream": "journey-backup-recovery",
-    "authority_status": "owner_approved_load_backup_2026-12-28",
-    "roadmap_item": "- [ ] Test long sessions, repeated saves, corrupt-save recovery, and schema migrations.",
-    "missing_deliverable": "Owner review and merge of playability/recover-journey. Implementation, full local quality and review-branch publication are complete.",
-    "instructions": "On 2026-12-28 the owner selected 'Implement Load backup' after the isolated reproduction. Commit 74fa1f20 offers the previous save only after a failed Continue. Full validation and explicit resaving were verified on disposable journeys. All 219 quality stages passed, including 6,188 .NET tests and 378 Godot passes with three existing quarantines. On resumption check whether the branch has merged before changing the queue. Do not repeat the implementation decision or rerun product checks for prose. No owner playthrough is inferred.",
-    "completion_condition": "Verify owner merge of the published recovery change and record closure. Keep the broader Phase 11 item open for long sessions and migration coverage.",
+    "workstream": "forest-gate-greybox-494",
+    "authority_status": "owner_requested_playability_continuation_2026-12-29",
+    "roadmap_item": "- [ ] The complete opening region has a coherent, accessible visual and audio identity, and all",
+    "missing_deliverable": "Owner review and merge of playability/forest-gate-greybox (#494). Implementation, affected checks, captures and review-branch publication are complete.",
+    "instructions": "On 2026-12-29 the owner asked to continue towards playability. The approach-boundary strokes and the clearing's ClosedForestPathOpening polygon keep Visible and collision but draw nothing (self_modulate alpha 0), as the gate line did in PR #493. scripts/check-forest-gate-greybox.gd passes with the change and fails without it; closed-forest-path, terrain-ground, background-route and navigation smokes and check-forest-gate-art pass. The dirt path offset west of the gate is accepted terrain and stays out of scope. On resumption check whether the branch merged before changing the queue.",
+    "completion_condition": "Verify owner merge of the published change and record closure; close #494 except the terrain path offset.",
     "outputs": [
-      "game/NewGameStartPanelController.cs",
-      "game/SaveDocumentStorageController.cs",
-      "game/SaveContinueRelaunchCheck.cs",
-      "docs/superpowers/evidence/2026-12-28-journey-backup-recovery.md"
+      "game/Main.tscn",
+      "scripts/check-forest-gate-greybox.gd",
+      "scripts/capture-forest-gate-greybox.gd",
+      "art-direction/forest-gate-greybox/README.md"
     ],
-    "boundary": "Phase 11 journey recovery only. No real player files, backup writer or schema changes, automatic rollback, accepted artwork, deferred owner playthrough, merge or release."
+    "boundary": "Presentation of the two approach strokes and the gate-opening polygon only. No collision, navigation, accepted terrain or artwork, frozen forest-gate-art evidence, other region openings, merge or release."
   },
   "deferred_slices": [
     {

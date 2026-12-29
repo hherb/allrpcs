@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "slice_id": "journey-backup-recovery",
+  "date": "2026-12-29",
+  "owner_action": {
+    "kind": "pull_request_merge",
+    "pull_request": "https://github.com/hherb/allrpcs/pull/499",
+    "merged_by": "hherb",
+    "merged_at_utc": "2026-12-28T20:31:21Z",
+    "reviewed_head": "ef445e96afc49657ef58348c575279480fbd1b43",
+    "merge_commit": "9c0ef3717a5e50833c4dc79675c57058bfb314aa"
+  },
+  "verification": "docs/superpowers/evidence/2026-12-28-journey-backup-recovery.md",
+  "status": "Owner merged the reviewed branch. Load backup after a failed Continue is closed; the broader Phase 11 long-session and migration item stays open."
+}

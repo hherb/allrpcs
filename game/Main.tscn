@@ -2428,6 +2428,7 @@ polygon = PackedVector2Array(473, 112, 521, 112, 521, 128, 473, 128)
 color = Color(0.918, 0.733, 0.31, 1)
 
 [node name="ClosedForestPathOpening" type="Polygon2D" parent="OpeningRegionWoodlandClearingSceneSource"]
+self_modulate = Color(1, 1, 1, 0)
 polygon = PackedVector2Array(414, 112, 462, 112, 462, 128, 414, 128)
 color = Color(0.918, 0.733, 0.31, 1)
 
@@ -2694,6 +2695,7 @@ script = ExtResource("325_opening_region_closed_forest_scene")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="OpeningRegionClosedForestPathSceneSource/ApproachBoundaries/ApproachBoundary1"]
 
 [node name="Line2D" type="Line2D" parent="OpeningRegionClosedForestPathSceneSource/ApproachBoundaries/ApproachBoundary1"]
+self_modulate = Color(1, 1, 1, 0)
 default_color = Color(0.145, 0.239, 0.157, 1)
 
 [node name="ApproachBoundary2" type="StaticBody2D" parent="OpeningRegionClosedForestPathSceneSource/ApproachBoundaries"]
@@ -2701,6 +2703,7 @@ default_color = Color(0.145, 0.239, 0.157, 1)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="OpeningRegionClosedForestPathSceneSource/ApproachBoundaries/ApproachBoundary2"]
 
 [node name="Line2D" type="Line2D" parent="OpeningRegionClosedForestPathSceneSource/ApproachBoundaries/ApproachBoundary2"]
+self_modulate = Color(1, 1, 1, 0)
 default_color = Color(0.145, 0.239, 0.157, 1)
 
 [node name="ClosedGate" type="StaticBody2D" parent="OpeningRegionClosedForestPathSceneSource"]

@@ -1,0 +1,13 @@
+{
+	"captures": {
+		"captures/forest-gate-seeker-at-gate.png": "8185fd1af6035c4d0fac966558b0c5ccedb4811a17d93db4223e1dccbcea4508",
+		"captures/forest-gate-seeker-away.png": "85c4cf30b8005145e0e99e70595bdd84eaafe5caa2d380a0bbc4bc26ab44862b"
+	},
+	"engine": "4.6.3-stable (official)",
+	"inputs": {
+		"res://../scripts/capture-forest-gate-art.gd": "d2a7f8ade6878e65e32781264bb07cfd66fb42c1b6285ce978cd63d3e7a16d21",
+		"res://Main.tscn": "b9e5f83858bd5d0ae2c96584cdb753d1774bfb5b3f4546a4c3dcd3b5a383c12c",
+		"res://art/runtime/structures/woodland-04.png": "e79e3e3155e6ba7e1b54df7359021377ab2a3360952052e10653550ee709476f"
+	},
+	"schema_version": 1
+}
