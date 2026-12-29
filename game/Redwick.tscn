@@ -1,0 +1,76 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://art/runtime/structures/village-01.png" id="cottage"]
+[ext_resource type="Texture2D" path="res://art/runtime/structures/village-02.png" id="store"]
+[ext_resource type="Texture2D" path="res://art/runtime/structures/village-03.png" id="stall"]
+[ext_resource type="Texture2D" path="res://art/runtime/structures/village-06.png" id="fence"]
+[ext_resource type="Texture2D" path="res://art/runtime/terrain/village-square-ground.png" id="earth"]
+[ext_resource type="Texture2D" path="res://art/runtime/plants/woodland-shrubs-01.png" id="bush"]
+[ext_resource type="Texture2D" path="res://art/runtime/plants/woodland-shrubs-07.png" id="green"]
+[ext_resource type="Texture2D" path="res://art/runtime/objects/woodland-rocks-03.png" id="stones"]
+
+[node name="Redwick" type="Node2D"]
+texture_filter = 2
+
+[node name="MarketGround" type="Sprite2D" parent="."]
+z_index = -83
+position = Vector2(0, -45)
+scale = Vector2(1.18, 0.69)
+texture = ExtResource("earth")
+
+[node name="Weaver" type="Sprite2D" parent="."]
+z_index = -4
+position = Vector2(-208, -78)
+scale = Vector2(0.58, 0.58)
+texture = ExtResource("cottage")
+offset = Vector2(0, -249)
+
+[node name="Store" type="Sprite2D" parent="."]
+z_index = -4
+position = Vector2(177, -62)
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("store")
+flip_h = true
+offset = Vector2(0, -259)
+
+[node name="Stall" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(0, -46)
+scale = Vector2(0.63, 0.63)
+texture = ExtResource("stall")
+offset = Vector2(0, -139)
+
+[node name="Fence" type="Sprite2D" parent="."]
+position = Vector2(116, 147)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("fence")
+
+[node name="Hedge" type="Sprite2D" parent="."]
+z_index = -3
+position = Vector2(-349, -98)
+texture = ExtResource("bush")
+
+[node name="HedgeEast" type="Sprite2D" parent="."]
+z_index = -3
+position = Vector2(244, -71)
+texture = ExtResource("green")
+
+[node name="Stones" type="Sprite2D" parent="."]
+position = Vector2(18, 139)
+texture = ExtResource("stones")
+
+[node name="Brush" type="Sprite2D" parent="."]
+position = Vector2(215, 125)
+texture = ExtResource("bush")
+flip_h = true
+
+[node name="Name" type="Label" parent="."]
+z_index = 5
+offset_left = -108.0
+offset_top = 61.0
+offset_right = 108.0
+offset_bottom = 86.0
+theme_override_colors/font_outline_color = Color(0.115, 0.085, 0.056, 0.95)
+theme_override_constants/outline_size = 5
+text = "REDWICK MARKET"
+horizontal_alignment = 1

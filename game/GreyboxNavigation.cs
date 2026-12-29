@@ -109,6 +109,18 @@ public partial class GreyboxNavigation : NavigationRegion2D
     public override void _Ready()
     {
         AddRoutePresentation();
+        var market = OpeningRegionProjectionSource.Redwick;
+        var edge = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/redwick-road.gdshader") };
+        var east = CreateStraightPathPresentation(OpeningRegionLayoutGeometry.Anchors["village-square"], market);
+        east.Name = "RedwickRoad";
+        east.Material = edge;
+        east.ZIndex = -74;
+        AddChild(east);
+        var lane = CreateStraightPathPresentation(market, OpeningRegionLayoutGeometry.Anchors["healer-garden"]);
+        lane.Name = "RedwickGardenLane";
+        lane.Material = edge;
+        lane.ZIndex = -75;
+        AddChild(lane);
     }
 
     private void AddRoutePresentation()
@@ -616,6 +628,19 @@ public partial class GreyboxNavigation : NavigationRegion2D
                 OpeningRegionLayoutGeometry.Anchors[secondId],
                 halfWidthPixels);
         }
+
+        Vector2 market = OpeningRegionProjectionSource.Redwick;
+        AddRouteCells(cells, OpeningRegionLayoutGeometry.Anchors["village-square"], market, halfWidthPixels);
+        AddRouteCells(cells, market, OpeningRegionLayoutGeometry.Anchors["healer-garden"], halfWidthPixels);
+        float margin = addAnchorClearance ? OpeningRegionProjectionSource.MinimumPathClearancePixels : 0.0f;
+        // The east road must not introduce a horizontal collision edge inside the
+        // square. The authored SquareTop wall owns contact, not the route grid.
+        var square = OpeningRegionVillageTransitionGeometry.VillageSquareBounds;
+        float north = addAnchorClearance ? square.Top + margin : square.Top - OpeningRegionLayoutGeometry.RouteCellSizePixels;
+        AddAreaCells(cells, OpeningRegionVillageTransitionGeometry.VillageSquareAnchorX - halfWidthPixels,
+            north, square.Right - margin, market.Y);
+        AddAreaCells(cells, market.X - 168 + margin, market.Y - 60 + margin,
+            market.X + 168 - margin, market.Y + 92 - margin);
 
         AddVillageEdgeAreaCells(cells, addAnchorClearance);
         AddSickhouseAreaCells(cells, addAnchorClearance);

@@ -1,4 +1,4 @@
-[gd_scene load_steps=252 format=3]
+[gd_scene load_steps=253 format=3]
 
 [ext_resource type="Script" path="res://Main.cs" id="1_main"]
 [ext_resource type="Script" path="res://Seeker.cs" id="2_seeker"]
@@ -441,6 +441,7 @@
 [ext_resource type="Script" path="res://CommandPanelLayout.cs" id="command_panel_layout"]
 
 [ext_resource type="PackedScene" path="res://MapStructuresPresentation.tscn" id="map_structures"]
+[ext_resource type="PackedScene" path="res://Redwick.tscn" id="redwick_market"]
 
 [ext_resource type="Script" path="res://GameplaySettingsLayout.cs" id="gameplay_settings_layout"]
 [ext_resource type="Script" path="res://RetainedStreamCrossingPresentation.cs" id="retained_stream_presentation"]
@@ -3843,6 +3844,9 @@ script = ExtResource("retained_stream_presentation")
 script = ExtResource("character_depth_order")
 
 [node name="MapStructuresPresentation" parent="." instance=ExtResource("map_structures")]
+
+[node name="Redwick" parent="." instance=ExtResource("redwick_market")]
+position = Vector2(2864, 900)
 
 [node name="WholeChannelPresentation" type="Node2D" parent="."]
 script = ExtResource("441_channel_owner")

@@ -113,6 +113,18 @@ public partial class OpeningRegionVillageTransitionSceneSource : Node2D
             }
 
             body.Position = Vector2.Zero;
+            if (body.Name == "SquareRight")
+            {
+                float y = OpeningRegionProjectionSource.Redwick.Y;
+                collision.Shape = new ConcavePolygonShape2D
+                {
+                    Segments = [new(square.Right, square.Top),
+                        new(square.Right, y - half),
+                        new(square.Right, y + half),
+                        new(square.Right, square.Bottom)],
+                };
+                continue;
+            }
             collision.Shape = new SegmentShape2D
             {
                 A = ToGodot(segments[index].Start),

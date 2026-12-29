@@ -29,6 +29,11 @@ public partial class OpeningRegionProjectionSource : Node2D
     /// <summary>Gets the validated projection created from the exact topology and scene anchors.</summary>
     public OpeningRegionProjection Projection { get; private set; } = null!;
 
+    // Scenario and audio bindings own the original eleven anchors. Travel adds the
+    // eastern village without rebinding those owners or replacing their approved layout.
+    internal OpeningRegionProjection TravelProjection { get; private set; } = null!;
+    internal static readonly Vector2 Redwick = new(2864, 900);
+
     /// <inheritdoc />
     public override void _Ready()
     {
@@ -64,6 +69,11 @@ public partial class OpeningRegionProjectionSource : Node2D
             MinimumPathClearancePixels,
             MinimumLandmarkClearancePixels,
             anchors);
+        var travel = RepresentativeOpeningRegionSource.WithRedwick(topology);
+        TravelProjection = new OpeningRegionProjection(travel, WorldBounds, MinimumPathClearancePixels,
+            MinimumLandmarkClearancePixels, [.. anchors,
+                new OpeningRegionAnchor(
+                travel.Locations.Single(place => place.Identity.Id.Value == "redwick"), ToNumerics(Redwick))]);
     }
 
     private static NumericsVector2 ToNumerics(Vector2 position) =>

@@ -72,22 +72,23 @@ The previously blocked native shutdown follow-up is [#496](https://github.com/hh
 Roadmap item: - [ ] Let Orin offer a personal mystery before treatment, with two leads playable in
 either order.
 
-Missing deliverable: Review and merge of play/orins-last-load.
+Missing deliverable: Review and merge of PR #503, including the Redwick extension.
 
-Both lead orders and the original ending passed focused checks. Check the review branch before
-recording closure. The next play-first priority is a new walkable landscape route, not release
-hardening.
+The owner requested a second village Orin can point the Seeker toward. Redwick adds the east road, a
+return lane to the garden and an optional message. Preserve both original lead orders and the
+independent patient consultation. Check PR #503 before recording closure.
 
-Done when: Verify both lead orders, repeated visits, map reports and the independent recovery
-sequence. Record closure on merge.
+Done when: Verify reported and independent visits, a return to Orin and both routes. Record closure
+on merge.
 
 Expected outputs:
 
 - `game/OpeningRegionSageConsultationInputCoordinator.cs`
+- `game/Redwick.tscn`
 - `docs/superpowers/evidence/orins-last-load.md`
 
-Boundary: New story content only. No legacy saves, artwork changes, new input scheme or forced quest
-order.
+Boundary: Orin's story and the requested second village. Use existing approved paint. No legacy
+saves, new input scheme or forced quest order.
 <!-- active-slice:end -->
 
 ## Verification and local exceptions

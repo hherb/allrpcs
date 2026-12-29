@@ -11,6 +11,10 @@ abandoned wagon. At the wagon, focus the strap and use **F**, **E**, then **R**
 to search with the field lens. Return to Orin with either finding, then both.
 These are the default bindings. You can ignore this story and still help the patient.
 
+Or head east through the square to **Redwick**. Walk up to the market stall
+between the cottages, then take the news back to Orin. The southwest lane
+leads to the Healer's Garden. You can discover Redwick without directions.
+
 ## Development status
 
 Allrpcs is a Godot 4.6 .NET game under development. Its bounded-camera movement, navigation,
@@ -1379,7 +1383,7 @@ first explicit M-key map open, unless Orin has already given directions, initial
 from that exact map catalogue and the old-shrine discovery scenario. It also routes the exact
 already-noticed stream-residue evidence retained before route progress existed. Later physical
 anchor visits verify their safe map locations automatically. Orin's introduction reports
-only the stream, laundry and wagon, never coordinates or hidden evidence.
+the stream, laundry, wagon and Redwick, never coordinates or hidden evidence.
 
 The opening region now has three asset-neutral, provider-neutral investigation routes. The
 stream/laundry route retains only `stream`, `abandoned-laundry`, and `residue`; the shrine route

@@ -38,6 +38,12 @@ public partial class OpeningRegionSageConsultationInputSmokeCheck : Node
         _ = delta;
         if (stage == 0)
         {
+            if (OS.GetEnvironment("ALLRPCS_LAST_LOAD") is "redwick" or "explore")
+            {
+                SetProcess(false);
+                VerifyRedwick(OS.GetEnvironment("ALLRPCS_LAST_LOAD") == "explore");
+                return;
+            }
             if (OS.GetEnvironment("ALLRPCS_LAST_LOAD") is "stream" or "wagon")
             {
                 SetProcess(false);
@@ -52,6 +58,75 @@ public partial class OpeningRegionSageConsultationInputSmokeCheck : Node
 
         SetProcess(false);
         VerifyConsultation();
+    }
+
+    private async void VerifyRedwick(bool explore)
+    {
+        try
+        {
+            var main = GetNode<Main>("..");
+            var seeker = main.GetNode<Seeker>("Seeker");
+            var map = main.GetNode<SeekerMapController>("SeekerMapController");
+            var status = main.GetNode<Label>("CommandOverlay/Panel/RecoveryStatus");
+            var coordinator = main.GetNode<OpeningRegionSageConsultationInputCoordinator>(
+                "OpeningRegionSageConsultationInputCoordinator");
+            var snapshots = main.GetNode<SaveSnapshotJsonController>("SaveSnapshotJsonController");
+            var market = main.GetNode<Node2D>("Redwick").GlobalPosition;
+            var start = new Vector2(2220, 900);
+            seeker.GlobalPosition = start;
+            main.GetNode<Healer>("Healer").CommandWait();
+            for (int i = 0; i < 4; i++) { await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame); }
+            if (!explore)
+            {
+                coordinator._UnhandledInput(Action(ConsultationAction, true));
+                MainFlowCheckSteps.Require(status.Text.Contains("Redwick", StringComparison.Ordinal)
+                    && map.Map!.ReportedLocations.Any(place => place.Id.Value == "redwick")
+                    && !map.Map.VerifiedLocations.Any(place => place.Id.Value == "redwick"), "Orin's lead");
+            }
+            else { MainFlowCheckSteps.Require(map.Map is null, "No prior directions"); }
+
+            var navigation = main.GetNode<NavigationRegion2D>("GreyboxNavigation").GetNavigationMap();
+            foreach (Vector2 end in new[] { start, OpeningRegionLayoutGeometry.Anchors["healer-garden"] })
+            {
+                var path = NavigationServer2D.MapGetPath(navigation, market, end, true);
+                MainFlowCheckSteps.Require(path.Length >= 2 && path[0].DistanceTo(market) < 1
+                    && path[^1].DistanceTo(end) < 1 && !seeker.TestMove(new Transform2D(0, market), end - market),
+                    $"Blocked Redwick lane to {end}");
+            }
+            async Task Walk(string direction, Vector2 target)
+            {
+                Input.ActionPress(direction);
+                try
+                {
+                    for (int i = 0; i < 210 && seeker.GlobalPosition.DistanceTo(target) > 4; i++)
+                    {
+                        await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+                    }
+                }
+                finally { Input.ActionRelease(direction); }
+                MainFlowCheckSteps.Require(seeker.GlobalPosition.DistanceTo(target) <= 4,
+                    $"Failed {direction}: {seeker.GlobalPosition}");
+            }
+            await Walk("move_right", market);
+            MainFlowCheckSteps.Require(status.Text.Contains("Two knots", StringComparison.Ordinal)
+                && map.Map!.VerifiedLocations.Any(place => place.Id.Value == "redwick")
+                && !map.Map.ReportedLocations.Any(place => place.Id.Value == "redwick"), "Market visit");
+            if (!explore)
+            {
+                string saved = snapshots.CaptureSerialized() ?? throw new InvalidOperationException("No checkpoint");
+                MainFlowCheckSteps.Require(snapshots.TryRestoreSerialized(saved), "Reload at Redwick");
+            }
+            await Walk("move_left", start);
+            if (explore) { coordinator._UnhandledInput(Action(ConsultationAction, true)); }
+            coordinator._UnhandledInput(Action(ConsultationAction, true));
+            MainFlowCheckSteps.Require(status.Text.Contains("Two knots?", StringComparison.Ordinal)
+                && coordinator.Consultation is null, $"Missing Redwick reply: {status.Text}");
+            coordinator._UnhandledInput(Action(ConsultationAction, true));
+            MainFlowCheckSteps.Require(status.Text.Contains("North", StringComparison.Ordinal), "Original leads still open");
+            GD.Print($"PASS: Redwick round trip, independent exploration={explore}");
+            GetTree().Quit();
+        }
+        catch (Exception error) { Fail(error.ToString()); }
     }
 
     private void VerifyLastLoad(bool streamFirst)
@@ -101,7 +176,7 @@ public partial class OpeningRegionSageConsultationInputSmokeCheck : Node
         if (!streamFirst) { MainFlowCheckSteps.InitializeMap(main); }
         Ask("My son");
         MainFlowCheckSteps.Require(map.Map!.ReportedLocations.Select(place => place.Id.Value).ToHashSet()
-            .SetEquals(["stream", "abandoned-laundry", "abandoned-wagon"])
+            .SetEquals(["stream", "abandoned-laundry", "abandoned-wagon", "redwick"])
             && map.Map.VerifiedLocations.Count == 0 && ReferenceEquals(world.WorldTime, time), "Hearsay is not a visit");
         MainFlowCheckSteps.InitializeMap(main);
         MainFlowCheckSteps.Require(main.GetNode<Label>("SeekerMapPanel/Panel/Scroll/Content").Text

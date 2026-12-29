@@ -37,3 +37,27 @@ rebind to the live owner only after validating IDs. No schema change.
 The focused suite passed 15 launches, including the original consultation,
 recovery, map, journal, discovery, Save/Continue and ending checks. Some
 launches reported an ObjectDB cleanup warning on exit.
+
+## Redwick
+
+The owner asked to “Add a second village location Orin can point the Seeker toward”.
+The east road connects the square to Redwick market. A lane returns southwest to the
+Healer's Garden. The village uses the unmodified approved cottage, stall and fence
+exports from the structures batch. The travel projection extends the original
+eleven-site scenario for visits without changing its historical approval hash.
+
+The two additional Main checks walk the Seeker east and back with gameplay inputs,
+probe the garden lane with navigation and swept collision, and check Orin's new
+reply without completing the formal consultation. One follows directions and reloads
+at market; the other discovers the stall without opening the map or meeting Orin.
+Both passed. After sourcing the smoke library and setting the two exports above:
+
+```sh
+for lead in redwick explore; do
+    run_check 600 ALLRPCS_OPENING_REGION_SAGE_CONSULTATION_INPUT_CHECK=1 \
+        ALLRPCS_LAST_LOAD="$lead" godot --fixed-fps 60 --headless --path game
+done
+```
+
+For landscape-only captures run `godot --path game --script ../scripts/capture-redwick.gd`
+with a renderer. This hides interface layers and frames the two views under `artifacts/redwick/`.

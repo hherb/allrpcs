@@ -93,6 +93,8 @@ release hardening. Give players reasons to leave the square and return with a di
 - [ ] Let Orin offer a personal mystery before treatment, with two leads playable in either order.
 - [ ] Extend the walkable landscape beyond the current paths with a second way home,
   a distinctive landmark and a reason to take the longer way.
+  - Redwick connects the square and the Healer's Garden. The market message and
+    Orin's response are part of the same open story review, PR #503.
 - [ ] Give a new encountered character a stake in the outbreak and a distinctive possession
   the player can examine, return or keep, with consequences in later conversation.
 

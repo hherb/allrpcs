@@ -2530,16 +2530,17 @@
     "title": "The last load: Orin's missing son",
     "status": "in_progress",
     "workstream": "orins-last-load",
-    "authority_status": "owner_play_first_2026-12-29",
+    "authority_status": "owner_play_first_and_second_village_2026-12-29",
     "roadmap_item": "- [ ] Let Orin offer a personal mystery before treatment, with two leads playable in either order.",
-    "missing_deliverable": "Review and merge of play/orins-last-load.",
-    "instructions": "Both lead orders and the original ending passed focused checks. Check the review branch before recording closure. The next play-first priority is a new walkable landscape route, not release hardening.",
-    "completion_condition": "Verify both lead orders, repeated visits, map reports and the independent recovery sequence. Record closure on merge.",
+    "missing_deliverable": "Review and merge of PR #503, including the Redwick extension.",
+    "instructions": "The owner requested a second village Orin can point the Seeker toward. Redwick adds the east road, a return lane to the garden and an optional message. Preserve both original lead orders and the independent patient consultation. Check PR #503 before recording closure.",
+    "completion_condition": "Verify reported and independent visits, a return to Orin and both routes. Record closure on merge.",
     "outputs": [
       "game/OpeningRegionSageConsultationInputCoordinator.cs",
+      "game/Redwick.tscn",
       "docs/superpowers/evidence/orins-last-load.md"
     ],
-    "boundary": "New story content only. No legacy saves, artwork changes, new input scheme or forced quest order."
+    "boundary": "Orin's story and the requested second village. Use existing approved paint. No legacy saves, new input scheme or forced quest order."
   },
   "deferred_slices": [
     {

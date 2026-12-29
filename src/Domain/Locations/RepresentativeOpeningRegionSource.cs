@@ -5,6 +5,17 @@ namespace Allrpcs.Domain.Locations;
 /// <summary>Authors the complete location topology required by the opening vertical slice.</summary>
 public static class RepresentativeOpeningRegionSource
 {
+    /// <summary>Extends the original scenario without changing its retained location identities.</summary>
+    public static OpeningRegionSnapshot WithRedwick(OpeningRegionSnapshot original)
+    {
+        ArgumentNullException.ThrowIfNull(original);
+        Location square = original.Locations.Single(place => place.Identity.Id.Value == "village-square");
+        Location garden = original.Locations.Single(place => place.Identity.Id.Value == "healer-garden");
+        Location redwick = Location("redwick", "Redwick", "A weaving village with a stall for messages from the road.");
+        return new OpeningRegionSnapshot(original.EntryLocation, [.. original.Locations, redwick],
+            [.. original.Connections, new(square, redwick), new(redwick, garden)]);
+    }
+
     /// <summary>Creates one fresh continuous multi-route opening-region graph.</summary>
     public static OpeningRegionSnapshot Create()
     {

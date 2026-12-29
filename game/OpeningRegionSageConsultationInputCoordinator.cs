@@ -1,5 +1,4 @@
 using Allrpcs.Application.Dialogue;
-using Allrpcs.Application.Investigations;
 using Allrpcs.Application.Journal;
 using Allrpcs.Application.Navigation;
 using Allrpcs.Domain.Characters;
@@ -133,16 +132,9 @@ public partial class OpeningRegionSageConsultationInputCoordinator : Node
             return;
         }
 
-        // A first conversation can precede the first map open. Set up both halves of map state
-        // without showing a modal, changing focus, or pretending the Seeker has visited a site.
-        if (map.Map is null && !map.TryInitialize(seeker)) { return; }
+        if (!GetNode<SeekerMapOpenCloseInputController>("../SeekerMapOpenCloseInputController")
+            .TryPrepareStoryMap()) { return; }
         var catalogue = map.Catalogue!;
-        if (routes.Progress is null)
-        {
-            var scenario = GetNode<OpeningRegionOldShrineSceneSource>("../OpeningRegionOldShrineSceneSource").DiscoveryScenario;
-            if (!routes.TryInitialize(RepresentativeOpeningRegionInvestigationRouteSource.Create(catalogue, scenario),
-                catalogue, scenario)) { return; }
-        }
 
         var before = journal.Journal!;
         var clues = routes.Progress!.Entries.SelectMany(entry => entry.RecordedEvidenceIds)
@@ -152,12 +144,14 @@ public partial class OpeningRegionSageConsultationInputCoordinator : Node
             "../Seeker/FocusedSearchActivityController").Perception!.Entries.Any(entry =>
                 entry.ObjectId.Value == "wagon-clue" && entry.VisibilityState == Allrpcs.Domain.Perception.VisibilityState.Identified);
         bool heard = HeardLastLoad(before, orin);
-        string line = !heard ? LastLoad : (clues.Contains("residue"), strap) switch
+        bool news = map.Map!.VerifiedLocations.Any(place => place.Id.Value == "redwick")
+            && !before.Testimony!.Entries.Any(entry => entry.SpeakerCharacterId == orin && entry.Text == RedwickReply);
+        string line = !heard ? LastLoad : news ? RedwickReply : (clues.Contains("residue"), strap) switch
         {
             (true, true) => "I tied the sickhouse sheets with that strap. I sent him to wash them.\nThey barred my boy from the village. I never told them it was my order.",
             (true, false) => "Red thread in that stain? I used the last of mine on his harness.\nTake your lens to the wagon on the south road. Check the lashings.",
             (false, true) => "I stitched that strap myself. Red was all I had.\nTry the stream by the laundry. He always rinsed the cart there.",
-            _ => "North to the stream, or south to the wagon. Take your lens.\nCome back and tell me what you find.",
+            _ => "North to the stream, south to the wagon, east to Redwick market.\nTake your lens. Come back and tell me what you find.",
         };
         var delivery = new DialogueDelivery(new DialogueUtterance(orin, line), DialogueDeliveryMode.OrdinarySpeech);
         if (!dialogue.TryOccur(delivery, ToNumerics(sagePosition.GlobalPosition), ConsultationRangePixels,
@@ -175,7 +169,7 @@ public partial class OpeningRegionSageConsultationInputCoordinator : Node
         var source = testimonySection.Entries.First(entry => entry.SpeakerCharacterId == orin && entry.Text == line);
         var reporting = GetNode<SeekerMapTestimonyReportingCoordinator>("../SeekerMapTestimonyReportingCoordinator");
         foreach (var place in catalogue.Locations.Where(place =>
-            place.Id.Value is "stream" or "abandoned-laundry" or "abandoned-wagon"))
+            place.Id.Value is "stream" or "abandoned-laundry" or "abandoned-wagon" or "redwick"))
         {
             if (map.Map!.VerifiedLocations.Contains(place) || map.Map.ReportedLocations.Contains(place)) { continue; }
             _ = reporting.TryReport(map.Map, updated, testimonySection, seeker, source, place);
@@ -183,7 +177,10 @@ public partial class OpeningRegionSageConsultationInputCoordinator : Node
     }
 
     private const string LastLoad =
-        "My son took a load from the laundry by the stream.\nHis wagon came back without him. South road. Will you look?";
+        "My son took a load from the laundry by the stream.\nHis wagon came back without him. It's on the south road.\nTry Redwick, the village east of here. He leaves word at the stall.";
+
+    private const string RedwickReply =
+        "Two knots? I taught him that when he was too small to write.\nIt means ‘I'm safe’. All this time I thought he'd drowned.";
 
     private static bool HeardLastLoad(JournalSnapshot journal, CharacterId orin) =>
         journal.Testimony!.Entries.Any(entry => entry.SpeakerCharacterId == orin && entry.Text == LastLoad);
