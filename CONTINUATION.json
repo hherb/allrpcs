@@ -2488,14 +2488,16 @@
   "active_slice": {
     "id": "journey-long-session",
     "title": "Verify journey continuity across a long session",
-    "status": "ready",
+    "status": "in_progress",
     "workstream": "journey-long-session",
     "authority_status": "existing_playability_request_disposable_tests_only",
     "roadmap_item": "- [ ] Test long sessions, repeated saves, corrupt-save recovery, and schema migrations.",
-    "missing_deliverable": "A reproducible long-session check comparing saved and resumed journey state.",
-    "instructions": "Use a disposable profile. Exercise ordinary travel and interactions across 100 save cycles, then relaunch and compare progress, inventory and world time with the final checkpoint.",
-    "completion_condition": "Record the cycle count and state comparison, with a reproducible failure if a mismatch occurs. Keep schema migration coverage open.",
+    "missing_deliverable": "Review and merge of the test-only branch test/journey-long-session.",
+    "instructions": "The 100-cycle test passed with 99 exact backups and a full snapshot match at cold Continue. See the evidence for post-load movement and the ObjectDB shutdown warning. Check merge status before changing the queue.",
+    "completion_condition": "Record closure after merge. Keep extended soak and schema migration coverage open.",
     "outputs": [
+      "scripts/check-long-journey.sh",
+      "game/IngredientRemedyFlowCheck.cs",
       "docs/superpowers/evidence/journey-long-session.md"
     ],
     "boundary": "Test only. No real saves, runtime changes, recovery rework or owner playthrough claims."

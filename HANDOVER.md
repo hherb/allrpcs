@@ -64,21 +64,23 @@ The previously blocked native shutdown follow-up is [#496](https://github.com/hh
 <!-- active-slice:start -->
 ## Next bounded slice
 
-**journey-long-session — Verify journey continuity across a long session** (ready).
+**journey-long-session — Verify journey continuity across a long session** (in_progress).
 
 Roadmap item: - [ ] Test long sessions, repeated saves, corrupt-save recovery, and schema
 migrations.
 
-Missing deliverable: A reproducible long-session check comparing saved and resumed journey state.
+Missing deliverable: Review and merge of the test-only branch test/journey-long-session.
 
-Use a disposable profile. Exercise ordinary travel and interactions across 100 save cycles, then
-relaunch and compare progress, inventory and world time with the final checkpoint.
+The 100-cycle test passed with 99 exact backups and a full snapshot match at cold Continue. See the
+evidence for post-load movement and the ObjectDB shutdown warning. Check merge status before
+changing the queue.
 
-Done when: Record the cycle count and state comparison, with a reproducible failure if a mismatch
-occurs. Keep schema migration coverage open.
+Done when: Record closure after merge. Keep extended soak and schema migration coverage open.
 
 Expected outputs:
 
+- `scripts/check-long-journey.sh`
+- `game/IngredientRemedyFlowCheck.cs`
 - `docs/superpowers/evidence/journey-long-session.md`
 
 Boundary: Test only. No real saves, runtime changes, recovery rework or owner playthrough claims.

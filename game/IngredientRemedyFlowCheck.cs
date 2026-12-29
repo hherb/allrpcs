@@ -36,13 +36,40 @@ public partial class IngredientRemedyFlowCheck : Node
     public override async void _Ready()
     {
         if (OS.GetEnvironment(EnvironmentVariable) != "1") { return; }
+        if (!SaveDocumentStorageController.IsIsolatedSmokeCheck())
+        {
+            GD.PushError("Ingredient checks require disposable storage.");
+            GetTree().Quit(1);
+            return;
+        }
         string path = SaveDocumentStorageController.CurrentFilePath();
         try
         {
             Engine.MaxFps = 60;
+            string mode = OS.GetEnvironment("ALLRPCS_LONG_JOURNEY");
+            if (mode.Length > 0)
+            {
+                Require(!File.Exists(path) && !File.Exists(NewGameStartPanelController.RememberedProfilePath()),
+                    "Long journeys require empty smoke storage.");
+                if (mode == "resume")
+                {
+                    await ResumeJourney(path);
+                    GetTree().Quit();
+                    return;
+                }
+                Require(mode == "write", "Unknown journey mode.");
+            }
             DeleteSave(path);
             Node first = await Launch();
+            if (mode == "write")
+            {
+                first.GetNode<NewGameStartPanelController>("SeekerCustomizationOverlay/StartPanel").Begin();
+            }
             Customize(first);
+            if (mode == "write")
+            {
+                Require(File.Exists(NewGameStartPanelController.RememberedProfilePath()), "Missing disposable profile.");
+            }
             CharacterId seekerId = Seeker(first);
             CharacterId healerId = Healer(first);
             InventoryController inventory = first.GetNode<InventoryController>("InventoryController");
@@ -116,6 +143,12 @@ public partial class IngredientRemedyFlowCheck : Node
                 "The Healer gave the moonwort to the Seeker.");
 
             InitializeMap(first);
+            if (mode == "write")
+            {
+                await SaveJourney(first, path);
+                GetTree().Quit();
+                return;
+            }
             first.GetNode<Button>("CommandOverlay/SaveLoadPanel/Save").EmitSignal(BaseButton.SignalName.Pressed);
             Require(first.GetNode<Label>("CommandOverlay/SaveLoadPanel/Status").Text == SaveLoadInputController.SavedStatusText,
                 "The first session saved.");
@@ -199,6 +232,103 @@ public partial class IngredientRemedyFlowCheck : Node
             DeleteSave(path);
             GetTree().Quit(1);
         }
+    }
+
+    private static string Handoff(string file) =>
+        Path.Combine(Path.GetTempPath(), $"journey-{file}.json");
+
+    private async Task SaveJourney(Node main, string path)
+    {
+        Node2D body = main.GetNode<Node2D>("Seeker");
+        body.GlobalPosition = new(2260, 1010);
+        string backup = Allrpcs.Infrastructure.Persistence.FileSaveDocumentStore.BackupPathFor(path);
+        string? last = null;
+        float distance = 0;
+        for (int cycle = 1; cycle <= 100; cycle++)
+        {
+            GetViewport().GuiGetFocusOwner()?.ReleaseFocus();
+            await Frames(2);
+            Require(body.IsPhysicsProcessing() && ControlInputContext.WorldAllowed(body),
+                $"Movement blocked at {cycle}: physics={body.IsPhysicsProcessing()}, focus={GetViewport().GuiGetFocusOwner()}");
+            Vector2 before = body.GlobalPosition;
+            string action = cycle % 2 == 1 ? "move_right" : "move_left";
+            Input.ActionPress(action);
+            for (int tick = 0; tick < 12; tick++)
+            {
+                await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+            }
+            Input.ActionRelease(action);
+            await Frames(2);
+            float moved = before.DistanceTo(body.GlobalPosition);
+            Require(moved > 0, $"No travel at cycle {cycle} ({before}).");
+            distance += moved;
+            Press(main, "SeekerMapOpenCloseInputController", "map_toggle");
+            Require(main.GetNode<CanvasLayer>("SeekerMapPanel").Visible, $"Map did not open at {cycle}.");
+            Press(main, "SeekerMapOpenCloseInputController", "map_toggle");
+            Require(!main.GetNode<CanvasLayer>("SeekerMapPanel").Visible, $"Map did not close at {cycle}.");
+            main.GetNode<Button>("CommandOverlay/SaveLoadPanel/Save").EmitSignal(BaseButton.SignalName.Pressed);
+            // The first Save initializes the journal. Compare before another frame can run.
+            string? live = main.GetNode<SaveSnapshotJsonController>("SaveSnapshotJsonController").CaptureSerialized();
+            string saved = File.ReadAllText(path);
+            Require(main.GetNode<Label>("CommandOverlay/SaveLoadPanel/Status").Text == SaveLoadInputController.SavedStatusText
+                && saved == live && saved != last, $"Primary mismatch at cycle {cycle}.");
+            Require(last is null ? !File.Exists(backup) : File.ReadAllText(backup) == last,
+                $"Backup mismatch at cycle {cycle}.");
+            last = saved;
+            if (cycle % 10 == 0) { GD.Print($"Cycle {cycle}: {distance} px travelled"); }
+        }
+        File.Copy(path, Handoff("save"));
+        File.Copy(NewGameStartPanelController.RememberedProfilePath(), Handoff("profile"));
+        main.QueueFree();
+        await Frames(4);
+        GD.Print("PASS: 100 saves, 99 backup comparisons");
+    }
+
+    private async Task ResumeJourney(string path)
+    {
+        File.Copy(Handoff("save"), path);
+        File.Copy(Handoff("profile"), NewGameStartPanelController.RememberedProfilePath());
+        string saved = File.ReadAllText(path);
+        Node main = await Launch();
+        var start = main.GetNode<NewGameStartPanelController>("SeekerCustomizationOverlay/StartPanel");
+        start.Begin();
+        Require(start.Visible, "No title panel.");
+        start.GetNode<Button>("Continue").EmitSignal(BaseButton.SignalName.Pressed);
+        var snapshots = main.GetNode<SaveSnapshotJsonController>("SaveSnapshotJsonController");
+        string? atLoad = snapshots.CaptureSerialized();
+        Require(atLoad == saved, "Full checkpoint mismatch before the first physics frame.");
+        GD.Print("PASS: exact snapshot at Continue");
+        await Frames(2);
+        Require(!start.Visible && main.GetNode<Node2D>("Seeker").IsPhysicsProcessing()
+            && !main.GetNode<Control>("SeekerCustomizationOverlay/Panel").Visible, "Continue did not resume.");
+        var inventory = main.GetNode<InventoryController>("InventoryController");
+        Require(inventory.Carries(Seeker(main), InventoryController.MoonwortLeaves)
+            && inventory.InventoryOf(Seeker(main)).ObjectReferences.Any(id => id.Value == "field-lens")
+            && main.GetNode<FirstPatientStateController>("FirstPatientStateController")
+                .AdministrationExperiments!.Records.Count == 1, "Missing inventory or treatment history.");
+        string resumed = snapshots.CaptureSerialized()
+            ?? throw new InvalidOperationException("No restored snapshot.");
+        using var original = JsonDocument.Parse(saved);
+        using var restored = JsonDocument.Parse(resumed);
+        GD.Print("World events: ", original.RootElement.GetProperty("worldEvents").GetRawText());
+        foreach (var section in original.RootElement.EnumerateObject())
+        {
+            var current = restored.RootElement.GetProperty(section.Name);
+            if (section.Name == "continuation")
+            {
+                var positions = section.Value.GetProperty("characterPositions");
+                var now = current.GetProperty("characterPositions");
+                GD.Print($"Positions at Continue: {positions}; after two frames: {now}");
+                Require(section.Value.GetProperty("seekerProfile").GetRawText() == current.GetProperty("seekerProfile").GetRawText()
+                    && positions[0].GetRawText() == now[0].GetRawText(), "Seeker changed after two frames.");
+                continue;
+            }
+            Require(section.Value.GetRawText() == current.GetRawText(), $"Changed after two frames: {section.Name}");
+        }
+        Require(File.ReadAllText(path) == saved, "Continue rewrote the checkpoint.");
+        main.QueueFree();
+        await Frames(4);
+        GD.Print("PASS: fresh process restored the complete checkpoint");
     }
 
     private async Task<Node> Launch()
