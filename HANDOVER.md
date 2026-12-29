@@ -28,7 +28,8 @@ The terrain offset, water cask and exit markers are separate scopes. Journey
 backup recovery merged as PR #499 and was closed on 2026-12-29
 ([closure](docs/superpowers/evidence/2026-12-29-journey-backup-recovery-closure.json)).
 The [100-save check](docs/superpowers/evidence/journey-long-session.md) closed with PR #502
-on the PR #501 review branch. Extended soak and schema migrations remain open.
+and reached main in PR #501. [Play first](docs/superpowers/evidence/2026-12-29-play-first.md):
+legacy-save testing retired, extended soak left for release. Prioritise dialogue, exploration and story.
 
 The ending-screen correction (#458) is owner-merged as [PR #495](https://github.com/hherb/allrpcs/pull/495)
 on 2026-12-06. Final PR CI passed all four jobs (378 Godot passes, zero failures, three
@@ -66,25 +67,28 @@ The previously blocked native shutdown follow-up is [#496](https://github.com/hh
 <!-- active-slice:start -->
 ## Next bounded slice
 
-**journey-schema-roundtrip — Verify older journeys through migration and resave** (ready).
+**orins-last-load — The last load: Orin's missing son** (in_progress).
 
-Roadmap item: - [ ] Test long sessions, repeated saves, corrupt-save recovery, and schema
-migrations.
+Roadmap item: - [ ] Let Orin offer a personal mystery before treatment, with two leads playable in
+either order.
 
-Missing deliverable: A cross-version check of supported legacy saves through current-format resave
-and reload.
+Missing deliverable: Review and merge of PR #503, including the Redwick extension.
 
-Reuse existing migration fixtures. Compare supported progress, inventory and world time after
-conversion and reload, accounting for documented defaults.
+The owner requested a second village Orin can point the Seeker toward. Redwick adds the east road, a
+return lane to the garden and an optional message. Preserve both original lead orders and the
+independent patient consultation. Check PR #503 before recording closure.
 
-Done when: Record a result or reproducible mismatch for every supported legacy version. Keep
-extended soak separate.
+Done when: Verify reported and independent visits, a return to Orin and both routes. Record closure
+on merge.
 
 Expected outputs:
 
-- `docs/superpowers/evidence/journey-schema-roundtrip.md`
+- `game/OpeningRegionSageConsultationInputCoordinator.cs`
+- `game/Redwick.tscn`
+- `docs/superpowers/evidence/orins-last-load.md`
 
-Boundary: Disposable fixtures only. No player files, runtime or schema changes.
+Boundary: Orin's story and the requested second village. Use existing approved paint. No legacy
+saves, new input scheme or forced quest order.
 <!-- active-slice:end -->
 
 ## Verification and local exceptions

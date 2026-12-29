@@ -11,6 +11,8 @@ namespace Allrpcs.Game;
 public partial class OpeningRegionMapVisitVerificationCoordinator : Node
 {
     private const float VisitRadiusPixels = 24.0f;
+    private const float MarketRadiusPixels = 48.0f;
+    private bool atStall;
 
     private SeekerMapController map = null!;
     private OpeningRegionInvestigationRouteProgressController routeProgress = null!;
@@ -47,15 +49,29 @@ public partial class OpeningRegionMapVisitVerificationCoordinator : Node
     /// <summary>Verifies the first not-yet-verified anchor containing the live Seeker.</summary>
     internal bool TryVerifyCurrentVisit()
     {
+        bool inside = seeker.Position.DistanceTo(OpeningRegionProjectionSource.Redwick) <= MarketRadiusPixels;
+        bool entering = inside && !atStall;
+        atStall = inside;
+        if (entering && map.Map is null)
+        {
+            if (!GetNode<SeekerMapOpenCloseInputController>("../SeekerMapOpenCloseInputController")
+                .TryPrepareStoryMap()) { return false; }
+        }
         if (map.Map is not { } currentMap
             || map.Catalogue is not { } catalogue)
         {
             return false;
         }
 
-        NumericsVector2 seekerPosition = ToNumerics(seeker.Position);
-        foreach (OpeningRegionAnchor anchor in projectionSource.Projection.Anchors)
+        if (entering && currentMap.VerifiedLocations.Any(place => place.Id.Value == "redwick"))
         {
+            ShowMarketMessage();
+        }
+        NumericsVector2 seekerPosition = ToNumerics(seeker.Position);
+        foreach (OpeningRegionAnchor anchor in projectionSource.TravelProjection.Anchors)
+        {
+            bool redwick = anchor.Location.Identity.Id.Value == "redwick";
+            float radius = redwick ? MarketRadiusPixels : VisitRadiusPixels;
             MapLocationDefinition? location = catalogue.Locations.SingleOrDefault(candidate =>
                 string.Equals(
                     candidate.Id.Value,
@@ -63,7 +79,7 @@ public partial class OpeningRegionMapVisitVerificationCoordinator : Node
                     StringComparison.Ordinal));
             if (location is null
                 || currentMap.VerifiedLocations.Any(candidate => ReferenceEquals(candidate, location))
-                || NumericsVector2.Distance(seekerPosition, anchor.Position) > VisitRadiusPixels)
+                || NumericsVector2.Distance(seekerPosition, anchor.Position) > radius)
             {
                 continue;
             }
@@ -72,7 +88,7 @@ public partial class OpeningRegionMapVisitVerificationCoordinator : Node
                 currentMap,
                 seekerCharacter.Character.Identity.Id,
                 seekerPosition,
-                projectionSource.Projection,
+                redwick ? projectionSource.TravelProjection : projectionSource.Projection,
                 anchor,
                 location);
         }
@@ -95,9 +111,10 @@ public partial class OpeningRegionMapVisitVerificationCoordinator : Node
         ArgumentNullException.ThrowIfNull(anchor);
         ArgumentNullException.ThrowIfNull(location);
 
+        bool redwick = anchor.Location.Identity.Id.Value == "redwick";
         if (!ReferenceEquals(map.Map, expectedMap)
             || !ReferenceEquals(seekerCharacter.Character.Identity.Id, seekerId)
-            || !ReferenceEquals(projectionSource.Projection, projection)
+            || !ReferenceEquals(redwick ? projectionSource.TravelProjection : projectionSource.Projection, projection)
             || ToNumerics(seeker.Position) != seekerPosition)
         {
             return false;
@@ -111,7 +128,7 @@ public partial class OpeningRegionMapVisitVerificationCoordinator : Node
                 seekerId,
                 anchor,
                 seekerPosition,
-                VisitRadiusPixels);
+                redwick ? MarketRadiusPixels : VisitRadiusPixels);
         }
         catch (ArgumentException)
         {
@@ -121,6 +138,12 @@ public partial class OpeningRegionMapVisitVerificationCoordinator : Node
         if (visit is null || !map.TryVerifyVisit(expectedMap, projection, visit, location))
         {
             return false;
+        }
+
+        if (redwick)
+        {
+            ShowMarketMessage();
+            return true;
         }
 
         if (routeProgress.Progress is { } expectedRouteProgress
@@ -138,6 +161,10 @@ public partial class OpeningRegionMapVisitVerificationCoordinator : Node
 
         return true;
     }
+
+    private void ShowMarketMessage() =>
+        ControlSettingsController.SetGuidance(GetNode<Label>("../CommandOverlay/Panel/RecoveryStatus"),
+            "Redwick market · A scrap of linen hangs beneath the counter.\n‘For Orin.’ Two knots in a length of red thread. No other words.");
 
     private static NumericsVector2 ToNumerics(Godot.Vector2 position) =>
         new(position.X, position.Y);

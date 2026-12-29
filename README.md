@@ -1,5 +1,22 @@
 # Allrpcs
 
+## Try the last load
+
+Before the patient wakes, stand beside Orin in the village square and press **K**.
+His son is missing. Ask again for directions, or press **M** to see the places
+he named. **J** keeps his account under testimony. Reports aren't confirmed visits.
+
+Head north to the stream near the laundry, or take the southern road to the
+abandoned wagon. At the wagon, focus the strap and use **F**, **E**, then **R**
+to search with the field lens. Return to Orin with either finding, then both.
+These are the default bindings. You can ignore this story and still help the patient.
+
+Or head east through the square to **Redwick**. Walk up to the market stall
+between the cottages, then take the news back to Orin. The southwest lane
+leads to the Healer's Garden. You can discover Redwick without directions.
+
+## Development status
+
 Allrpcs is a Godot 4.6 .NET game under development. Its bounded-camera movement, navigation,
 deterministic healer-command, and interaction-focus greybox keeps testable movement, framing,
 navigation-request, follow-target, command-selection, and focus-selection rules plus future
@@ -1362,11 +1379,11 @@ installing discovery, world events, memory, first-patient state, journal selecti
 fresh map composition. Serialized and isolated-storage checks cover populated report, verification,
 and note round trips, legacy empty-map migration, canonical rebinding, and unchanged controller state
 after malformed, unknown-location, or hidden-note rejection. Ordinary startup remains inert. The
-first explicit M-key map open initializes both the empty safe map and the three investigation routes
+first explicit M-key map open, unless Orin has already given directions, initializes both the empty safe map and the three investigation routes
 from that exact map catalogue and the old-shrine discovery scenario. It also routes the exact
 already-noticed stream-residue evidence retained before route progress existed. Later physical
-anchor visits verify their safe map locations automatically. There is still no automatic testimony
-reporting or coordinate/topology exposure.
+anchor visits verify their safe map locations automatically. Orin's introduction reports
+the stream, laundry, wagon and Redwick, never coordinates or hidden evidence.
 
 The opening region now has three asset-neutral, provider-neutral investigation routes. The
 stream/laundry route retains only `stream`, `abandoned-laundry`, and `residue`; the shrine route
@@ -1383,7 +1400,7 @@ only explicitly supplied exact member locations or evidence identities. Each suc
 returns a fresh bounded snapshot, preserves every unrelated entry, and does not infer or expose
 route completion. An inert scene controller can initialize this validated catalogue once and install
 those explicit operations through expected-state compare-and-swap. Ordinary startup does not
-initialize it. The first successful explicit map open performs the one-shot initialization from the
+initialize it. The first map open or early conversation with Orin performs initialization from the
 map's exact catalogue and the old-shrine scene's exact discovery scenario, then records only the
 exact retained stream-residue evidence view; later map opens retain the exact current progress.
 Initialization does not start discovery, reveal new evidence, change first-patient state, write the
@@ -2298,12 +2315,12 @@ inert. The exact stabilized administration then authorizes one fixed provider-ne
 heard only by the in-range Seeker: it exposes ordinary authored copy, not disease truth or provider
 content, remains one-shot, and updates the recovery status with the next sage step. Focus, discovery,
 persistence changes, and production art remain deferred. Once that exact testimony has been heard,
-the mapped K action can consult
+the mapped K action switches from Orin's optional story to consulting
 the existing village sage only within 64 pixels of the visibly labelled purple sage at the village
 square. One fixed provider-neutral reply
 preserves the redundant stream, shrine, and wagon investigation routes instead of prescribing a clue
 order; exact stabilized disease state, administration record, retained testimony, sage, Seeker, and
-positions are all required. Rejected K input reports the missing testimony or required proximity, and
+positions are all required. Distant K input asks the Seeker to approach, and
 accepted input reports that the sage was consulted and prompts Q. The consultation is one-shot and does
 not invoke a model, mutate truth, choose evidence, or change persistence. Explicit journal composition
 retains the exact patient

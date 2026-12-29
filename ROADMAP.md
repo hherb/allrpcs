@@ -85,6 +85,19 @@ Do not reopen these milestones as new work. Detailed autonomous-role traceabilit
 [PHASE_7_ACCEPTANCE_AUDIT.md](PHASE_7_ACCEPTANCE_AUDIT.md). Provider, platform, credential,
 packaging, and accessibility claims remain limited to their recorded evidence.
 
+## Play first: opening the valley
+
+The [owner's play-first direction](docs/superpowers/evidence/2026-12-29-play-first.md) takes priority over
+release hardening. Give players reasons to leave the square and return with a different story.
+
+- [ ] Let Orin offer a personal mystery before treatment, with two leads playable in either order.
+- [ ] Extend the walkable landscape beyond the current paths with a second way home,
+  a distinctive landmark and a reason to take the longer way.
+  - Redwick connects the square and the Healer's Garden. The market message and
+    Orin's response are part of the same open story review, PR #503.
+- [ ] Give a new encountered character a stake in the outbreak and a distinctive possession
+  the player can examine, return or keep, with consequences in later conversation.
+
 ## Phase 1 — Remaining exploration work
 
 - [ ] Implement point-and-click movement if retained after prototype testing.
@@ -379,11 +392,11 @@ Acceptance:
 - [ ] Test high-DPI displays, window resizing, full-screen modes, and multiple monitors.
 - [ ] Complete remappable keyboard, mouse, and controller controls.
 - [ ] Complete keyboard-only navigation and screen-reader evaluation for text-heavy UI.
-- [ ] Test long sessions, repeated saves, corrupt-save recovery, and schema migrations.
+- [ ] Test long sessions, repeated saves and corrupt-save recovery.
   - [x] In a disposable journey, repeat saves, reject a damaged primary, explicitly load
     the previous checkpoint, then save and Continue again.
   - [x] [100 disposable saves and a cold Continue](docs/superpowers/evidence/journey-long-session.md)
-    preserved progress, inventory and world time. Extended soak and migrations remain open.
+    preserved progress, inventory and world time. Extended soak is release work, not the next priority.
 - [ ] Test local-model performance and constrained hardware behaviour.
 - [ ] Test provider rate limits, outages, cancellation, and credential removal.
 - [ ] Ensure diagnostics exclude credentials and dialogue content by default.

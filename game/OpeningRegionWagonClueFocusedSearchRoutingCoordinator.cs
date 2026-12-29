@@ -84,12 +84,13 @@ public partial class OpeningRegionWagonClueFocusedSearchRoutingCoordinator : Nod
             return false;
         }
 
-        WorldObjectVisibility visibility = resolvedPerception.Entries.Single(entry =>
-            ReferenceEquals(entry.ObjectId, WagonClue.Identity.Id));
+        // A loaded perception retains the ID value, not the scene's original ID instance.
+        WorldObjectVisibility? visibility = resolvedPerception.Entries.SingleOrDefault(entry =>
+            entry.ObjectId == WagonClue.Identity.Id);
         CharacterEvidenceViewSnapshot projected = DiscoveryEvidenceProjection.ForCharacter(
             Scenario.Evidence,
             resolvedPerception);
-        if (!ReferenceEquals(visibility.VisibilityState, VisibilityState.Identified)
+        if (!ReferenceEquals(visibility?.VisibilityState, VisibilityState.Identified)
             || !projected.EvidenceIds.Any(candidate =>
                 ReferenceEquals(candidate, ToolGatedEvidence.EvidenceId)))
         {
@@ -100,6 +101,8 @@ public partial class OpeningRegionWagonClueFocusedSearchRoutingCoordinator : Nod
             Scenario.ObserverCharacterId,
             [ToolGatedEvidence.EvidenceId]);
         EvidenceView = filtered;
+        GetNode<OpeningRegionSageConsultationInputCoordinator>(
+            "../OpeningRegionSageConsultationInputCoordinator").DescribeFind(atStream: false);
         if (routeProgress.Progress is { } currentRouteProgress)
         {
             _ = routing.TryRouteVisibleEvidence(

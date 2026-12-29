@@ -6,6 +6,18 @@ namespace Allrpcs.Domain.Tests.Locations;
 public sealed class RepresentativeOpeningRegionSourceTests
 {
     [Fact]
+    public void RedwickAddsAThroughRouteWithoutReplacingTheOpeningRegion()
+    {
+        var original = RepresentativeOpeningRegionSource.Create();
+        var extended = RepresentativeOpeningRegionSource.WithRedwick(original);
+        Assert.True(OpeningRegionContinuityPolicy.IsContinuous(extended));
+        Assert.Equal(original.Locations, extended.Locations.Take(original.Locations.Count));
+        Assert.Same(original.EntryLocation, extended.EntryLocation);
+        Assert.True(HasConnection(extended, "village-square", "redwick"));
+        Assert.True(HasConnection(extended, "redwick", "healer-garden"));
+    }
+
+    [Fact]
     public void AuthorsEveryOpeningLandmarkAsOneContinuousMultiRouteRegion()
     {
         OpeningRegionSnapshot region = RepresentativeOpeningRegionSource.Create();

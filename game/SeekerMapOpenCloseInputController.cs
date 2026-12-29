@@ -69,6 +69,18 @@ public partial class SeekerMapOpenCloseInputController : Node
         }
     }
 
+    // The Seeker can hear directions or walk into a new village before opening the map.
+    // Prepare both halves of the state without opening a modal or claiming any visits.
+    internal bool TryPrepareStoryMap()
+    {
+        var seekerId = seekerCharacter.Character.Identity.Id;
+        if (state.Map is null && !state.TryInitialize(seekerId)) { return false; }
+        if (state.Catalogue is not { } catalogue || state.Map?.SeekerId != seekerId) { return false; }
+        return routeProgress.Progress is not null || routeProgress.TryInitialize(
+            RepresentativeOpeningRegionInvestigationRouteSource.Create(catalogue, shrineSource.DiscoveryScenario),
+            catalogue, shrineSource.DiscoveryScenario);
+    }
+
     private bool TryOpen()
     {
         if (isOpen || panel.Visible || journalPanel.Visible)

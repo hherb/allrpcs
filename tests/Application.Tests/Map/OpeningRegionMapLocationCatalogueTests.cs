@@ -17,6 +17,7 @@ public sealed class OpeningRegionMapLocationCatalogueTests
         "southern-road",
         "abandoned-wagon",
         "closed-deeper-forest-path",
+        "redwick",
     ];
 
     [Fact]
@@ -39,6 +40,7 @@ public sealed class OpeningRegionMapLocationCatalogueTests
                 "Southern Road",
                 "Abandoned Wagon",
                 "Closed Forest Path",
+                "Redwick",
             ],
             catalogue.Locations.Select(location => location.DisplayLabel));
     }

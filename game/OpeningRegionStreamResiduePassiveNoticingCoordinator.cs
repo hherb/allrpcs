@@ -68,8 +68,14 @@ public partial class OpeningRegionStreamResiduePassiveNoticingCoordinator : Node
     {
         ArgumentNullException.ThrowIfNull(verifiedLocationId);
 
-        return routeProgress.Progress is { } progress
+        bool noticed = routeProgress.Progress is { } progress
             && StreamResidueArrivalNoticing.Notice(Scenario, verifiedLocationId) is { } evidenceView
             && routing.TryRouteVisibleEvidence(progress, evidenceView, ResidueEvidence.EvidenceId);
+        if (noticed)
+        {
+            GetNode<OpeningRegionSageConsultationInputCoordinator>(
+                "../OpeningRegionSageConsultationInputCoordinator").DescribeFind(atStream: true);
+        }
+        return noticed;
     }
 }
