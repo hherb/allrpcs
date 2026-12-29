@@ -38,6 +38,13 @@ public partial class OpeningRegionSageConsultationInputSmokeCheck : Node
         _ = delta;
         if (stage == 0)
         {
+            if (OS.GetEnvironment("ALLRPCS_LAST_LOAD") is "stream" or "wagon")
+            {
+                SetProcess(false);
+                try { VerifyLastLoad(OS.GetEnvironment("ALLRPCS_LAST_LOAD") == "stream"); }
+                catch (Exception error) { Fail(error.ToString()); }
+                return;
+            }
             ArrangeTestimony();
             stage = 1;
             return;
@@ -45,6 +52,75 @@ public partial class OpeningRegionSageConsultationInputSmokeCheck : Node
 
         SetProcess(false);
         VerifyConsultation();
+    }
+
+    private void VerifyLastLoad(bool streamFirst)
+    {
+        var main = GetNode<Main>("..");
+        var seeker = main.GetNode<Seeker>("Seeker");
+        var sage = main.GetNode<Marker2D>("SageHearingPosition");
+        var coordinator = main.GetNode<OpeningRegionSageConsultationInputCoordinator>(
+            "OpeningRegionSageConsultationInputCoordinator");
+        var journal = main.GetNode<JournalController>("JournalController");
+        var map = main.GetNode<SeekerMapController>("SeekerMapController");
+        var status = main.GetNode<Label>("CommandOverlay/Panel/RecoveryStatus");
+        var snapshots = main.GetNode<SaveSnapshotJsonController>("SaveSnapshotJsonController");
+        var world = main.GetNode<WorldEventController>("WorldEventController");
+        var time = world.WorldTime;
+        void Ask(string expected)
+        {
+            seeker.GlobalPosition = sage.GlobalPosition;
+            coordinator._UnhandledInput(Action(ConsultationAction, pressed: true));
+            MainFlowCheckSteps.Require(status.Text.Contains(expected, StringComparison.Ordinal)
+                && coordinator.Consultation is null, $"Unexpected Orin reply: {status.Text}");
+            GD.Print(status.Text);
+        }
+        void Stream()
+        {
+            seeker.GlobalPosition = main.GetNode<Marker2D>("OpeningRegionProjectionSource/stream").GlobalPosition;
+            MainFlowCheckSteps.Require(main.GetNode<OpeningRegionMapVisitVerificationCoordinator>(
+                "OpeningRegionMapVisitVerificationCoordinator").TryVerifyCurrentVisit()
+                && map.Map!.VerifiedLocations.Any(location => location.Id.Value == "stream"), "Stream visit");
+            MainFlowCheckSteps.Require(status.Text.Contains("red thread", StringComparison.Ordinal), "Stream detail");
+        }
+        void Wagon()
+        {
+            var focus = main.GetNode<InteractionFocusController>("InteractionFocusController");
+            seeker.GlobalPosition = main.GetNode<Marker2D>("OpeningRegionProjectionSource/abandoned-wagon").GlobalPosition;
+            focus.RefreshFocusFrom(ToNumerics(seeker.GlobalPosition));
+            foreach (string action in new[] { "focused_search_start", "focused_search_complete", "focused_search_resolve" })
+            {
+                main._UnhandledInput(Action(action, true));
+            }
+            MainFlowCheckSteps.Require(status.Text.Contains("red stitches", StringComparison.Ordinal), "Wagon detail");
+        }
+
+        seeker.GlobalPosition = sage.GlobalPosition + Vector2.Right * 65;
+        coordinator._UnhandledInput(Action(ConsultationAction, true));
+        MainFlowCheckSteps.Require(map.Map is null && journal.Journal is null, "Out-of-range lead");
+        if (!streamFirst) { MainFlowCheckSteps.InitializeMap(main); }
+        Ask("My son");
+        MainFlowCheckSteps.Require(map.Map!.ReportedLocations.Select(place => place.Id.Value).ToHashSet()
+            .SetEquals(["stream", "abandoned-laundry", "abandoned-wagon"])
+            && map.Map.VerifiedLocations.Count == 0 && ReferenceEquals(world.WorldTime, time), "Hearsay is not a visit");
+        MainFlowCheckSteps.InitializeMap(main);
+        MainFlowCheckSteps.Require(main.GetNode<Label>("SeekerMapPanel/Panel/Scroll/Content").Text
+            .Contains("Reported: Abandoned Wagon", StringComparison.Ordinal), "Missing wagon on map");
+        Ask("North");
+        Ask("North");
+        MainFlowCheckSteps.Require(journal.Journal!.Testimony!.Entries.Count == 2, "Repeated testimony");
+        if (streamFirst) { Stream(); } else { Wagon(); }
+        string branch = streamFirst ? "Red thread" : "stitched";
+        Ask(branch);
+        string saved = snapshots.CaptureSerialized() ?? throw new InvalidOperationException("No checkpoint");
+        MainFlowCheckSteps.Require(snapshots.TryRestoreSerialized(saved), "Load midway");
+        Ask(branch);
+        if (streamFirst) { Wagon(); } else { Stream(); }
+        Ask("my order");
+        MainFlowCheckSteps.Require(journal.Journal!.Testimony!.Entries.Count == 4
+            && map.Map!.VerifiedLocations.Any(place => place.Id.Value == "stream"), "Lost story progress");
+        GD.Print($"PASS: Orin's last load, {(streamFirst ? "stream" : "wagon")} first");
+        GetTree().Quit();
     }
 
     private void ArrangeTestimony()

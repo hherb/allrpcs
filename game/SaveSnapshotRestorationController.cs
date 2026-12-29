@@ -152,11 +152,17 @@ public partial class SaveSnapshotRestorationController : Node
             }
         }
 
-        if (snapshot.Journal is not null)
+        // Map visits and testimony reports require the exact live owner. Decoding creates
+        // equal but distinct IDs, so validate the values before rebinding both views.
+        var owner = seekerCharacter.Character.Identity.Id;
+        if (snapshot.Journal is { } journal)
         {
+            if (journal.SeekerId != owner) { return false; }
             try
             {
-                restoredJournal = JournalSaveStateRestorationProjection.Restore(snapshot.Journal);
+                restoredJournal = JournalSaveStateRestorationProjection.Restore(new JournalSaveState(
+                    owner, journal.Observations, journal.Testimony, journal.Hypotheses, journal.Experiments,
+                    journal.OpenQuestions, journal.SelectedSectionKey));
             }
             catch (ArgumentException)
             {
@@ -164,11 +170,13 @@ public partial class SaveSnapshotRestorationController : Node
             }
         }
 
-        if (snapshot.Map is not null)
+        if (snapshot.Map is { } map)
         {
+            if (map.SeekerId != owner) { return false; }
             try
             {
-                restoredMap = MapSaveStateRestorationProjection.Restore(snapshot.Map);
+                restoredMap = MapSaveStateRestorationProjection.Restore(new MapSaveState(
+                    owner, map.ReportedLocationIds, map.VerifiedLocationIds, map.Notes));
             }
             catch (ArgumentException)
             {

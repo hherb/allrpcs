@@ -1390,6 +1390,16 @@
           "sha256": "36267c9091934d98a245bc083beecd4d528a69c4b06eb17037b4ab0e8f2220fb"
         }
       ]
+    },
+    {
+      "id": "journey-schema-roundtrip",
+      "reason": "Owner retired legacy save testing before release in favour of play. Not performed; current saving stays intact.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/2026-12-29-play-first.md",
+          "sha256": "19cea336cf474c41a77c363421e0312684b90840d9b4d1e842a42f75f0bd7bcb"
+        }
+      ]
     }
   ],
   "closed_workstreams": [
@@ -2074,6 +2084,16 @@
           "sha256": "36267c9091934d98a245bc083beecd4d528a69c4b06eb17037b4ab0e8f2220fb"
         }
       ]
+    },
+    {
+      "id": "journey-schema-roundtrip",
+      "reason": "Owner retired legacy save testing before release in favour of play. Not performed; current saving stays intact.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/2026-12-29-play-first.md",
+          "sha256": "19cea336cf474c41a77c363421e0312684b90840d9b4d1e842a42f75f0bd7bcb"
+        }
+      ]
     }
   ],
   "reopenings": [
@@ -2506,19 +2526,20 @@
     }
   ],
   "active_slice": {
-    "id": "journey-schema-roundtrip",
-    "title": "Verify older journeys through migration and resave",
-    "status": "ready",
-    "workstream": "journey-schema-roundtrip",
-    "authority_status": "test_only_disposable_fixtures",
-    "roadmap_item": "- [ ] Test long sessions, repeated saves, corrupt-save recovery, and schema migrations.",
-    "missing_deliverable": "A cross-version check of supported legacy saves through current-format resave and reload.",
-    "instructions": "Reuse existing migration fixtures. Compare supported progress, inventory and world time after conversion and reload, accounting for documented defaults.",
-    "completion_condition": "Record a result or reproducible mismatch for every supported legacy version. Keep extended soak separate.",
+    "id": "orins-last-load",
+    "title": "The last load: Orin's missing son",
+    "status": "in_progress",
+    "workstream": "orins-last-load",
+    "authority_status": "owner_play_first_2026-12-29",
+    "roadmap_item": "- [ ] Let Orin offer a personal mystery before treatment, with two leads playable in either order.",
+    "missing_deliverable": "Review and merge of play/orins-last-load.",
+    "instructions": "Both lead orders and the original ending passed focused checks. Check the review branch before recording closure. The next play-first priority is a new walkable landscape route, not release hardening.",
+    "completion_condition": "Verify both lead orders, repeated visits, map reports and the independent recovery sequence. Record closure on merge.",
     "outputs": [
-      "docs/superpowers/evidence/journey-schema-roundtrip.md"
+      "game/OpeningRegionSageConsultationInputCoordinator.cs",
+      "docs/superpowers/evidence/orins-last-load.md"
     ],
-    "boundary": "Disposable fixtures only. No player files, runtime or schema changes."
+    "boundary": "New story content only. No legacy saves, artwork changes, new input scheme or forced quest order."
   },
   "deferred_slices": [
     {

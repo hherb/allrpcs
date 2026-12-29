@@ -1,4 +1,6 @@
 using Allrpcs.Application.Dialogue;
+using Allrpcs.Application.Investigations;
+using Allrpcs.Application.Journal;
 using Allrpcs.Application.Navigation;
 using Allrpcs.Domain.Characters;
 using Allrpcs.Domain.Dialogue;
@@ -66,8 +68,21 @@ public partial class OpeningRegionSageConsultationInputCoordinator : Node
             return;
         }
 
-        if (testimony.Testimony is not { } patientTestimony
-            || firstPatientState.DiseaseTruth is not { } diseaseTruth
+        if (seekerBody.GlobalPosition.DistanceTo(sagePosition.GlobalPosition) > ConsultationRangePixels)
+        {
+            ControlSettingsController.SetGuidance(status, MoveCloserStatusText);
+            GetViewport().SetInputAsHandled();
+            return;
+        }
+
+        if (testimony.Testimony is not { } patientTestimony)
+        {
+            TellLastLoad();
+            GetViewport().SetInputAsHandled();
+            return;
+        }
+
+        if (firstPatientState.DiseaseTruth is not { } diseaseTruth
             || firstPatientState.AdministrationExperiments is not { } administrationExperiments)
         {
             ControlSettingsController.SetGuidance(status, TestimonyRequiredStatusText);
@@ -87,12 +102,7 @@ public partial class OpeningRegionSageConsultationInputCoordinator : Node
 
         NumericsVector2 seekerPosition = ToNumerics(seekerBody.GlobalPosition);
         NumericsVector2 currentSagePosition = ToNumerics(sagePosition.Position);
-        if (NumericsVector2.Distance(seekerPosition, currentSagePosition)
-            > ConsultationRangePixels)
-        {
-            ControlSettingsController.SetGuidance(status, MoveCloserStatusText);
-        }
-        else if (TryConsult(
+        if (TryConsult(
                 sage,
                 context,
                 patientTestimony,
@@ -106,6 +116,86 @@ public partial class OpeningRegionSageConsultationInputCoordinator : Node
         }
 
         GetViewport().SetInputAsHandled();
+    }
+
+    // Orin's account is hearsay, not a cure, a verified visit or the formal consultation.
+    private void TellLastLoad()
+    {
+        var journal = GetNode<JournalController>("../JournalController");
+        var map = GetNode<SeekerMapController>("../SeekerMapController");
+        var routes = GetNode<OpeningRegionInvestigationRouteProgressController>(
+            "../OpeningRegionInvestigationRouteProgressController");
+        CharacterId seeker = seekerSource.Character.Identity.Id;
+        CharacterId orin = participants.Participants[1].Identity.Id;
+        if (journal.Journal is null && !GetNode<RepresentativeJournalCompositionCoordinator>(
+            "../RepresentativeJournalCompositionCoordinator").TryComposeAndInitialize())
+        {
+            return;
+        }
+
+        // A first conversation can precede the first map open. Set up both halves of map state
+        // without showing a modal, changing focus, or pretending the Seeker has visited a site.
+        if (map.Map is null && !map.TryInitialize(seeker)) { return; }
+        var catalogue = map.Catalogue!;
+        if (routes.Progress is null)
+        {
+            var scenario = GetNode<OpeningRegionOldShrineSceneSource>("../OpeningRegionOldShrineSceneSource").DiscoveryScenario;
+            if (!routes.TryInitialize(RepresentativeOpeningRegionInvestigationRouteSource.Create(catalogue, scenario),
+                catalogue, scenario)) { return; }
+        }
+
+        var before = journal.Journal!;
+        var clues = routes.Progress!.Entries.SelectMany(entry => entry.RecordedEvidenceIds)
+            .Select(id => id.Value).ToHashSet(StringComparer.Ordinal);
+        // The player can have searched the wagon before opening the map.
+        bool strap = clues.Contains("tool-gated-clue") || GetNode<FocusedSearchActivityController>(
+            "../Seeker/FocusedSearchActivityController").Perception!.Entries.Any(entry =>
+                entry.ObjectId.Value == "wagon-clue" && entry.VisibilityState == Allrpcs.Domain.Perception.VisibilityState.Identified);
+        bool heard = HeardLastLoad(before, orin);
+        string line = !heard ? LastLoad : (clues.Contains("residue"), strap) switch
+        {
+            (true, true) => "I tied the sickhouse sheets with that strap. I sent him to wash them.\nThey barred my boy from the village. I never told them it was my order.",
+            (true, false) => "Red thread in that stain? I used the last of mine on his harness.\nTake your lens to the wagon on the south road. Check the lashings.",
+            (false, true) => "I stitched that strap myself. Red was all I had.\nTry the stream by the laundry. He always rinsed the cart there.",
+            _ => "North to the stream, or south to the wagon. Take your lens.\nCome back and tell me what you find.",
+        };
+        var delivery = new DialogueDelivery(new DialogueUtterance(orin, line), DialogueDeliveryMode.OrdinarySpeech);
+        if (!dialogue.TryOccur(delivery, ToNumerics(sagePosition.GlobalPosition), ConsultationRangePixels,
+            WhisperHearingRangePixels, [new DialogueHearingCandidate(seeker, ToNumerics(seekerBody.GlobalPosition))])
+            || dialogue.LastOccurredEvent is not { } speech || !speech.Audience.ListenerCharacterIds.Contains(seeker))
+        {
+            return;
+        }
+
+        var updated = HeardTestimonyTransition.Record(before, speech);
+        if (!ReferenceEquals(before, updated) && !journal.TryReplace(before, updated)) { return; }
+        ControlSettingsController.SetGuidance(status, "Orin: " + line);
+        if (line != LastLoad) { return; }
+        var testimonySection = updated.Testimony!;
+        var source = testimonySection.Entries.First(entry => entry.SpeakerCharacterId == orin && entry.Text == line);
+        var reporting = GetNode<SeekerMapTestimonyReportingCoordinator>("../SeekerMapTestimonyReportingCoordinator");
+        foreach (var place in catalogue.Locations.Where(place =>
+            place.Id.Value is "stream" or "abandoned-laundry" or "abandoned-wagon"))
+        {
+            if (map.Map!.VerifiedLocations.Contains(place) || map.Map.ReportedLocations.Contains(place)) { continue; }
+            _ = reporting.TryReport(map.Map, updated, testimonySection, seeker, source, place);
+        }
+    }
+
+    private const string LastLoad =
+        "My son took a load from the laundry by the stream.\nHis wagon came back without him. South road. Will you look?";
+
+    private static bool HeardLastLoad(JournalSnapshot journal, CharacterId orin) =>
+        journal.Testimony!.Entries.Any(entry => entry.SpeakerCharacterId == orin && entry.Text == LastLoad);
+
+    // Only reveal a detail after the corresponding discovery has succeeded.
+    internal void DescribeFind(bool atStream)
+    {
+        if (testimony.Testimony is not null || GetNode<JournalController>("../JournalController").Journal is not { } journal
+            || !HeardLastLoad(journal, participants.Participants[1].Identity.Id)) { return; }
+        ControlSettingsController.SetGuidance(status, atStream
+            ? "A twist of red thread clings to the grey stain on the bank.\nOne end is still knotted."
+            : "Under the lens, three crooked red stitches cross the broken strap.\nThe last stitch has pulled free.");
     }
 
     /// <summary>Occurs fixed guidance only from exact current stabilization and testimony.</summary>
