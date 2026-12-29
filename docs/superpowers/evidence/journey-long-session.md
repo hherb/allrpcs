@@ -32,3 +32,11 @@ shutdown; the run exited 0. The ordinary ingredient remedy flow also passed sepa
 
 This is a repeated-save exercise with one cold relaunch, not a multi-hour soak,
 100 relaunches, a live Ollama playthrough or schema migration coverage.
+
+## Review and closure, 2026-12-29
+
+The review rerun on `613f4f8e` passed the build, 100 saves, 99 backup checks and
+exact cold restore without repeating the shutdown warning. All four hosted checks
+passed. [PR #502](https://github.com/hherb/allrpcs/pull/502) merged at
+`c8c9d208a2a0565b272f7edbc8992a9493c84004` into the review branch for
+[PR #501](https://github.com/hherb/allrpcs/pull/501), not directly into main.

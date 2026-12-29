@@ -27,6 +27,8 @@ on 2026-12-29 ([closure](docs/superpowers/evidence/2026-12-29-forest-gate-greybo
 The terrain offset, water cask and exit markers are separate scopes. Journey
 backup recovery merged as PR #499 and was closed on 2026-12-29
 ([closure](docs/superpowers/evidence/2026-12-29-journey-backup-recovery-closure.json)).
+The [100-save check](docs/superpowers/evidence/journey-long-session.md) closed with PR #502
+on the PR #501 review branch. Extended soak and schema migrations remain open.
 
 The ending-screen correction (#458) is owner-merged as [PR #495](https://github.com/hherb/allrpcs/pull/495)
 on 2026-12-06. Final PR CI passed all four jobs (378 Godot passes, zero failures, three
@@ -64,26 +66,25 @@ The previously blocked native shutdown follow-up is [#496](https://github.com/hh
 <!-- active-slice:start -->
 ## Next bounded slice
 
-**journey-long-session — Verify journey continuity across a long session** (in_progress).
+**journey-schema-roundtrip — Verify older journeys through migration and resave** (ready).
 
 Roadmap item: - [ ] Test long sessions, repeated saves, corrupt-save recovery, and schema
 migrations.
 
-Missing deliverable: Review and merge of the test-only branch test/journey-long-session.
+Missing deliverable: A cross-version check of supported legacy saves through current-format resave
+and reload.
 
-The 100-cycle test passed with 99 exact backups and a full snapshot match at cold Continue. See the
-evidence for post-load movement and the ObjectDB shutdown warning. Check merge status before
-changing the queue.
+Reuse existing migration fixtures. Compare supported progress, inventory and world time after
+conversion and reload, accounting for documented defaults.
 
-Done when: Record closure after merge. Keep extended soak and schema migration coverage open.
+Done when: Record a result or reproducible mismatch for every supported legacy version. Keep
+extended soak separate.
 
 Expected outputs:
 
-- `scripts/check-long-journey.sh`
-- `game/IngredientRemedyFlowCheck.cs`
-- `docs/superpowers/evidence/journey-long-session.md`
+- `docs/superpowers/evidence/journey-schema-roundtrip.md`
 
-Boundary: Test only. No real saves, runtime changes, recovery rework or owner playthrough claims.
+Boundary: Disposable fixtures only. No player files, runtime or schema changes.
 <!-- active-slice:end -->
 
 ## Verification and local exceptions

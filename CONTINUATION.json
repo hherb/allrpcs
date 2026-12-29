@@ -1380,6 +1380,16 @@
           "sha256": "fb01b3372badc5b392d8ba7fd694c4fd817b44a63abda1a171c7ba306317120f"
         }
       ]
+    },
+    {
+      "id": "journey-long-session",
+      "reason": "PR #502 merged into the #501 review branch. The 100-save cold-relaunch exercise is complete; extended soak and migrations remain separate.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/journey-long-session.md",
+          "sha256": "36267c9091934d98a245bc083beecd4d528a69c4b06eb17037b4ab0e8f2220fb"
+        }
+      ]
     }
   ],
   "closed_workstreams": [
@@ -2054,6 +2064,16 @@
           "sha256": "fb01b3372badc5b392d8ba7fd694c4fd817b44a63abda1a171c7ba306317120f"
         }
       ]
+    },
+    {
+      "id": "journey-long-session",
+      "reason": "PR #502 merged into the #501 review branch. The 100-save cold-relaunch exercise is complete; extended soak and migrations remain separate.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/journey-long-session.md",
+          "sha256": "36267c9091934d98a245bc083beecd4d528a69c4b06eb17037b4ab0e8f2220fb"
+        }
+      ]
     }
   ],
   "reopenings": [
@@ -2486,21 +2506,19 @@
     }
   ],
   "active_slice": {
-    "id": "journey-long-session",
-    "title": "Verify journey continuity across a long session",
-    "status": "in_progress",
-    "workstream": "journey-long-session",
-    "authority_status": "existing_playability_request_disposable_tests_only",
+    "id": "journey-schema-roundtrip",
+    "title": "Verify older journeys through migration and resave",
+    "status": "ready",
+    "workstream": "journey-schema-roundtrip",
+    "authority_status": "test_only_disposable_fixtures",
     "roadmap_item": "- [ ] Test long sessions, repeated saves, corrupt-save recovery, and schema migrations.",
-    "missing_deliverable": "Review and merge of the test-only branch test/journey-long-session.",
-    "instructions": "The 100-cycle test passed with 99 exact backups and a full snapshot match at cold Continue. See the evidence for post-load movement and the ObjectDB shutdown warning. Check merge status before changing the queue.",
-    "completion_condition": "Record closure after merge. Keep extended soak and schema migration coverage open.",
+    "missing_deliverable": "A cross-version check of supported legacy saves through current-format resave and reload.",
+    "instructions": "Reuse existing migration fixtures. Compare supported progress, inventory and world time after conversion and reload, accounting for documented defaults.",
+    "completion_condition": "Record a result or reproducible mismatch for every supported legacy version. Keep extended soak separate.",
     "outputs": [
-      "scripts/check-long-journey.sh",
-      "game/IngredientRemedyFlowCheck.cs",
-      "docs/superpowers/evidence/journey-long-session.md"
+      "docs/superpowers/evidence/journey-schema-roundtrip.md"
     ],
-    "boundary": "Test only. No real saves, runtime changes, recovery rework or owner playthrough claims."
+    "boundary": "Disposable fixtures only. No player files, runtime or schema changes."
   },
   "deferred_slices": [
     {
