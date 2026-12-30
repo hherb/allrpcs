@@ -470,6 +470,7 @@ internal static class SmokeCheckHost
         Check<SliceEndScreenSmokeCheck>("SliceEndOverlay", "ALLRPCS_SLICE_END_SCREEN_CHECK"),
         Check<SeraNotebookSmokeCheck>("SeraEncounter", "ALLRPCS_SERA_NOTEBOOK_CHECK"),
         Check<LaundryAccountSmokeCheck>("LaundryTally", "ALLRPCS_LAUNDRY_ACCOUNT_CHECK"),
+        Check<KitNorthBankSmokeCheck>("KitNorthBank", "ALLRPCS_KIT_NORTH_BANK_CHECK"),
     ];
 
     /// <summary>Called from <see cref="Main._EnterTree"/>, while Main's children are not yet ready.</summary>

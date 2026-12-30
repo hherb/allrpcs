@@ -1,5 +1,16 @@
 # Allrpcs
 
+## Meet Kit on the north bank
+
+Cross the stream north of the square. Just to the right of the bridge, look
+for a man with a red neckerchief carrying folded linen. Stand on the bank
+near Kit and press **F** (focused search). Ask about the sixth shirt or
+the first bell. Use the mouse or left/right and Enter. Escape lets you leave.
+
+If you turn over the wash tally, Kit can answer one more question. You can
+find the slip first or come back later. **J** keeps Kit's replies under
+Testimony, separate from the written note in Observations.
+
 ## The sixth shirt
 
 Cross the stream north of the square and follow the path northwest into
