@@ -90,11 +90,11 @@ packaging, and accessibility claims remain limited to their recorded evidence.
 The [owner's play-first direction](docs/superpowers/evidence/2026-12-29-play-first.md) takes priority over
 release hardening. Give players reasons to leave the square and return with a different story.
 
-- [ ] Let Orin offer a personal mystery before treatment, with two leads playable in either order.
-- [ ] Extend the walkable landscape beyond the current paths with a second way home,
+- [x] Let Orin offer a personal mystery before treatment, with two leads playable in either order.
+- [x] Extend the walkable landscape beyond the current paths with a second way home,
   a distinctive landmark and a reason to take the longer way.
-  - Redwick connects the square and the Healer's Garden. The market message and
-    Orin's response are part of the same open story review, PR #503.
+  - [Orin and Redwick](docs/superpowers/evidence/orins-last-load.md) merged in PR #503.
+    Redwick market connects the square and the Healer's Garden.
 - [ ] Give a new encountered character a stake in the outbreak and a distinctive possession
   the player can examine, return or keep, with consequences in later conversation.
 

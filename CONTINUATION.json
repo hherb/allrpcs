@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "timezone": "Australia/Sydney",
   "authority_order": [
     "Current direct owner instruction",
@@ -1400,6 +1400,16 @@
           "sha256": "19cea336cf474c41a77c363421e0312684b90840d9b4d1e842a42f75f0bd7bcb"
         }
       ]
+    },
+    {
+      "id": "orins-last-load",
+      "reason": "PR #503 merged into main on 2026-12-30 Sydney time. Close Orin's optional story and the Redwick extension, including both roads and the market message.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/orins-last-load.md",
+          "sha256": "7d1c42d83cf5b6a2284cda3df589b32f2e6f1a564e63fa77574a9fbb236b0f87"
+        }
+      ]
     }
   ],
   "closed_workstreams": [
@@ -2094,6 +2104,16 @@
           "sha256": "19cea336cf474c41a77c363421e0312684b90840d9b4d1e842a42f75f0bd7bcb"
         }
       ]
+    },
+    {
+      "id": "orins-last-load",
+      "reason": "PR #503 merged into main on 2026-12-30 Sydney time. Close Orin's optional story and the Redwick extension, including both roads and the market message.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/orins-last-load.md",
+          "sha256": "7d1c42d83cf5b6a2284cda3df589b32f2e6f1a564e63fa77574a9fbb236b0f87"
+        }
+      ]
     }
   ],
   "reopenings": [
@@ -2526,21 +2546,22 @@
     }
   ],
   "active_slice": {
-    "id": "orins-last-load",
-    "title": "The last load: Orin's missing son",
+    "id": "encounter-possession",
+    "title": "Meet Sera at Redwick and examine her notebook",
     "status": "in_progress",
-    "workstream": "orins-last-load",
-    "authority_status": "owner_play_first_and_second_village_2026-12-29",
-    "roadmap_item": "- [ ] Let Orin offer a personal mystery before treatment, with two leads playable in either order.",
-    "missing_deliverable": "Review and merge of PR #503, including the Redwick extension.",
-    "instructions": "The owner requested a second village Orin can point the Seeker toward. Redwick adds the east road, a return lane to the garden and an optional message. Preserve both original lead orders and the independent patient consultation. Check PR #503 before recording closure.",
-    "completion_condition": "Verify reported and independent visits, a return to Orin and both routes. Record closure on merge.",
+    "workstream": "encounter-possession",
+    "authority_status": "owner_requested_examinable_possession_2026-12-30",
+    "roadmap_item": "- [ ] Give a new encountered character a stake in the outbreak and a distinctive possession\n  the player can examine, return or keep, with consequences in later conversation.",
+    "missing_deliverable": "Review and merge of play/sera-notebook, based on the Redwick closure branch.",
+    "instructions": "At Redwick, press the focused search binding beside Sera. The notebook can be read before deciding to return it, keep it or defer. Both ownership outcomes and later replies passed the scene check. Check merge status before recording closure.",
+    "completion_condition": "Verify the reviewed encounter reaches main and record closure. Do not infer a human playthrough.",
     "outputs": [
-      "game/OpeningRegionSageConsultationInputCoordinator.cs",
-      "game/Redwick.tscn",
-      "docs/superpowers/evidence/orins-last-load.md"
+      "game/SeraEncounter.tscn",
+      "game/SeraEncounter.cs",
+      "game/SeraNotebookSmokeCheck.cs",
+      "docs/superpowers/evidence/encounter-possession.md"
     ],
-    "boundary": "Orin's story and the requested second village. Use existing approved paint. No legacy saves, new input scheme or forced quest order."
+    "boundary": "One new encounter only. Preserve the merged Orin and Redwick story, independent patient ending, approved art and retired legacy-save scope."
   },
   "deferred_slices": [
     {

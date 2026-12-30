@@ -81,12 +81,14 @@ public partial class Main
             GetNode<TemporaryHealerCharacterSource>("TemporaryHealerCharacterSource").Character;
         CharacterInventory lens =
             GetNode<TemporaryFocusedSearchContextSource>("TemporaryFocusedSearchContextSource").Inventory;
+        Character washer = GetNode<SeraEncounter>("SeraEncounter").Washer;
         if (!GetNode<InventoryController>("InventoryController").TryInitialize(
                 [
                     (seeker.Character.Identity.Id,
                         new CharacterInventory(seeker.Character.Inventory.ObjectReferences
                             .Concat(lens.ObjectReferences))),
                     (healerCharacter.Identity.Id, healerCharacter.Inventory),
+                    (washer.Identity.Id, washer.Inventory),
                 ]))
         {
             throw new InvalidOperationException("The inventory could not initialize the authored characters.");

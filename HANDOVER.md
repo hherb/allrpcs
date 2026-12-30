@@ -30,6 +30,8 @@ backup recovery merged as PR #499 and was closed on 2026-12-29
 The [100-save check](docs/superpowers/evidence/journey-long-session.md) closed with PR #502
 and reached main in PR #501. [Play first](docs/superpowers/evidence/2026-12-29-play-first.md):
 legacy-save testing retired, extended soak left for release. Prioritise dialogue, exploration and story.
+Orin's story and Redwick merged in [PR #503](https://github.com/hherb/allrpcs/pull/503)
+on 2026-12-30 ([closure](docs/superpowers/evidence/orins-last-load.md)). Both are closed.
 
 The ending-screen correction (#458) is owner-merged as [PR #495](https://github.com/hherb/allrpcs/pull/495)
 on 2026-12-06. Final PR CI passed all four jobs (378 Godot passes, zero failures, three
@@ -67,28 +69,29 @@ The previously blocked native shutdown follow-up is [#496](https://github.com/hh
 <!-- active-slice:start -->
 ## Next bounded slice
 
-**orins-last-load — The last load: Orin's missing son** (in_progress).
+**encounter-possession — Meet Sera at Redwick and examine her notebook** (in_progress).
 
-Roadmap item: - [ ] Let Orin offer a personal mystery before treatment, with two leads playable in
-either order.
+Roadmap item: - [ ] Give a new encountered character a stake in the outbreak and a distinctive
+possession   the player can examine, return or keep, with consequences in later conversation.
 
-Missing deliverable: Review and merge of PR #503, including the Redwick extension.
+Missing deliverable: Review and merge of play/sera-notebook, based on the Redwick closure branch.
 
-The owner requested a second village Orin can point the Seeker toward. Redwick adds the east road, a
-return lane to the garden and an optional message. Preserve both original lead orders and the
-independent patient consultation. Check PR #503 before recording closure.
+At Redwick, press the focused search binding beside Sera. The notebook can be read before deciding
+to return it, keep it or defer. Both ownership outcomes and later replies passed the scene check.
+Check merge status before recording closure.
 
-Done when: Verify reported and independent visits, a return to Orin and both routes. Record closure
-on merge.
+Done when: Verify the reviewed encounter reaches main and record closure. Do not infer a human
+playthrough.
 
 Expected outputs:
 
-- `game/OpeningRegionSageConsultationInputCoordinator.cs`
-- `game/Redwick.tscn`
-- `docs/superpowers/evidence/orins-last-load.md`
+- `game/SeraEncounter.tscn`
+- `game/SeraEncounter.cs`
+- `game/SeraNotebookSmokeCheck.cs`
+- `docs/superpowers/evidence/encounter-possession.md`
 
-Boundary: Orin's story and the requested second village. Use existing approved paint. No legacy
-saves, new input scheme or forced quest order.
+Boundary: One new encounter only. Preserve the merged Orin and Redwick story, independent patient
+ending, approved art and retired legacy-save scope.
 <!-- active-slice:end -->
 
 ## Verification and local exceptions

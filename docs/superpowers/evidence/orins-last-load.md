@@ -61,3 +61,15 @@ done
 
 For landscape-only captures run `godot --path game --script ../scripts/capture-redwick.gd`
 with a renderer. This hides interface layers and frames the two views under `artifacts/redwick/`.
+
+## Closure, 30 December 2026 (Sydney)
+
+[PR #503](https://github.com/hherb/allrpcs/pull/503) merged into main at
+`13960af769304209c5378c9c89d9a0ca1d11879c` on 2026-12-29 at 23:47:39 UTC.
+Its tree matched reviewed head `7630fe3ce94e5c36351b2e2efacff8b04dc60999`.
+The review found no blocking issues. All four [hosted jobs](https://github.com/hherb/allrpcs/actions/runs/52521145538)
+and 219 local stages passed without local retries. The Godot suite reported 382
+passes plus three existing quarantines, which also passed. Both clue orders and
+both Redwick approaches passed. The garden lane was checked with pathfinding and
+swept collision, not a human playthrough. Orin's account and the Redwick extension
+are closed together. The independent owner playthrough remains separate.
