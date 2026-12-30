@@ -1,0 +1,142 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://KitNorthBank.cs" id="kit"]
+[ext_resource type="Texture2D" path="res://art/runtime/characters/kit/kit-south.png" id="standing"]
+[ext_resource type="Texture2D" path="res://art/runtime/characters/kit/kit-portrait.png" id="portrait"]
+
+[sub_resource type="StyleBoxFlat" id="card"]
+bg_color = Color(0.07, 0.15, 0.155, 0.99)
+border_width_top = 3
+border_color = Color(0.86, 0.65, 0.35, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0.05, 0.035, 0.02, 0.42)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="button"]
+bg_color = Color(0.15, 0.26, 0.26, 1)
+content_margin_left = 14.0
+content_margin_right = 14.0
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_left = 7
+corner_radius_bottom_right = 7
+
+[sub_resource type="StyleBoxFlat" id="focus"]
+draw_center = false
+border_width_top = 2
+border_width_left = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.815, 0.50, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_left = 7
+corner_radius_bottom_right = 7
+
+[node name="KitNorthBank" type="Node2D"]
+script = ExtResource("kit")
+
+[node name="Figure" type="Sprite2D" parent="."]
+offset = Vector2(0, -96)
+texture = ExtResource("standing")
+
+[node name="Hint" type="Label" parent="."]
+visible = false
+z_index = 6
+offset_left = -100.0
+offset_top = 7.0
+offset_right = 100.0
+offset_bottom = 35.0
+theme_override_constants/outline_size = 6
+theme_override_colors/font_outline_color = Color(0.09, 0.07, 0.04, 1)
+horizontal_alignment = 1
+
+[node name="Conversation" type="CanvasLayer" parent="."]
+visible = false
+layer = 9
+
+[node name="Shade" type="ColorRect" parent="Conversation"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.025, 0.045, 0.05, 0.25)
+
+[node name="Card" type="Panel" parent="Conversation/Shade"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -502.0
+offset_top = -410.0
+offset_right = 502.0
+offset_bottom = -112.0
+theme_override_styles/panel = SubResource("card")
+
+[node name="Portrait" type="TextureRect" parent="Conversation/Shade/Card"]
+offset_left = 764.0
+offset_top = 12.0
+offset_right = 992.0
+offset_bottom = 298.0
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("portrait")
+
+[node name="Title" type="Label" parent="Conversation/Shade/Card"]
+offset_left = 32.0
+offset_top = 21.0
+offset_right = 700.0
+offset_bottom = 53.0
+theme_override_colors/font_color = Color(1, 0.815, 0.50, 1)
+theme_override_font_sizes/font_size = 22
+text = "KIT   /   North bank"
+
+[node name="Words" type="Label" parent="Conversation/Shade/Card"]
+offset_left = 32.0
+offset_top = 62.0
+offset_right = 747.0
+offset_bottom = 181.0
+theme_override_colors/font_color = Color(1, 0.966, 0.874, 1)
+theme_override_font_sizes/font_size = 19
+autowrap_mode = 3
+
+[node name="Status" type="Label" parent="Conversation/Shade/Card"]
+offset_left = 32.0
+offset_top = 185.0
+offset_right = 739.0
+offset_bottom = 213.0
+theme_override_colors/font_color = Color(0.89, 0.78, 0.59, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="Topics" type="HBoxContainer" parent="Conversation/Shade/Card"]
+offset_left = 32.0
+offset_top = 223.0
+offset_right = 747.0
+offset_bottom = 271.0
+theme_override_constants/separation = 12
+
+[node name="Shirt" type="Button" parent="Conversation/Shade/Card/Topics"]
+custom_minimum_size = Vector2(158, 48)
+theme_override_styles/normal = SubResource("button")
+theme_override_styles/focus = SubResource("focus")
+text = "The sixth shirt"
+
+[node name="Bell" type="Button" parent="Conversation/Shade/Card/Topics"]
+custom_minimum_size = Vector2(144, 48)
+theme_override_styles/normal = SubResource("button")
+theme_override_styles/focus = SubResource("focus")
+text = "The first bell"
+
+[node name="Pay" type="Button" parent="Conversation/Shade/Card/Topics"]
+visible = false
+custom_minimum_size = Vector2(244, 48)
+theme_override_styles/normal = SubResource("button")
+theme_override_styles/focus = SubResource("focus")
+text = "You paid. Why charge Nell?"
+
+[node name="Leave" type="Button" parent="Conversation/Shade/Card/Topics"]
+custom_minimum_size = Vector2(104, 48)
+theme_override_styles/normal = SubResource("button")
+theme_override_styles/focus = SubResource("focus")
+text = "Leave"

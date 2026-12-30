@@ -45,3 +45,19 @@ run_check 900 ALLRPCS_SLICE_STAKES_CHECK=1 godot --headless --path game res://Sl
 With a renderer, use `godot --path game --script ../scripts/capture-laundry.gd`
 with the same exports. The camera frames the Main cutaway and hides unrelated
 HUD layers for the basket, front and reverse under `artifacts/laundry/`.
+
+## Closure, 30 December 2026 (Sydney)
+
+[PR #507](https://github.com/hherb/allrpcs/pull/507) merged into the Sera closure
+branch at `24a62a40e098f52d6d7766d2742b5103f6a937a8`. [PR #506](https://github.com/hherb/allrpcs/pull/506)
+brought the tally to main at [`21ca50204df07e233b32bf74e6fee58212532a04`](https://github.com/hherb/allrpcs/commit/21ca50204df07e233b32bf74e6fee58212532a04)
+at 09:19:55 UTC. Both merges have the same tree as the reviewed commit
+`4cb407eb59ebbaecfc6400983f1aaa848ce37e52`.
+
+All 219 local quality stages passed without retries on that commit. All four
+[checks on #506](https://github.com/hherb/allrpcs/actions/runs/52711441616) passed.
+The [Godot run](https://github.com/hherb/allrpcs/actions/runs/52711441616/job/163134412259)
+reported 384 passes, zero failures and three quarantines. It verified both visit
+orders, returning or keeping the notebook, one journal entry after reload and
+the independent patient ending. This closes the optional written clue only.
+The separate owner playthrough remains outstanding.

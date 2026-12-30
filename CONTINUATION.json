@@ -1420,6 +1420,16 @@
           "sha256": "4fb654421d0940342c0f7e9c111b5bc0086b9fe3fd115b93c1072bc0c59dc980"
         }
       ]
+    },
+    {
+      "id": "laundry-red-water-account",
+      "reason": "Kit's wash tally reached main on 2026-12-30 through PR #507 and PR #506 at 21ca5020. Close the optional written clue, both visit orders and its single restored journal entry.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/laundry-red-water-account.md",
+          "sha256": "92321166d13063e97c2f0cfb884c693ccceadd1b7dd157a4c975cb6243ca009c"
+        }
+      ]
     }
   ],
   "closed_workstreams": [
@@ -2134,6 +2144,16 @@
           "sha256": "4fb654421d0940342c0f7e9c111b5bc0086b9fe3fd115b93c1072bc0c59dc980"
         }
       ]
+    },
+    {
+      "id": "laundry-red-water-account",
+      "reason": "Kit's wash tally reached main on 2026-12-30 through PR #507 and PR #506 at 21ca5020. Close the optional written clue, both visit orders and its single restored journal entry.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/laundry-red-water-account.md",
+          "sha256": "92321166d13063e97c2f0cfb884c693ccceadd1b7dd157a4c975cb6243ca009c"
+        }
+      ]
     }
   ],
   "reopenings": [
@@ -2566,23 +2586,23 @@
     }
   ],
   "active_slice": {
-    "id": "laundry-red-water-account",
-    "title": "Find a second account of the red water at the laundry",
+    "id": "kit-north-bank",
+    "title": "Meet Kit on the north bank",
     "status": "in_progress",
-    "workstream": "laundry-red-water-account",
-    "authority_status": "owner_requested_laundry_red_water_account_2026-12-30",
-    "roadmap_item": "- [ ] Let the Seeker find an independent account of the red water at the laundry,\n  before or after visiting Redwick.",
-    "missing_deliverable": "Review and integration of play/laundry-red-water, based on the Sera closure branch.",
-    "instructions": "Inside the abandoned laundry, use focused search at the basket and turn the tally over. Kit’s note is recorded once in Observations. Check the review branch and its base before recording closure.",
-    "completion_condition": "Verify that the reviewed clue reaches main with both visit orders, one journal copy after reload and the independent patient ending passing. Record closure without inferring a human playthrough.",
+    "workstream": "kit-north-bank",
+    "authority_status": "owner_requested_kit_north_bank_conversation_2026-12-30",
+    "roadmap_item": "- [ ] Let the Seeker meet Kit on the north bank and ask about the spoiled shirt\n  or the first bell, with a new question available after reading the tally.",
+    "missing_deliverable": "Review and integration of play/kit-north-bank, based on the laundry closure branch.",
+    "instructions": "Meet Kit just east of the north end of the bridge. Ask about the shirt or the first bell. Turn over the tally to unlock the wages question. Check review and merge status before recording closure.",
+    "completion_condition": "Verify the reviewed encounter reaches main with both visit orders, restored testimony and the independent patient ending passing. Record closure without inferring a human playthrough.",
     "outputs": [
-      "game/LaundryTally.tscn",
-      "game/LaundryTally.cs",
-      "src/Application/Journal/LaundryAccount.cs",
-      "game/LaundryAccountSmokeCheck.cs",
-      "docs/superpowers/evidence/laundry-red-water-account.md"
+      "game/KitNorthBank.tscn",
+      "game/KitNorthBank.cs",
+      "src/Application/Dialogue/KitConversation.cs",
+      "game/KitNorthBankSmokeCheck.cs",
+      "docs/superpowers/evidence/kit-north-bank.md"
     ],
-    "boundary": "One optional laundry lead only. Preserve Sera’s encounter, Orin’s story, approved layouts and art, disease rules and the independent ending."
+    "boundary": "One new conversation only. Kit's stationary figure and portrait are review candidates. Preserve the closed tally, Sera and Orin encounters, approved art and layouts, disease rules and independent ending."
   },
   "deferred_slices": [
     {

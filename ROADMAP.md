@@ -99,8 +99,12 @@ release hardening. Give players reasons to leave the square and return with a di
   the player can examine, return or keep, with consequences in later conversation.
   - [Sera's notebook](docs/superpowers/evidence/encounter-possession.md) reached main
     through PRs #505 and #504. The Seeker can also leave the decision open.
-- [ ] Let the Seeker find an independent account of the red water at the laundry,
+- [x] Let the Seeker find an independent account of the red water at the laundry,
   before or after visiting Redwick.
+  - [Kit's wash tally](docs/superpowers/evidence/laundry-red-water-account.md)
+    reached main through PRs #507 and #506.
+- [ ] Let the Seeker meet Kit on the north bank and ask about the spoiled shirt
+  or the first bell, with a new question available after reading the tally.
 
 ## Phase 1 — Remaining exploration work
 
