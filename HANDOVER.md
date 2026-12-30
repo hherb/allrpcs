@@ -35,6 +35,9 @@ on 2026-12-30 ([closure](docs/superpowers/evidence/orins-last-load.md)). Both ar
 [Sera's notebook](docs/superpowers/evidence/encounter-possession.md) is closed:
 [PR #505](https://github.com/hherb/allrpcs/pull/505) reached main through
 [PR #504](https://github.com/hherb/allrpcs/pull/504) at `cccc0021` on 2026-12-30.
+[Kit's wash tally](docs/superpowers/evidence/laundry-red-water-account.md) is closed:
+[PR #507](https://github.com/hherb/allrpcs/pull/507) reached main through
+[PR #506](https://github.com/hherb/allrpcs/pull/506) at `21ca5020` on 2026-12-30.
 
 The ending-screen correction (#458) is owner-merged as [PR #495](https://github.com/hherb/allrpcs/pull/495)
 on 2026-12-06. Final PR CI passed all four jobs (378 Godot passes, zero failures, three
@@ -72,31 +75,29 @@ The previously blocked native shutdown follow-up is [#496](https://github.com/hh
 <!-- active-slice:start -->
 ## Next bounded slice
 
-**laundry-red-water-account — Find a second account of the red water at the laundry** (in_progress).
+**kit-north-bank — Meet Kit on the north bank** (ready).
 
-Roadmap item: - [ ] Let the Seeker find an independent account of the red water at the laundry,
-before or after visiting Redwick.
+Roadmap item: - [ ] Let the Seeker meet Kit on the north bank and ask about the spoiled shirt   or
+the first bell, with a new question available after reading the tally.
 
-Missing deliverable: Review and integration of play/laundry-red-water, based on the Sera closure
-branch.
+Missing deliverable: An optional conversation with Kit that gives the Seeker a reason to return
+after finding the wash tally.
 
-Inside the abandoned laundry, use focused search at the basket and turn the tally over. Kit’s note
-is recorded once in Observations. Check the review branch and its base before recording closure.
+Let the Seeker talk to Kit without the notebook or tally. Use the existing wash tally observation to
+unlock a question about why Nell was charged if Kit already paid. Keep testimony distinct from a
+diagnosis.
 
-Done when: Verify that the reviewed clue reaches main with both visit orders, one journal copy after
-reload and the independent patient ending passing. Record closure without inferring a human
-playthrough.
+Done when: The Seeker can meet Kit before or after reading the tally. The follow-up appears only
+after discovery, survives reload and is not required to treat the patient.
 
 Expected outputs:
 
-- `game/LaundryTally.tscn`
-- `game/LaundryTally.cs`
-- `src/Application/Journal/LaundryAccount.cs`
-- `game/LaundryAccountSmokeCheck.cs`
-- `docs/superpowers/evidence/laundry-red-water-account.md`
+- `game/KitNorthBankSmokeCheck.cs`
+- `docs/superpowers/evidence/kit-north-bank.md`
 
-Boundary: One optional laundry lead only. Preserve Sera’s encounter, Orin’s story, approved layouts
-and art, disease rules and the independent ending.
+Boundary: One new conversation only. Preserve the closed tally, Sera and Orin encounters, approved
+art and layouts, disease rules and independent ending. No new runtime or art approval is implied by
+this proposal.
 <!-- active-slice:end -->
 
 ## Verification and local exceptions
