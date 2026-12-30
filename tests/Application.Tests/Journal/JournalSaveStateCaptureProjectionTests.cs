@@ -13,6 +13,24 @@ namespace Allrpcs.Application.Tests.Journal;
 public sealed class JournalSaveStateCaptureProjectionTests
 {
     [Fact]
+    public void LaundryTallyPreservesPriorWorkAndStaysUniqueAcrossRestore()
+    {
+        var before = CompleteJournal(withContent: true);
+        var after = LaundryAccount.Record(before);
+        Assert.Same(Assert.Single(before.Observations.Entries), after.Observations.Entries[0]);
+        Assert.Same(before.Testimony, after.Testimony);
+        Assert.Same(before.Hypotheses, after.Hypotheses);
+        Assert.Same(before.Experiments, after.Experiments);
+        Assert.Same(before.OpenQuestions, after.OpenQuestions);
+        Assert.Same(after, LaundryAccount.Record(after));
+        var saved = JournalSaveStateCaptureProjection.Capture(after, after.Observations.Section);
+        var restored = JournalSaveStateRestorationProjection.Restore(saved).Journal;
+        Assert.Same(restored, LaundryAccount.Record(restored));
+        var slip = Assert.Single(restored.Observations.Entries, entry => entry.ObjectId == LaundryAccount.Slip);
+        Assert.Contains(LaundryAccount.Note, slip.Description, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void CapturesEverySafeSectionInStableOrderWithExactSelectionKey()
     {
         JournalSnapshot journal = CompleteJournal(withContent: true);

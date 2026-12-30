@@ -72,23 +72,26 @@ The previously blocked native shutdown follow-up is [#496](https://github.com/hh
 <!-- active-slice:start -->
 ## Next bounded slice
 
-**laundry-red-water-account — Find a second account of the red water at the laundry** (ready).
+**laundry-red-water-account — Find a second account of the red water at the laundry** (in_progress).
 
 Roadmap item: - [ ] Let the Seeker find an independent account of the red water at the laundry,
 before or after visiting Redwick.
 
-Missing deliverable: A clue at the laundry that gives the Seeker another account of when the river
-turned red.
+Missing deliverable: Review and integration of play/laundry-red-water, based on the Sera closure
+branch.
 
-Make the clue discoverable without meeting Sera or carrying her notebook. Keep it distinct from
-Orin’s stream lead. Let the player compare accounts without treating testimony as proof of the
-cause.
+Inside the abandoned laundry, use focused search at the basket and turn the tally over. Kit’s note
+is recorded once in Observations. Check the review branch and its base before recording closure.
 
-Done when: The Seeker can find the account in either visit order, retain it once in the journal
-after reload and still finish the patient story without it.
+Done when: Verify that the reviewed clue reaches main with both visit orders, one journal copy after
+reload and the independent patient ending passing. Record closure without inferring a human
+playthrough.
 
 Expected outputs:
 
+- `game/LaundryTally.tscn`
+- `game/LaundryTally.cs`
+- `src/Application/Journal/LaundryAccount.cs`
 - `game/LaundryAccountSmokeCheck.cs`
 - `docs/superpowers/evidence/laundry-red-water-account.md`
 
