@@ -95,8 +95,12 @@ release hardening. Give players reasons to leave the square and return with a di
   a distinctive landmark and a reason to take the longer way.
   - [Orin and Redwick](docs/superpowers/evidence/orins-last-load.md) merged in PR #503.
     Redwick market connects the square and the Healer's Garden.
-- [ ] Give a new encountered character a stake in the outbreak and a distinctive possession
+- [x] Give a new encountered character a stake in the outbreak and a distinctive possession
   the player can examine, return or keep, with consequences in later conversation.
+  - [Sera's notebook](docs/superpowers/evidence/encounter-possession.md) reached main
+    through PRs #505 and #504. The Seeker can also leave the decision open.
+- [ ] Let the Seeker find an independent account of the red water at the laundry,
+  before or after visiting Redwick.
 
 ## Phase 1 — Remaining exploration work
 

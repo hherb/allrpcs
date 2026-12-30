@@ -32,6 +32,9 @@ and reached main in PR #501. [Play first](docs/superpowers/evidence/2026-12-29-p
 legacy-save testing retired, extended soak left for release. Prioritise dialogue, exploration and story.
 Orin's story and Redwick merged in [PR #503](https://github.com/hherb/allrpcs/pull/503)
 on 2026-12-30 ([closure](docs/superpowers/evidence/orins-last-load.md)). Both are closed.
+[Sera's notebook](docs/superpowers/evidence/encounter-possession.md) is closed:
+[PR #505](https://github.com/hherb/allrpcs/pull/505) reached main through
+[PR #504](https://github.com/hherb/allrpcs/pull/504) at `cccc0021` on 2026-12-30.
 
 The ending-screen correction (#458) is owner-merged as [PR #495](https://github.com/hherb/allrpcs/pull/495)
 on 2026-12-06. Final PR CI passed all four jobs (378 Godot passes, zero failures, three
@@ -69,29 +72,28 @@ The previously blocked native shutdown follow-up is [#496](https://github.com/hh
 <!-- active-slice:start -->
 ## Next bounded slice
 
-**encounter-possession — Meet Sera at Redwick and examine her notebook** (in_progress).
+**laundry-red-water-account — Find a second account of the red water at the laundry** (ready).
 
-Roadmap item: - [ ] Give a new encountered character a stake in the outbreak and a distinctive
-possession   the player can examine, return or keep, with consequences in later conversation.
+Roadmap item: - [ ] Let the Seeker find an independent account of the red water at the laundry,
+before or after visiting Redwick.
 
-Missing deliverable: Review and merge of play/sera-notebook, based on the Redwick closure branch.
+Missing deliverable: A clue at the laundry that gives the Seeker another account of when the river
+turned red.
 
-At Redwick, press the focused search binding beside Sera. The notebook can be read before deciding
-to return it, keep it or defer. Both ownership outcomes and later replies passed the scene check.
-Check merge status before recording closure.
+Make the clue discoverable without meeting Sera or carrying her notebook. Keep it distinct from
+Orin’s stream lead. Let the player compare accounts without treating testimony as proof of the
+cause.
 
-Done when: Verify the reviewed encounter reaches main and record closure. Do not infer a human
-playthrough.
+Done when: The Seeker can find the account in either visit order, retain it once in the journal
+after reload and still finish the patient story without it.
 
 Expected outputs:
 
-- `game/SeraEncounter.tscn`
-- `game/SeraEncounter.cs`
-- `game/SeraNotebookSmokeCheck.cs`
-- `docs/superpowers/evidence/encounter-possession.md`
+- `game/LaundryAccountSmokeCheck.cs`
+- `docs/superpowers/evidence/laundry-red-water-account.md`
 
-Boundary: One new encounter only. Preserve the merged Orin and Redwick story, independent patient
-ending, approved art and retired legacy-save scope.
+Boundary: One optional laundry lead only. Preserve Sera’s encounter, Orin’s story, approved layouts
+and art, disease rules and the independent ending.
 <!-- active-slice:end -->
 
 ## Verification and local exceptions
