@@ -2588,18 +2588,21 @@
   "active_slice": {
     "id": "kit-north-bank",
     "title": "Meet Kit on the north bank",
-    "status": "ready",
+    "status": "in_progress",
     "workstream": "kit-north-bank",
-    "authority_status": "proposed_follow_up_to_owner_play_first_direction_2026-12-29",
+    "authority_status": "owner_requested_kit_north_bank_conversation_2026-12-30",
     "roadmap_item": "- [ ] Let the Seeker meet Kit on the north bank and ask about the spoiled shirt\n  or the first bell, with a new question available after reading the tally.",
-    "missing_deliverable": "An optional conversation with Kit that gives the Seeker a reason to return after finding the wash tally.",
-    "instructions": "Let the Seeker talk to Kit without the notebook or tally. Use the existing wash tally observation to unlock a question about why Nell was charged if Kit already paid. Keep testimony distinct from a diagnosis.",
-    "completion_condition": "The Seeker can meet Kit before or after reading the tally. The follow-up appears only after discovery, survives reload and is not required to treat the patient.",
+    "missing_deliverable": "Review and integration of play/kit-north-bank, based on the laundry closure branch.",
+    "instructions": "Meet Kit just east of the north end of the bridge. Ask about the shirt or the first bell. Turn over the tally to unlock the wages question. Check review and merge status before recording closure.",
+    "completion_condition": "Verify the reviewed encounter reaches main with both visit orders, restored testimony and the independent patient ending passing. Record closure without inferring a human playthrough.",
     "outputs": [
+      "game/KitNorthBank.tscn",
+      "game/KitNorthBank.cs",
+      "src/Application/Dialogue/KitConversation.cs",
       "game/KitNorthBankSmokeCheck.cs",
       "docs/superpowers/evidence/kit-north-bank.md"
     ],
-    "boundary": "One new conversation only. Preserve the closed tally, Sera and Orin encounters, approved art and layouts, disease rules and independent ending. No new runtime or art approval is implied by this proposal."
+    "boundary": "One new conversation only. Kit's stationary figure and portrait are review candidates. Preserve the closed tally, Sera and Orin encounters, approved art and layouts, disease rules and independent ending."
   },
   "deferred_slices": [
     {

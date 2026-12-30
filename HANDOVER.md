@@ -75,29 +75,31 @@ The previously blocked native shutdown follow-up is [#496](https://github.com/hh
 <!-- active-slice:start -->
 ## Next bounded slice
 
-**kit-north-bank — Meet Kit on the north bank** (ready).
+**kit-north-bank — Meet Kit on the north bank** (in_progress).
 
 Roadmap item: - [ ] Let the Seeker meet Kit on the north bank and ask about the spoiled shirt   or
 the first bell, with a new question available after reading the tally.
 
-Missing deliverable: An optional conversation with Kit that gives the Seeker a reason to return
-after finding the wash tally.
+Missing deliverable: Review and integration of play/kit-north-bank, based on the laundry closure
+branch.
 
-Let the Seeker talk to Kit without the notebook or tally. Use the existing wash tally observation to
-unlock a question about why Nell was charged if Kit already paid. Keep testimony distinct from a
-diagnosis.
+Meet Kit just east of the north end of the bridge. Ask about the shirt or the first bell. Turn over
+the tally to unlock the wages question. Check review and merge status before recording closure.
 
-Done when: The Seeker can meet Kit before or after reading the tally. The follow-up appears only
-after discovery, survives reload and is not required to treat the patient.
+Done when: Verify the reviewed encounter reaches main with both visit orders, restored testimony and
+the independent patient ending passing. Record closure without inferring a human playthrough.
 
 Expected outputs:
 
+- `game/KitNorthBank.tscn`
+- `game/KitNorthBank.cs`
+- `src/Application/Dialogue/KitConversation.cs`
 - `game/KitNorthBankSmokeCheck.cs`
 - `docs/superpowers/evidence/kit-north-bank.md`
 
-Boundary: One new conversation only. Preserve the closed tally, Sera and Orin encounters, approved
-art and layouts, disease rules and independent ending. No new runtime or art approval is implied by
-this proposal.
+Boundary: One new conversation only. Kit's stationary figure and portrait are review candidates.
+Preserve the closed tally, Sera and Orin encounters, approved art and layouts, disease rules and
+independent ending.
 <!-- active-slice:end -->
 
 ## Verification and local exceptions
