@@ -38,3 +38,20 @@ warnings at shutdown. The solution tests passed (6,190 tests).
 For the two review images, run `godot --path game --script ../scripts/capture-sera.gd`
 with a renderer and the environment above. The capture camera frames the
 ordinary Main scene and hides unrelated HUD layers.
+
+## Closure, 30 December 2026 (Sydney)
+
+[PR #505](https://github.com/hherb/allrpcs/pull/505) merged into the Redwick
+closure branch at `9c61c5482d45a36dc614cf0a0614f3eb6466bd8f`.
+[PR #504](https://github.com/hherb/allrpcs/pull/504) brought it to main at
+[`cccc00210ab7a2b7b8ce32549ead4a84d807bdb9`](https://github.com/hherb/allrpcs/commit/cccc00210ab7a2b7b8ce32549ead4a84d807bdb9)
+at 03:58:18 UTC. Both merge trees matched the reviewed encounter commit
+`a50c57f165c53e59ffd6cc8ae99586080d13f75d` exactly.
+
+All four [PR #504 checks](https://github.com/hherb/allrpcs/actions/runs/52673041578)
+passed. The [Godot job](https://github.com/hherb/allrpcs/actions/runs/52673041578/job/163008667647)
+reported 383 passes, zero failures and three quarantines. The reviewed commit
+also passed all 219 local quality stages without retries. The focused rerun
+confirmed that reading or deferring leaves the notebook on the counter, either
+decision leaves exactly one owner, and each later conversation survives restore.
+This closes Sera's notebook encounter, not the separate owner playthrough.

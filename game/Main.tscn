@@ -1,4 +1,4 @@
-[gd_scene load_steps=254 format=3]
+[gd_scene load_steps=255 format=3]
 
 [ext_resource type="Script" path="res://Main.cs" id="1_main"]
 [ext_resource type="Script" path="res://Seeker.cs" id="2_seeker"]
@@ -443,6 +443,7 @@
 [ext_resource type="PackedScene" path="res://MapStructuresPresentation.tscn" id="map_structures"]
 [ext_resource type="PackedScene" path="res://Redwick.tscn" id="redwick_market"]
 [ext_resource type="PackedScene" path="res://SeraEncounter.tscn" id="sera_encounter"]
+[ext_resource type="PackedScene" path="res://LaundryTally.tscn" id="laundry_tally"]
 
 [ext_resource type="Script" path="res://GameplaySettingsLayout.cs" id="gameplay_settings_layout"]
 [ext_resource type="Script" path="res://RetainedStreamCrossingPresentation.cs" id="retained_stream_presentation"]
@@ -3851,6 +3852,9 @@ position = Vector2(2864, 900)
 
 [node name="SeraEncounter" parent="." instance=ExtResource("sera_encounter")]
 position = Vector2(2960, 842)
+
+[node name="LaundryTally" parent="." instance=ExtResource("laundry_tally")]
+position = Vector2(1459, 306)
 
 [node name="WholeChannelPresentation" type="Node2D" parent="."]
 script = ExtResource("441_channel_owner")

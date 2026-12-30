@@ -1,0 +1,118 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://LaundryTally.cs" id="tally"]
+[ext_resource type="Texture2D" path="res://art/runtime/objects/containers-01.png" id="basket"]
+[ext_resource type="Texture2D" path="res://art/runtime/objects/scrolls-03.png" id="paper"]
+
+[sub_resource type="StyleBoxFlat" id="card"]
+bg_color = Color(0.97, 0.918, 0.78, 1)
+border_width_top = 6
+border_color = Color(0.58, 0.23, 0.16, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+shadow_color = Color(0.05, 0.03, 0.02, 0.50)
+shadow_size = 14
+
+[sub_resource type="StyleBoxFlat" id="button"]
+bg_color = Color(0.09, 0.25, 0.24, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[node name="LaundryTally" type="Node2D"]
+visible = false
+script = ExtResource("tally")
+
+[node name="Basket" type="Sprite2D" parent="."]
+z_index = -1
+texture = ExtResource("basket")
+
+[node name="Slip" type="Sprite2D" parent="Basket"]
+position = Vector2(6, -11)
+rotation = 0.23
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("paper")
+
+[node name="Prompt" type="Label" parent="."]
+z_index = 6
+offset_left = -68.0
+offset_top = 25.0
+offset_right = 142.0
+offset_bottom = 51.0
+horizontal_alignment = 1
+theme_override_colors/font_outline_color = Color(0.07, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 6
+
+[node name="Reader" type="CanvasLayer" parent="."]
+visible = false
+layer = 9
+
+[node name="Shade" type="ColorRect" parent="Reader"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.03, 0.05, 0.04, 0.28)
+
+[node name="Card" type="Panel" parent="Reader/Shade"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -410.0
+offset_top = -367.0
+offset_right = 410.0
+offset_bottom = -24.0
+theme_override_styles/panel = SubResource("card")
+
+[node name="Title" type="Label" parent="Reader/Shade/Card"]
+offset_left = 35.0
+offset_top = 20.0
+offset_right = 415.0
+offset_bottom = 63.0
+theme_override_colors/font_color = Color(0.18, 0.14, 0.10, 1)
+theme_override_font_sizes/font_size = 29
+
+[node name="Place" type="Label" parent="Reader/Shade/Card"]
+offset_left = 422.0
+offset_top = 28.0
+offset_right = 785.0
+offset_bottom = 57.0
+horizontal_alignment = 2
+theme_override_colors/font_color = Color(0.51, 0.19, 0.11, 1)
+theme_override_font_sizes/font_size = 16
+text = "ABANDONED LAUNDRY   /   THIRD DAY"
+
+[node name="Words" type="Label" parent="Reader/Shade/Card"]
+offset_left = 35.0
+offset_top = 76.0
+offset_right = 785.0
+offset_bottom = 211.0
+theme_override_colors/font_color = Color(0.18, 0.14, 0.10, 1)
+theme_override_font_sizes/font_size = 21
+autowrap_mode = 3
+
+[node name="Detail" type="Label" parent="Reader/Shade/Card"]
+offset_left = 35.0
+offset_top = 217.0
+offset_right = 785.0
+offset_bottom = 264.0
+theme_override_colors/font_color = Color(0.46, 0.18, 0.11, 1)
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+
+[node name="Turn" type="Button" parent="Reader/Shade/Card"]
+offset_left = 35.0
+offset_top = 273.0
+offset_right = 247.0
+offset_bottom = 319.0
+theme_override_styles/normal = SubResource("button")
+
+[node name="Leave" type="Button" parent="Reader/Shade/Card"]
+offset_left = 263.0
+offset_top = 273.0
+offset_right = 433.0
+offset_bottom = 319.0
+theme_override_styles/normal = SubResource("button")
+text = "Put it back"
