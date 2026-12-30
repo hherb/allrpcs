@@ -1,0 +1,144 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://SeraEncounter.cs" id="sera"]
+[ext_resource type="Texture2D" path="res://art/runtime/characters/sera/sera-south-idle-01.png" id="idle1"]
+[ext_resource type="Texture2D" path="res://art/runtime/characters/sera/sera-south-idle-02.png" id="idle2"]
+[ext_resource type="Texture2D" path="res://art/runtime/characters/sera/sera-portraits.png" id="face"]
+[ext_resource type="Texture2D" path="res://art/runtime/objects/scrolls-04.png" id="book"]
+
+[sub_resource type="SpriteFrames" id="breathing"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("idle1")}, {"duration": 1.0, "texture": ExtResource("idle2")}],
+"loop": true,
+"name": &"idle",
+"speed": 0.85
+}]
+
+[sub_resource type="StyleBoxFlat" id="card"]
+bg_color = Color(0.07, 0.15, 0.155, 0.99)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.78, 0.61, 0.34, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0.05, 0.035, 0.02, 0.42)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="button"]
+bg_color = Color(0.15, 0.26, 0.26, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[node name="SeraEncounter" type="Node2D"]
+script = ExtResource("sera")
+
+[node name="Figure" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("breathing")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(0, -96)
+
+[node name="Notebook" type="Sprite2D" parent="."]
+position = Vector2(-77, -45)
+scale = Vector2(0.84, 0.84)
+texture = ExtResource("book")
+
+[node name="Prompt" type="Label" parent="."]
+z_index = 6
+offset_left = -102.0
+offset_right = 102.0
+offset_top = 8.0
+offset_bottom = 34.0
+theme_override_constants/outline_size = 6
+theme_override_colors/font_outline_color = Color(0.09, 0.07, 0.04, 1)
+horizontal_alignment = 1
+text = "SERA"
+
+[node name="Encounter" type="CanvasLayer" parent="."]
+layer = 9
+visible = false
+
+[node name="Shade" type="ColorRect" parent="Encounter"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.025, 0.045, 0.05, 0.25)
+
+[node name="Card" type="Panel" parent="Encounter/Shade"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -472.0
+offset_top = -292.0
+offset_right = 472.0
+offset_bottom = -28.0
+theme_override_styles/panel = SubResource("card")
+
+[node name="Portrait" type="TextureRect" parent="Encounter/Shade/Card"]
+offset_left = 10.0
+offset_top = 11.0
+offset_right = 210.0
+offset_bottom = 261.0
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("face")
+
+[node name="Heading" type="Label" parent="Encounter/Shade/Card"]
+offset_left = 232.0
+offset_top = 20.0
+offset_right = 830.0
+offset_bottom = 54.0
+theme_override_colors/font_color = Color(1, 0.815, 0.50, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="Book" type="TextureRect" parent="Encounter/Shade/Card"]
+offset_left = 866.0
+offset_top = 14.0
+offset_right = 909.0
+offset_bottom = 56.0
+texture = ExtResource("book")
+
+[node name="Text" type="Label" parent="Encounter/Shade/Card"]
+offset_left = 232.0
+offset_top = 66.0
+offset_right = 918.0
+offset_bottom = 188.0
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(1, 0.966, 0.874, 1)
+autowrap_mode = 3
+
+[node name="Options" type="HBoxContainer" parent="Encounter/Shade/Card"]
+offset_left = 232.0
+offset_top = 194.0
+offset_right = 918.0
+offset_bottom = 240.0
+theme_override_constants/separation = 16
+
+[node name="Examine" type="Button" parent="Encounter/Shade/Card/Options"]
+custom_minimum_size = Vector2(215, 46)
+theme_override_styles/normal = SubResource("button")
+text = "Examine notebook"
+
+[node name="Return" type="Button" parent="Encounter/Shade/Card/Options"]
+custom_minimum_size = Vector2(208, 46)
+theme_override_styles/normal = SubResource("button")
+text = "Return to Sera"
+
+[node name="Keep" type="Button" parent="Encounter/Shade/Card/Options"]
+custom_minimum_size = Vector2(208, 46)
+theme_override_styles/normal = SubResource("button")
+text = "Keep as evidence"
+
+[node name="Close" type="Button" parent="Encounter/Shade/Card/Options"]
+custom_minimum_size = Vector2(168, 46)
+theme_override_styles/normal = SubResource("button")
+text = "Leave"
