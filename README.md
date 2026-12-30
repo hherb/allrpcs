@@ -1,5 +1,16 @@
 # Allrpcs
 
+## The sixth shirt
+
+Cross the stream north of the square and follow the path northwest into
+the abandoned laundry. Stand by the basket beside the drying rack and press
+**F** (focused search). Read the charge against Nell, then choose **Turn it
+over** to see what Kit wrote. **Escape** puts the tally back.
+
+The reverse goes into **J** under Observations. You can visit Redwick first
+or follow the address on the tally. Compare the times and places in the two
+accounts. You never need to take Sera’s notebook or solve this to treat the patient.
+
 ## Meet Sera at Redwick
 
 Walk east from the village square. Sera, the washer in a blue headscarf, stands
