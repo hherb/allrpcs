@@ -49,22 +49,25 @@ public partial class InventoryController : Node
 
     /// <summary>Takes an unowned object, within the character's carrying limit.</summary>
     public bool TryTake(CharacterId characterId, ObjectId objectId) =>
-        Ownerships is { } ownerships && Capacities is { } capacities
+        RiversideNotebook.CanCarry(characterId, objectId)
+        && Ownerships is { } ownerships && Capacities is { } capacities
         && Install(InventoryExchangeTransition.Take(characterId, objectId, ownerships, capacities));
 
     /// <summary>Reports whether the character could take the unowned object now.</summary>
     public bool CanTake(CharacterId characterId, ObjectId objectId) =>
-        Ownerships is { } ownerships && Capacities is { } capacities
+        RiversideNotebook.CanCarry(characterId, objectId)
+        && Ownerships is { } ownerships && Capacities is { } capacities
         && InventoryTakePolicy.CanTakeObject(characterId, objectId, ownerships, capacities);
 
     /// <summary>Gives a carried object to another character with room for it.</summary>
     public bool TryGive(CharacterId giverId, CharacterId recipientId, ObjectId objectId) =>
-        Ownerships is { } ownerships && Capacities is { } capacities
+        RiversideNotebook.CanCarry(recipientId, objectId)
+        && Ownerships is { } ownerships && Capacities is { } capacities
         && Install(InventoryExchangeTransition.Give(giverId, recipientId, objectId, ownerships, capacities));
 
     /// <summary>Uses up a carried object.</summary>
     public bool TryUse(CharacterId characterId, ObjectId objectId) =>
-        Ownerships is { } ownerships
+        objectId != RiversideNotebook.Book && Ownerships is { } ownerships
         && Install(InventoryExchangeTransition.Use(characterId, objectId, ownerships));
 
     /// <summary>
@@ -80,7 +83,8 @@ public partial class InventoryController : Node
             ?? throw new InvalidOperationException("Inventory restoration requires initialization.");
         InventoryOwnershipSnapshot restored = saved
             ?? (moonwortHeld ? new([.. start.Entries, new InventoryOwnership(MoonwortLeaves, gatherer)]) : start);
-        if (!InventoryRestorationPolicy.CanRestore(restored, start, moonwortHeld ? [MoonwortLeaves] : [], Capacities!))
+        var gathered = RiversideNotebook.Gathered(restored, moonwortHeld ? MoonwortLeaves : null);
+        if (!InventoryRestorationPolicy.CanRestore(restored, start, gathered, Capacities!))
         {
             throw new InvalidOperationException(
                 $"The saved inventory [{string.Join(", ", restored.Entries.Select(entry => $"{entry.ObjectId.Value}:{entry.OwnerCharacterId.Value}"))}] "

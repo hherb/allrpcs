@@ -69,22 +69,25 @@ The previously blocked native shutdown follow-up is [#496](https://github.com/hh
 <!-- active-slice:start -->
 ## Next bounded slice
 
-**encounter-possession — Meet a new character and choose what to do with a personal possession** (ready).
+**encounter-possession — Meet Sera at Redwick and examine her notebook** (in_progress).
 
 Roadmap item: - [ ] Give a new encountered character a stake in the outbreak and a distinctive
 possession   the player can examine, return or keep, with consequences in later conversation.
 
-Missing deliverable: One new encounter where returning or keeping an examinable object changes a
-later conversation.
+Missing deliverable: Review and merge of play/sera-notebook, based on the Redwick closure branch.
 
-Build on existing exploration and dialogue. Keep the choice optional and the object's ownership
-authoritative.
+At Redwick, press the focused search binding beside Sera. The notebook can be read before deciding
+to return it, keep it or defer. Both ownership outcomes and later replies passed the scene check.
+Check merge status before recording closure.
 
-Done when: Verify that the player can examine the object and that returning it and keeping it
-produce distinct, consistent later responses.
+Done when: Verify the reviewed encounter reaches main and record closure. Do not infer a human
+playthrough.
 
 Expected outputs:
 
+- `game/SeraEncounter.tscn`
+- `game/SeraEncounter.cs`
+- `game/SeraNotebookSmokeCheck.cs`
 - `docs/superpowers/evidence/encounter-possession.md`
 
 Boundary: One new encounter only. Preserve the merged Orin and Redwick story, independent patient

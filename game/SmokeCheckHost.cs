@@ -468,6 +468,7 @@ internal static class SmokeCheckHost
         Check<SpaceHoldSpeechSmokeCheck>("SpaceHoldSpeechController", "ALLRPCS_SPACE_HOLD_CHECK"),
         Check<DialogueOwnershipMainSmokeCheck>("SpaceHoldSpeechController", "ALLRPCS_DIALOGUE_OWNERSHIP_CHECK"),
         Check<SliceEndScreenSmokeCheck>("SliceEndOverlay", "ALLRPCS_SLICE_END_SCREEN_CHECK"),
+        Check<SeraNotebookSmokeCheck>("SeraEncounter", "ALLRPCS_SERA_NOTEBOOK_CHECK"),
     ];
 
     /// <summary>Called from <see cref="Main._EnterTree"/>, while Main's children are not yet ready.</summary>

@@ -15,6 +15,18 @@ public sealed class InventoryRestorationPolicyTests
         new([new InventoryCapacity(Seeker, 2), new InventoryCapacity(Healer, 2)]);
 
     [Fact]
+    public void NotebookIsOptionalAndStaysBetweenSeraAndTheSeeker()
+    {
+        var book = RiversideNotebook.Book;
+        var washer = RiversideNotebook.Washer;
+        Assert.Empty(RiversideNotebook.Gathered(Start, null));
+        Assert.Equal([Leaves, book], RiversideNotebook.Gathered(new([new(book, Seeker), new(Leaves, Healer)]), Leaves));
+        Assert.Equal([book], RiversideNotebook.Gathered(new([new(book, washer)]), null));
+        Assert.Throws<InvalidOperationException>(() => RiversideNotebook.Gathered(new([new(book, Healer)]), null));
+        Assert.Throws<InvalidOperationException>(() => RiversideNotebook.Gathered(new([new(Lens, washer)]), null));
+    }
+
+    [Fact]
     public void AcceptsKnownObjectsWithKnownOwnersWithinLimits()
     {
         Assert.True(CanRestore(new([new(Lens, Seeker), new(Leaves, Healer)]), [Leaves]));

@@ -1,5 +1,17 @@
 # Allrpcs
 
+## Meet Sera at Redwick
+
+Walk east from the village square. Sera, the washer in a blue headscarf, stands
+to the right of the market stall. Stand near her and press **F** (the focused
+search binding). Choose **Examine notebook** to compare two entries about her
+sister and the river. Reading is free and leaves the book on the counter.
+
+Use the mouse or left/right and Enter. Escape or **Decide later** leaves the
+decision open. **Return to Sera** and **Keep as evidence** settle ownership.
+Come back to hear what she says next. If you kept the book, you can reread it
+when you visit. This is an optional authored exchange, independent of Orin.
+
 ## Try the last load
 
 Before the patient wakes, stand beside Orin in the village square and press **K**.
