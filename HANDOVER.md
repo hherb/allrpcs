@@ -38,6 +38,9 @@ on 2026-12-30 ([closure](docs/superpowers/evidence/orins-last-load.md)). Both ar
 [Kit's wash tally](docs/superpowers/evidence/laundry-red-water-account.md) is closed:
 [PR #507](https://github.com/hherb/allrpcs/pull/507) reached main through
 [PR #506](https://github.com/hherb/allrpcs/pull/506) at `21ca5020` on 2026-12-30.
+[Kit's north-bank conversation](docs/superpowers/evidence/kit-north-bank.md)
+closed with [PR #509](https://github.com/hherb/allrpcs/pull/509) reaching main
+through [PR #508](https://github.com/hherb/allrpcs/pull/508) at `d288cacc` on 2026-12-31.
 
 The ending-screen correction (#458) is owner-merged as [PR #495](https://github.com/hherb/allrpcs/pull/495)
 on 2026-12-06. Final PR CI passed all four jobs (378 Godot passes, zero failures, three
@@ -75,31 +78,28 @@ The previously blocked native shutdown follow-up is [#496](https://github.com/hh
 <!-- active-slice:start -->
 ## Next bounded slice
 
-**kit-north-bank — Meet Kit on the north bank** (in_progress).
+**seeker-click-to-walk — Walk the valley by clicking a destination** (in_progress).
 
-Roadmap item: - [ ] Let the Seeker meet Kit on the north bank and ask about the spoiled shirt   or
-the first bell, with a new question available after reading the tally.
+Roadmap item: - [ ] Implement point-and-click movement if retained after prototype testing.
 
-Missing deliverable: Review and integration of play/kit-north-bank, based on the laundry closure
-branch.
+Missing deliverable: Playtest and retention decision for the click-to-walk prototype on play/click-
+to-walk.
 
-Meet Kit just east of the north end of the bridge. Ask about the shirt or the first bell. Turn over
-the tally to unlock the wages question. Check review and merge status before recording closure.
+Try the west road, bridge, short grass approach to Kit and laundry. Verify the current branch and
+review outcome before closing the roadmap item. Keep the independent owner playthrough separate.
 
-Done when: Verify the reviewed encounter reaches main with both visit orders, restored testimony and
-the independent patient ending passing. Record closure without inferring a human playthrough.
+Done when: Demonstrate travel, retargeting, blocked ground and safe cancellation in Main, then
+settle retention through review. Do not infer a human trial from automated checks.
 
 Expected outputs:
 
-- `game/KitNorthBank.tscn`
-- `game/KitNorthBank.cs`
-- `src/Application/Dialogue/KitConversation.cs`
-- `game/KitNorthBankSmokeCheck.cs`
-- `docs/superpowers/evidence/kit-north-bank.md`
+- `game/SeekerClickWalk.cs`
+- `game/SeekerClickWalkSmokeCheck.cs`
+- `docs/superpowers/evidence/seeker-click-to-walk.md`
 
-Boundary: One new conversation only. Kit's stationary figure and portrait are review candidates.
-Preserve the closed tally, Sera and Orin encounters, approved art and layouts, disease rules and
-independent ending.
+Boundary: Seeker movement plus the owner-authorized short approach from the bridge-to-laundry path
+to the grass beside Kit for mouse and keyboard. Preserve the river, artwork, reference gait,
+controls preferences and closed story content. No automatic interactions or save format changes.
 <!-- active-slice:end -->
 
 ## Verification and local exceptions

@@ -1,5 +1,20 @@
 # Allrpcs
 
+## Try click-to-walk
+
+Left-click visible ground on a road or in a walkable area. An ivory ring
+marks the destination and dots show the way. A brief cross means the route
+is blocked. Click another spot to redirect, right-click to stop or take over
+with the movement keys or stick. Existing mouse assignments take priority.
+Walking never starts a conversation or examines an object for you.
+
+Try the road west from the square, then north across the stream. Follow the
+path a little left at the far end of the bridge, then turn right onto the
+grass below Kit. You can now walk there with either the mouse or keyboard.
+Use **F** beside him. Head northwest to the laundry, turn over the tally,
+and return to ask about Nell's wages. If a notice opens, dismiss it and
+click again to continue.
+
 ## Meet Kit on the north bank
 
 Cross the stream north of the square. Just to the right of the bridge, look
@@ -5517,7 +5532,7 @@ composition, while the temporary context source only supplies retained greybox i
 greybox play invokes the start bridge only through physical F,
 cancellation only through physical C, and completion only through physical E.
 
-Point-and-click movement, zoom or camera-pan input, controller mappings beyond the documented
+Zoom or camera-pan input, controller mappings beyond the documented
 temporary keys, final interaction actions or authoritative outcomes, Phase 2 objects and
 controller-owned perception models,
 natural-language commands, final command or interaction UI, LLM-controlled companions, providers,

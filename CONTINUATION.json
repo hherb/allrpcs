@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "timezone": "Australia/Sydney",
   "authority_order": [
     "Current direct owner instruction",
@@ -1430,6 +1430,16 @@
           "sha256": "92321166d13063e97c2f0cfb884c693ccceadd1b7dd157a4c975cb6243ca009c"
         }
       ]
+    },
+    {
+      "id": "kit-north-bank",
+      "reason": "Kit's optional north-bank conversation reached main through PR #509 and PR #508 at d288cacc on 2026-12-31 Sydney time. Close the conversation, its tally-gated question and restored testimony.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/kit-north-bank.md",
+          "sha256": "f5dd6b58e28ced888e5969b123242596e5df04a1e5c7fb1eb7fb894eab5daea0"
+        }
+      ]
     }
   ],
   "closed_workstreams": [
@@ -2154,6 +2164,16 @@
           "sha256": "92321166d13063e97c2f0cfb884c693ccceadd1b7dd157a4c975cb6243ca009c"
         }
       ]
+    },
+    {
+      "id": "kit-north-bank",
+      "reason": "Kit's optional north-bank conversation reached main through PR #509 and PR #508 at d288cacc on 2026-12-31 Sydney time. Close the conversation, its tally-gated question and restored testimony.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/kit-north-bank.md",
+          "sha256": "f5dd6b58e28ced888e5969b123242596e5df04a1e5c7fb1eb7fb894eab5daea0"
+        }
+      ]
     }
   ],
   "reopenings": [
@@ -2586,23 +2606,21 @@
     }
   ],
   "active_slice": {
-    "id": "kit-north-bank",
-    "title": "Meet Kit on the north bank",
+    "id": "seeker-click-to-walk",
+    "title": "Walk the valley by clicking a destination",
     "status": "in_progress",
-    "workstream": "kit-north-bank",
-    "authority_status": "owner_requested_kit_north_bank_conversation_2026-12-30",
-    "roadmap_item": "- [ ] Let the Seeker meet Kit on the north bank and ask about the spoiled shirt\n  or the first bell, with a new question available after reading the tally.",
-    "missing_deliverable": "Review and integration of play/kit-north-bank, based on the laundry closure branch.",
-    "instructions": "Meet Kit just east of the north end of the bridge. Ask about the shirt or the first bell. Turn over the tally to unlock the wages question. Check review and merge status before recording closure.",
-    "completion_condition": "Verify the reviewed encounter reaches main with both visit orders, restored testimony and the independent patient ending passing. Record closure without inferring a human playthrough.",
+    "workstream": "seeker-click-to-walk",
+    "authority_status": "owner_requested_next_roadmap_slice_and_approved_short_north_bank_approach_2026-12-31",
+    "roadmap_item": "- [ ] Implement point-and-click movement if retained after prototype testing.",
+    "missing_deliverable": "Playtest and retention decision for the click-to-walk prototype on play/click-to-walk.",
+    "instructions": "Try the west road, bridge, short grass approach to Kit and laundry. Verify the current branch and review outcome before closing the roadmap item. Keep the independent owner playthrough separate.",
+    "completion_condition": "Demonstrate travel, retargeting, blocked ground and safe cancellation in Main, then settle retention through review. Do not infer a human trial from automated checks.",
     "outputs": [
-      "game/KitNorthBank.tscn",
-      "game/KitNorthBank.cs",
-      "src/Application/Dialogue/KitConversation.cs",
-      "game/KitNorthBankSmokeCheck.cs",
-      "docs/superpowers/evidence/kit-north-bank.md"
+      "game/SeekerClickWalk.cs",
+      "game/SeekerClickWalkSmokeCheck.cs",
+      "docs/superpowers/evidence/seeker-click-to-walk.md"
     ],
-    "boundary": "One new conversation only. Kit's stationary figure and portrait are review candidates. Preserve the closed tally, Sera and Orin encounters, approved art and layouts, disease rules and independent ending."
+    "boundary": "Seeker movement plus the owner-authorized short approach from the bridge-to-laundry path to the grass beside Kit for mouse and keyboard. Preserve the river, artwork, reference gait, controls preferences and closed story content. No automatic interactions or save format changes."
   },
   "deferred_slices": [
     {

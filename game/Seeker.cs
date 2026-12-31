@@ -16,6 +16,7 @@ public partial class Seeker : CharacterBody2D
     private static readonly StringName MoveUpAction = new("move_up");
     private static readonly StringName MoveDownAction = new("move_down");
     private SeekerWalkAnimationPresenter? walkAnimationPresenter;
+    private SeekerClickWalk? clickWalk;
     private long motionTick;
     private readonly HashSet<Node> modalSuspensions = [];
     private bool physicsProcessingBeforeModals;
@@ -26,7 +27,9 @@ public partial class Seeker : CharacterBody2D
         if (modalSuspensions.Contains(owner)) { return; }
         if (modalSuspensions.Count == 0) { physicsProcessingBeforeModals = IsPhysicsProcessing(); }
         modalSuspensions.Add(owner);
+        clickWalk?.Cancel();
         Velocity = Vector2.Zero;
+        walkAnimationPresenter?.PresentMovement(Vector2.Zero);
         SetPhysicsProcess(false);
     }
 
@@ -45,6 +48,7 @@ public partial class Seeker : CharacterBody2D
     public override void _Ready()
     {
         walkAnimationPresenter = GetNode<SeekerWalkAnimationPresenter>("WalkAnimation");
+        clickWalk = GetNodeOrNull<SeekerClickWalk>("../SeekerClickWalk");
     }
 
     /// <summary>
@@ -56,11 +60,17 @@ public partial class Seeker : CharacterBody2D
     /// <inheritdoc />
     public override void _PhysicsProcess(double delta)
     {
-        Vector2 input = ControlInputContext.WorldAllowed(this) ? Input.GetVector(
+        bool allowed = ControlInputContext.WorldAllowed(this);
+        Vector2 input = allowed ? Input.GetVector(
             MoveLeftAction,
             MoveRightAction,
             MoveUpAction,
             MoveDownAction) : Vector2.Zero;
+        if (clickWalk is not null && clickWalk.Active)
+        {
+            if (!allowed || input != Vector2.Zero) { clickWalk.Cancel(); }
+            else { input = clickWalk.Steer((float)delta); }
+        }
         NumericsVector2 velocity = MovementCalculator.CalculateVelocity(
             new NumericsVector2(input.X, input.Y),
             MovementSpeedPixelsPerSecond);

@@ -56,3 +56,17 @@ run_check 900 ALLRPCS_SLICE_STAKES_CHECK=1 godot --headless --path game res://Sl
 With the same exports and a renderer, `godot --path game --script ../scripts/capture-kit.gd`
 frames the actual Main scene, hides unrelated HUD layers and writes three
 images to `artifacts/kit/`. It opens the real tally to reach the wage question.
+
+## Closure, 31 December 2026 (Sydney)
+
+[PR #509](https://github.com/hherb/allrpcs/pull/509) merged at
+`37d3f15510fc8dd002d647d6c6c4d6e41688ccc1`. [PR #508](https://github.com/hherb/allrpcs/pull/508)
+brought the conversation to main at [`d288caccd4c2ae722d3fbc14ee4f89c5450a754d`](https://github.com/hherb/allrpcs/commit/d288caccd4c2ae722d3fbc14ee4f89c5450a754d).
+Both trees matched the reviewed `a6f26441fe8f6a079b0efded4f1ca2ab3ec23499`.
+All four [hosted jobs](https://github.com/hherb/allrpcs/actions/runs/52851751394)
+passed. The [Godot job](https://github.com/hherb/allrpcs/actions/runs/52851751394/job/163610865207)
+reported 385 passes and no failures; all three quarantined checks also passed.
+Local quality passed 219 stages; quarantined #439 and #448 failed locally.
+Both visit orders, restored testimony and the independent ending passed.
+The encounter fixture placed the Seeker at each site. This closes Kit's
+conversation, not traversal between sites or a human playthrough.
