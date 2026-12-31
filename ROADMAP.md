@@ -103,8 +103,10 @@ release hardening. Give players reasons to leave the square and return with a di
   before or after visiting Redwick.
   - [Kit's wash tally](docs/superpowers/evidence/laundry-red-water-account.md)
     reached main through PRs #507 and #506.
-- [ ] Let the Seeker meet Kit on the north bank and ask about the spoiled shirt
+- [x] Let the Seeker meet Kit on the north bank and ask about the spoiled shirt
   or the first bell, with a new question available after reading the tally.
+  - [Kit's conversation](docs/superpowers/evidence/kit-north-bank.md) reached
+    main through PRs #509 and #508.
 
 ## Phase 1 — Remaining exploration work
 

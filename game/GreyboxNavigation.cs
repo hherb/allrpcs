@@ -629,6 +629,10 @@ public partial class GreyboxNavigation : NavigationRegion2D
                 halfWidthPixels);
         }
 
+        // The north-bank grass is a short spur, not another crossing. The same centreline
+        // feeds the walkable boundary and the narrower navigation surface used for clicks.
+        AddRouteCells(cells, new Vector2(1696, 400), new Vector2(1856, 392), halfWidthPixels);
+
         Vector2 market = OpeningRegionProjectionSource.Redwick;
         AddRouteCells(cells, OpeningRegionLayoutGeometry.Anchors["village-square"], market, halfWidthPixels);
         AddRouteCells(cells, market, OpeningRegionLayoutGeometry.Anchors["healer-garden"], halfWidthPixels);
