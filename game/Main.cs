@@ -48,6 +48,7 @@ public partial class Main : Node
     private FocusedSearchInputCoordinator? focusedSearchInput;
     private CharacterIndependentTaskTickCoordinator? independentTaskTick;
     private HealerCommandMode displayedMode;
+    internal ExplorationReadingPause ReadingPause { get; private set; } = null!;
 
     /// <inheritdoc />
     public override void _EnterTree() => SmokeCheckHost.Attach(this);
@@ -56,6 +57,7 @@ public partial class Main : Node
     public override void _Ready()
     {
         ProcessPriority = MainProcessOrder.MainPriority;
+        ReadingPause = GetNode<ExplorationReadingPause>("ExplorationReadingPause");
         healer = GetNode<Healer>("Healer");
         DialogueInputController dialogueInput = GetNode<DialogueInputController>("DialogueInputController");
         GetNode<OrdinaryPlayerDialogueParticipationCoordinator>(
@@ -194,7 +196,7 @@ public partial class Main : Node
     /// <inheritdoc />
     public override void _Process(double delta)
     {
-        IndependentTaskTick.Process(delta);
+        if (!ReadingPause.Active) { IndependentTaskTick.Process(delta); }
         ConversationTurns.Process();
         UpdateModeStatus(force: false);
     }

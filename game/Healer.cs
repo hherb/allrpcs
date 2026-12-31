@@ -131,7 +131,9 @@ public partial class Healer : CharacterBody2D
     /// <inheritdoc />
     public override void _PhysicsProcess(double delta)
     {
-        if (activeCommand.Mode == HealerCommandMode.Wait)
+        // A requested destination (including an accepted examination) is not autonomous follow.
+        if (activeCommand.Mode == HealerCommandMode.Wait
+            || (activeCommand.Mode == HealerCommandMode.Follow && GetParent() is Main { ReadingPause.Active: true }))
         {
             StopMoving(delta);
             return;

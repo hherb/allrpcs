@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "timezone": "Australia/Sydney",
   "authority_order": [
     "Current direct owner instruction",
@@ -2628,12 +2628,12 @@
   "active_slice": {
     "id": "exploration-reading-pause",
     "title": "Give the Seeker time to read and talk",
-    "status": "ready",
+    "status": "in_progress",
     "workstream": "exploration-reading-pause",
-    "authority_status": "proposed_next_phase1_exploration_item",
+    "authority_status": "owner_requested_disease_pause_reading_and_dialogue_hold_2027-01-01",
     "roadmap_item": "- [ ] Pause disease time and world decisions during dialogue, reading, and inventory use.",
-    "missing_deliverable": "A shared rule that holds disease progression and autonomous world decisions while the player is in dialogue, reading or using inventory.",
-    "instructions": "Keep dialogue responses and interface input working. Distinguish a deliberate player action from time spent reading. Do not pause the entire scene tree.",
+    "missing_deliverable": "Review and acceptance of the implemented reading, dialogue and notebook hold in Main, with the product quality results.",
+    "instructions": "Retain the scene-local hold, responsive replies and explicit player actions. See docs/superpowers/evidence/exploration-reading-pause.md. Do not close this item or select a successor before owner acceptance.",
     "completion_condition": "In Main, verify each covered activity prevents background progression, nested views stay protected until the last closes, and normal play resumes without a catch-up burst or duplicated decisions.",
     "outputs": [
       "game/ExplorationReadingPauseSmokeCheck.cs",

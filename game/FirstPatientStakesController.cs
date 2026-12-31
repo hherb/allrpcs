@@ -59,7 +59,7 @@ public partial class FirstPatientStakesController : Node
     /// <inheritdoc />
     public override void _Process(double delta)
     {
-        if (!Active
+        if (!Active || GetParent() is Main { ReadingPause.Active: true }
             || state.DiseaseTruth is not { } truth
             || worldEvents.WorldEvents is not { } events
             || worldEvents.EventLog is not { } log
