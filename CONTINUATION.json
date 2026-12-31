@@ -1440,6 +1440,16 @@
           "sha256": "f5dd6b58e28ced888e5969b123242596e5df04a1e5c7fb1eb7fb894eab5daea0"
         }
       ]
+    },
+    {
+      "id": "seeker-click-to-walk",
+      "reason": "Owner retained click-to-walk and the short grass approach to Kit by requesting merge and closure of PR #510. Both reached main at e793d696 on 2026-12-31 Sydney time.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/seeker-click-to-walk.md",
+          "sha256": "f99a1d6a637e52b35cf97be79e12b0297fa5033142e1229d80f0163620ad2fa3"
+        }
+      ]
     }
   ],
   "closed_workstreams": [
@@ -2174,6 +2184,16 @@
           "sha256": "f5dd6b58e28ced888e5969b123242596e5df04a1e5c7fb1eb7fb894eab5daea0"
         }
       ]
+    },
+    {
+      "id": "seeker-click-to-walk",
+      "reason": "Owner retained click-to-walk and the short grass approach to Kit by requesting merge and closure of PR #510. Both reached main at e793d696 on 2026-12-31 Sydney time.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/seeker-click-to-walk.md",
+          "sha256": "f99a1d6a637e52b35cf97be79e12b0297fa5033142e1229d80f0163620ad2fa3"
+        }
+      ]
     }
   ],
   "reopenings": [
@@ -2606,21 +2626,20 @@
     }
   ],
   "active_slice": {
-    "id": "seeker-click-to-walk",
-    "title": "Walk the valley by clicking a destination",
-    "status": "in_progress",
-    "workstream": "seeker-click-to-walk",
-    "authority_status": "owner_requested_next_roadmap_slice_and_approved_short_north_bank_approach_2026-12-31",
-    "roadmap_item": "- [ ] Implement point-and-click movement if retained after prototype testing.",
-    "missing_deliverable": "Playtest and retention decision for the click-to-walk prototype on play/click-to-walk.",
-    "instructions": "Try the west road, bridge, short grass approach to Kit and laundry. Verify the current branch and review outcome before closing the roadmap item. Keep the independent owner playthrough separate.",
-    "completion_condition": "Demonstrate travel, retargeting, blocked ground and safe cancellation in Main, then settle retention through review. Do not infer a human trial from automated checks.",
+    "id": "exploration-reading-pause",
+    "title": "Give the Seeker time to read and talk",
+    "status": "ready",
+    "workstream": "exploration-reading-pause",
+    "authority_status": "proposed_next_phase1_exploration_item",
+    "roadmap_item": "- [ ] Pause disease time and world decisions during dialogue, reading, and inventory use.",
+    "missing_deliverable": "A shared rule that holds disease progression and autonomous world decisions while the player is in dialogue, reading or using inventory.",
+    "instructions": "Keep dialogue responses and interface input working. Distinguish a deliberate player action from time spent reading. Do not pause the entire scene tree.",
+    "completion_condition": "In Main, verify each covered activity prevents background progression, nested views stay protected until the last closes, and normal play resumes without a catch-up burst or duplicated decisions.",
     "outputs": [
-      "game/SeekerClickWalk.cs",
-      "game/SeekerClickWalkSmokeCheck.cs",
-      "docs/superpowers/evidence/seeker-click-to-walk.md"
+      "game/ExplorationReadingPauseSmokeCheck.cs",
+      "docs/superpowers/evidence/exploration-reading-pause.md"
     ],
-    "boundary": "Seeker movement plus the owner-authorized short approach from the bridge-to-laundry path to the grass beside Kit for mouse and keyboard. Preserve the river, artwork, reference gait, controls preferences and closed story content. No automatic interactions or save format changes."
+    "boundary": "Activity timing only. Preserve event-driven disease rules, accepted controls, dialogue presentation, click-to-walk and the closed encounters. No release or human playtest claims."
   },
   "deferred_slices": [
     {

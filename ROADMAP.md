@@ -110,7 +110,9 @@ release hardening. Give players reasons to leave the square and return with a di
 
 ## Phase 1 — Remaining exploration work
 
-- [ ] Implement point-and-click movement if retained after prototype testing.
+- [x] Implement point-and-click movement if retained after prototype testing.
+  - [Click-to-walk and the north-bank approach](docs/superpowers/evidence/seeker-click-to-walk.md)
+    were retained and merged in [PR #510](https://github.com/hherb/allrpcs/pull/510).
 - [ ] Pause disease time and world decisions during dialogue, reading, and inventory use.
 - [ ] Add a debug overlay for position, region, navigation target, and current world-time event.
 
