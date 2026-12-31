@@ -50,9 +50,9 @@ public partial class ConversationContextMainCheck : Node
             turns = main.GetNode<CharacterTurnActivityController>("CharacterTurnActivityController");
             round = main.GetNode<CharacterTurnParticipationRoundTaskController>("CharacterTurnParticipationRoundTaskController");
             dialogue = main.GetNode<DialogueEventController>("DialogueEventController");
+            await Until(() => healer.Visible, 40000, "Healer available"); healer.CommandWait();
             main.GetNode<Button>("SettingsOverlay/DialogueEntry").EmitSignal(BaseButton.SignalName.Pressed);
             main.GetNode<CheckButton>("DialogueOverlay/Panel/Whispering").ButtonPressed = true;
-            await Until(() => healer.Visible, 40000, "Healer available"); healer.CommandWait();
             healer.GlobalPosition = new(2000, 950); // Outside the sage's ordinary hearing range.
             var first = await Submit("Healer, I will call the herb patch blue fern during this conversation. Which name will I use?");
             var second = await Submit("Healer, what name am I using for the herb patch in this conversation?");

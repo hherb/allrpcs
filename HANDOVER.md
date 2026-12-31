@@ -81,16 +81,17 @@ The previously blocked native shutdown follow-up is [#496](https://github.com/hh
 <!-- active-slice:start -->
 ## Next bounded slice
 
-**exploration-reading-pause — Give the Seeker time to read and talk** (ready).
+**exploration-reading-pause — Give the Seeker time to read and talk** (in_progress).
 
 Roadmap item: - [ ] Pause disease time and world decisions during dialogue, reading, and inventory
 use.
 
-Missing deliverable: A shared rule that holds disease progression and autonomous world decisions
-while the player is in dialogue, reading or using inventory.
+Missing deliverable: Review and acceptance of the implemented reading, dialogue and notebook hold in
+Main, with the product quality results.
 
-Keep dialogue responses and interface input working. Distinguish a deliberate player action from
-time spent reading. Do not pause the entire scene tree.
+Retain the scene-local hold, responsive replies and explicit player actions. See
+docs/superpowers/evidence/exploration-reading-pause.md. Do not close this item or select a successor
+before owner acceptance.
 
 Done when: In Main, verify each covered activity prevents background progression, nested views stay
 protected until the last closes, and normal play resumes without a catch-up burst or duplicated
