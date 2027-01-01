@@ -44,6 +44,9 @@ through [PR #508](https://github.com/hherb/allrpcs/pull/508) at `d288cacc` on 20
 [Click-to-walk and the approach to Kit](docs/superpowers/evidence/seeker-click-to-walk.md)
 were retained and closed on 2026-12-31 after [PR #510](https://github.com/hherb/allrpcs/pull/510)
 merged into main at `e793d696`.
+The owner accepted and closed the [disease pause](docs/superpowers/evidence/exploration-reading-pause.md)
+on 2027-01-01. [PR #512](https://github.com/hherb/allrpcs/pull/512) reached main through
+[PR #511](https://github.com/hherb/allrpcs/pull/511) at `028f1f55`.
 
 The ending-screen correction (#458) is owner-merged as [PR #495](https://github.com/hherb/allrpcs/pull/495)
 on 2026-12-06. Final PR CI passed all four jobs (378 Godot passes, zero failures, three
@@ -81,29 +84,28 @@ The previously blocked native shutdown follow-up is [#496](https://github.com/hh
 <!-- active-slice:start -->
 ## Next bounded slice
 
-**exploration-reading-pause — Give the Seeker time to read and talk** (in_progress).
+**exploration-debug-overlay — Show exploration state in a debug overlay** (ready).
 
-Roadmap item: - [ ] Pause disease time and world decisions during dialogue, reading, and inventory
-use.
+Roadmap item: - [ ] Add a debug overlay for position, region, navigation target, and current world-
+time event.
 
-Missing deliverable: Review and acceptance of the implemented reading, dialogue and notebook hold in
-Main, with the product quality results.
+Missing deliverable: An optional, read-only view of the Seeker's position, current region,
+navigation target and current world-time event in Main.
 
-Retain the scene-local hold, responsive replies and explicit player actions. See
-docs/superpowers/evidence/exploration-reading-pause.md. Do not close this item or select a successor
-before owner acceptance.
+Keep the overlay off by default. Read existing game state and show when there is no target or event.
+Do not change gameplay to supply diagnostic values.
 
-Done when: In Main, verify each covered activity prevents background progression, nested views stay
-protected until the last closes, and normal play resumes without a catch-up burst or duplicated
-decisions.
+Done when: In Main, verify the four fields against live state while moving between regions, setting
+and clearing a target, and advancing an event. Showing or hiding the overlay must not change input
+focus, movement or world time.
 
 Expected outputs:
 
-- `game/ExplorationReadingPauseSmokeCheck.cs`
-- `docs/superpowers/evidence/exploration-reading-pause.md`
+- `game/ExplorationDebugOverlaySmokeCheck.cs`
+- `docs/superpowers/evidence/exploration-debug-overlay.md`
 
-Boundary: Activity timing only. Preserve event-driven disease rules, accepted controls, dialogue
-presentation, click-to-walk and the closed encounters. No release or human playtest claims.
+Boundary: Exploration diagnostics only. Preserve accepted controls, click-to-walk, disease pause,
+story encounters and save data.
 <!-- active-slice:end -->
 
 ## Verification and local exceptions

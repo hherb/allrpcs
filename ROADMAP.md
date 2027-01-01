@@ -113,7 +113,10 @@ release hardening. Give players reasons to leave the square and return with a di
 - [x] Implement point-and-click movement if retained after prototype testing.
   - [Click-to-walk and the north-bank approach](docs/superpowers/evidence/seeker-click-to-walk.md)
     were retained and merged in [PR #510](https://github.com/hherb/allrpcs/pull/510).
-- [ ] Pause disease time and world decisions during dialogue, reading, and inventory use.
+- [x] Pause disease time and world decisions during dialogue, reading, and inventory use.
+  - The owner accepted the [reading and dialogue hold](docs/superpowers/evidence/exploration-reading-pause.md)
+    on 2027-01-01. [PR #512](https://github.com/hherb/allrpcs/pull/512) reached main
+    through [PR #511](https://github.com/hherb/allrpcs/pull/511).
 - [ ] Add a debug overlay for position, region, navigation target, and current world-time event.
 
 ## Code health and playable vertical slice (owner request 2026-10-17)

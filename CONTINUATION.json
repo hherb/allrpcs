@@ -1450,6 +1450,16 @@
           "sha256": "f99a1d6a637e52b35cf97be79e12b0297fa5033142e1229d80f0163620ad2fa3"
         }
       ]
+    },
+    {
+      "id": "exploration-reading-pause",
+      "reason": "Owner accepted and closed the disease and background decision hold during dialogue, reading and inventory use on 2027-01-01. PR #512 reached main through PR #511 at 028f1f55.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/exploration-reading-pause.md",
+          "sha256": "44197ffa7ca61255244f325ba260e647bb9f315568f7d2578e111c34c672527a"
+        }
+      ]
     }
   ],
   "closed_workstreams": [
@@ -2194,6 +2204,16 @@
           "sha256": "f99a1d6a637e52b35cf97be79e12b0297fa5033142e1229d80f0163620ad2fa3"
         }
       ]
+    },
+    {
+      "id": "exploration-reading-pause",
+      "reason": "Owner accepted and closed the disease and background decision hold during dialogue, reading and inventory use on 2027-01-01. PR #512 reached main through PR #511 at 028f1f55.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/exploration-reading-pause.md",
+          "sha256": "44197ffa7ca61255244f325ba260e647bb9f315568f7d2578e111c34c672527a"
+        }
+      ]
     }
   ],
   "reopenings": [
@@ -2626,20 +2646,20 @@
     }
   ],
   "active_slice": {
-    "id": "exploration-reading-pause",
-    "title": "Give the Seeker time to read and talk",
-    "status": "in_progress",
-    "workstream": "exploration-reading-pause",
-    "authority_status": "owner_requested_disease_pause_reading_and_dialogue_hold_2027-01-01",
-    "roadmap_item": "- [ ] Pause disease time and world decisions during dialogue, reading, and inventory use.",
-    "missing_deliverable": "Review and acceptance of the implemented reading, dialogue and notebook hold in Main, with the product quality results.",
-    "instructions": "Retain the scene-local hold, responsive replies and explicit player actions. See docs/superpowers/evidence/exploration-reading-pause.md. Do not close this item or select a successor before owner acceptance.",
-    "completion_condition": "In Main, verify each covered activity prevents background progression, nested views stay protected until the last closes, and normal play resumes without a catch-up burst or duplicated decisions.",
+    "id": "exploration-debug-overlay",
+    "title": "Show exploration state in a debug overlay",
+    "status": "ready",
+    "workstream": "exploration-debug-overlay",
+    "authority_status": "proposed_next_phase1_exploration_item",
+    "roadmap_item": "- [ ] Add a debug overlay for position, region, navigation target, and current world-time event.",
+    "missing_deliverable": "An optional, read-only view of the Seeker's position, current region, navigation target and current world-time event in Main.",
+    "instructions": "Keep the overlay off by default. Read existing game state and show when there is no target or event. Do not change gameplay to supply diagnostic values.",
+    "completion_condition": "In Main, verify the four fields against live state while moving between regions, setting and clearing a target, and advancing an event. Showing or hiding the overlay must not change input focus, movement or world time.",
     "outputs": [
-      "game/ExplorationReadingPauseSmokeCheck.cs",
-      "docs/superpowers/evidence/exploration-reading-pause.md"
+      "game/ExplorationDebugOverlaySmokeCheck.cs",
+      "docs/superpowers/evidence/exploration-debug-overlay.md"
     ],
-    "boundary": "Activity timing only. Preserve event-driven disease rules, accepted controls, dialogue presentation, click-to-walk and the closed encounters. No release or human playtest claims."
+    "boundary": "Exploration diagnostics only. Preserve accepted controls, click-to-walk, disease pause, story encounters and save data."
   },
   "deferred_slices": [
     {
