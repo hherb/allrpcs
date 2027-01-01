@@ -1,8 +1,7 @@
 # Tell Kit whose name went in the wage book
 
 On 2027-01-01 the owner requested the next slice after the [Nell’s Wages
-closure](https://github.com/hherb/allrpcs/pull/516) merged at `f0dd797e`. This
-follow-up is implemented for review, not accepted or closed.
+closure](https://github.com/hherb/allrpcs/pull/516) merged at `f0dd797e`.
 
 ## Play the return
 
@@ -46,3 +45,12 @@ smoke_summary
 
 The existing journal holds Orin’s answer and Kit’s heard response separately.
 There is no new save field, repayment, treatment change, map edit or artwork.
+
+## Closure, 2 January 2027 (Sydney)
+
+The owner merged [PR #517](https://github.com/hherb/allrpcs/pull/517) and asked
+to continue. Main at `b26c4e3a` has the same tree as the tested head `38481f4b`.
+The [verification record](https://github.com/hherb/allrpcs/pull/517#issuecomment-8282430292)
+and [CI run](https://github.com/hherb/allrpcs/actions/runs/53139843233) cover
+219 local stages, 6,198 .NET tests and 390 Godot passes. The three quarantined
+cases also passed. Close the optional disclosure, silence and restored responses.

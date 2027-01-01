@@ -54,6 +54,8 @@ The owner accepted and closed [Nell’s wages](docs/superpowers/evidence/nells-w
 on 2027-01-01. [PR #515](https://github.com/hherb/allrpcs/pull/515) reached main with
 the overlay through [PR #513](https://github.com/hherb/allrpcs/pull/513) at `767ce5ba`.
 The closure record merged in [PR #516](https://github.com/hherb/allrpcs/pull/516) at `f0dd797e`.
+[Kit’s return conversation](docs/superpowers/evidence/kit-witness-news.md) closed on 2027-01-02
+after the owner merged [PR #517](https://github.com/hherb/allrpcs/pull/517) at `b26c4e3a`.
 
 The ending-screen correction (#458) is owner-merged as [PR #495](https://github.com/hherb/allrpcs/pull/495)
 on 2026-12-06. Final PR CI passed all four jobs (378 Godot passes, zero failures, three
@@ -91,28 +93,27 @@ The previously blocked native shutdown follow-up is [#496](https://github.com/hh
 <!-- active-slice:start -->
 ## Next bounded slice
 
-**kit-witness-news — Tell Kit whose name went in the wage book** (in_progress).
+**sera-two-accounts — First bell and noon at Redwick** (in_progress).
 
-Roadmap item: - [ ] Let the Seeker tell Kit whose name went in the wage book and hear his response.
+Roadmap item: - [ ] Compare the wash tally with Sera’s notebook and ask her about first bell and
+noon at Redwick.
 
-Missing deliverable: An optional return conversation on the north bank in which Kit reacts
-differently depending on whether Orin named him or stood as witness himself.
+Missing deliverable: Two optional questions at Redwick that distinguish what Sera saw at Nell’s
+bedside and at the ford from what Kit saw at the laundry.
 
-Implemented on play/kit-witness-news after PR #516. Await owner review before closure. Only Orin's
-recorded answer offers the topic; Kit learns it only if told. Keep the earlier topics and the
-witness choice intact.
+Implemented on play/sera-two-accounts for owner review. Both recollections unlock a question about
+the square. Keep both discovery orders, safe deferral and separation from wage and disease outcomes.
 
-Done when: In Main, verify no disclosure after deferral or a silent visit, a distinct heard response
-for each witness, no duplicate testimony on revisit, and correct knowledge after restoring earlier
-and later saves.
+Done when: In Main verify both sources are needed, both answers are heard once in either order, safe
+deferral, retained ownership and correct progress after save and rewind.
 
 Expected outputs:
 
-- `game/KitWitnessNewsSmokeCheck.cs`
-- `docs/superpowers/evidence/kit-witness-news.md`
+- `game/SeraTwoAccountsSmokeCheck.cs`
+- `docs/superpowers/evidence/sera-two-accounts.md`
 
-Boundary: New follow-up dialogue only. Do not reopen the closed exchanges, settle the debt, alter
-treatment or change artwork, geography or save format.
+Boundary: New cross-questioning only. Preserve the notebook and wage decisions, clinical truth,
+accepted artwork, geography and save format.
 <!-- active-slice:end -->
 
 ## Verification and local exceptions

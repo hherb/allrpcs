@@ -111,7 +111,10 @@ release hardening. Give players reasons to leave the square and return with a di
   - The owner accepted [Nell’s wages](docs/superpowers/evidence/nells-wages.md) on 2027-01-01.
     [PR #515](https://github.com/hherb/allrpcs/pull/515) reached main through
     [PR #513](https://github.com/hherb/allrpcs/pull/513).
-- [ ] Let the Seeker tell Kit whose name went in the wage book and hear his response.
+- [x] Let the Seeker tell Kit whose name went in the wage book and hear his response.
+  - [Kit’s return conversation](docs/superpowers/evidence/kit-witness-news.md) reached main
+    via [PR #517](https://github.com/hherb/allrpcs/pull/517) on 2027-01-02.
+- [ ] Compare the wash tally with Sera’s notebook and ask her about first bell and noon at Redwick.
 
 ## Phase 1 — Exploration
 
