@@ -41,6 +41,9 @@ on 2026-12-30 ([closure](docs/superpowers/evidence/orins-last-load.md)). Both ar
 [Kit's north-bank conversation](docs/superpowers/evidence/kit-north-bank.md)
 closed with [PR #509](https://github.com/hherb/allrpcs/pull/509) reaching main
 through [PR #508](https://github.com/hherb/allrpcs/pull/508) at `d288cacc` on 2026-12-31.
+[Click-to-walk and the approach to Kit](docs/superpowers/evidence/seeker-click-to-walk.md)
+were retained and closed on 2026-12-31 after [PR #510](https://github.com/hherb/allrpcs/pull/510)
+merged into main at `e793d696`.
 
 The ending-screen correction (#458) is owner-merged as [PR #495](https://github.com/hherb/allrpcs/pull/495)
 on 2026-12-06. Final PR CI passed all four jobs (378 Godot passes, zero failures, three
@@ -78,28 +81,29 @@ The previously blocked native shutdown follow-up is [#496](https://github.com/hh
 <!-- active-slice:start -->
 ## Next bounded slice
 
-**seeker-click-to-walk — Walk the valley by clicking a destination** (in_progress).
+**exploration-reading-pause — Give the Seeker time to read and talk** (in_progress).
 
-Roadmap item: - [ ] Implement point-and-click movement if retained after prototype testing.
+Roadmap item: - [ ] Pause disease time and world decisions during dialogue, reading, and inventory
+use.
 
-Missing deliverable: Playtest and retention decision for the click-to-walk prototype on play/click-
-to-walk.
+Missing deliverable: Review and acceptance of the implemented reading, dialogue and notebook hold in
+Main, with the product quality results.
 
-Try the west road, bridge, short grass approach to Kit and laundry. Verify the current branch and
-review outcome before closing the roadmap item. Keep the independent owner playthrough separate.
+Retain the scene-local hold, responsive replies and explicit player actions. See
+docs/superpowers/evidence/exploration-reading-pause.md. Do not close this item or select a successor
+before owner acceptance.
 
-Done when: Demonstrate travel, retargeting, blocked ground and safe cancellation in Main, then
-settle retention through review. Do not infer a human trial from automated checks.
+Done when: In Main, verify each covered activity prevents background progression, nested views stay
+protected until the last closes, and normal play resumes without a catch-up burst or duplicated
+decisions.
 
 Expected outputs:
 
-- `game/SeekerClickWalk.cs`
-- `game/SeekerClickWalkSmokeCheck.cs`
-- `docs/superpowers/evidence/seeker-click-to-walk.md`
+- `game/ExplorationReadingPauseSmokeCheck.cs`
+- `docs/superpowers/evidence/exploration-reading-pause.md`
 
-Boundary: Seeker movement plus the owner-authorized short approach from the bridge-to-laundry path
-to the grass beside Kit for mouse and keyboard. Preserve the river, artwork, reference gait,
-controls preferences and closed story content. No automatic interactions or save format changes.
+Boundary: Activity timing only. Preserve event-driven disease rules, accepted controls, dialogue
+presentation, click-to-walk and the closed encounters. No release or human playtest claims.
 <!-- active-slice:end -->
 
 ## Verification and local exceptions

@@ -890,8 +890,14 @@ accept/cancel and right/left shoulders for next/previous focus. Sixteen other pr
 unassigned on controller and can be mapped; keyboard assignments remain available. Mouse gameplay
 assignments begin unassigned; native pointer selection and Button clicks remain available. The panel
 shows all current assignments and live recovery/button guidance follows the active map. World movement
-and commands are suppressed during controls capture, GUI focus and modal reading; world time and AI
-continue. Held inputs require release before returning to gameplay.
+and commands are suppressed during controls capture, GUI focus and modal reading. Held inputs
+require release before returning to gameplay. Focus and settings alone do not pause the world.
+
+While you talk, read the journal, map, tally or testimony, or decide what to do with Sera's
+notebook, the patient's illness and background decisions wait. Close the last reading view to
+resume. If the Healer is out on an errand, close dialogue to let them return. You can still get
+replies, make choices and ask a present Healer to examine herbs. Those actions count normally;
+time spent reading does not. See the [reading and dialogue check](docs/superpowers/evidence/exploration-reading-pause.md).
 
 The retained controls review verifies synthetic keyboard/mouse/controller events in actual Main and
 native rendered UI at 1280×720 and 1920×1080. It does not qualify physical controller compatibility,
@@ -3827,8 +3833,9 @@ outbound or return operation succeeds, so stale, invalid, failed, or repeated ro
 due interval unconsumed and every scene snapshot unchanged. This remains an explicit call boundary;
 `Main` does not initialize the cadence or process elapsed time.
 
-`Main` now initializes a fixed three-second authored cadence and advances its immutable scene clock
-with finite non-negative frame elapsed time capped to one interval per process call. Each due
+`Main` initializes a fixed three-second authored cadence and advances its immutable scene clock
+with finite non-negative frame elapsed time capped to one interval per process call. Reading and
+dialogue skip this tick entirely, retaining partial progress without banking elapsed time. Each due
 interval supplies the exact current task, party, outbound or return progress, world-event, time, and
 transcript state to the timed coordinator. The first authored interval completes the herb-patch
 arrival and authoritative task occurrence; the second completes return travel and stable party

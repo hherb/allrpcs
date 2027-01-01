@@ -66,11 +66,11 @@ public partial class HerbExaminationActionMainCheck : Node
             turns = main.GetNode<CharacterTurnActivityController>("CharacterTurnActivityController");
             generation = main.GetNode<CharacterModelGenerationFlowController>("CharacterModelGenerationFlowController");
             round = main.GetNode<CharacterTurnParticipationRoundTaskController>("CharacterTurnParticipationRoundTaskController");
+            await Until(() => healer.Visible, 40000, "Healer returned from the authored independent task");
+            healer.CommandWait();
             main.GetNode<Button>("SettingsOverlay/DialogueEntry").EmitSignal(BaseButton.SignalName.Pressed);
             input = main.GetNode<LineEdit>("DialogueOverlay/Panel/Input");
             main.GetNode<CheckButton>("DialogueOverlay/Panel/Whispering").ButtonPressed = true;
-            await Until(() => healer.Visible, 40000, "Healer returned from the authored independent task");
-            healer.CommandWait();
             Rid map = NavigationServer2D.RegionGetMap(main.GetNode<NavigationRegion2D>("GreyboxNavigation").GetRid());
             Vector2[] path = NavigationServer2D.MapGetPath(map, healer.GlobalPosition, target.GlobalPosition, true);
             observations.Add(new
@@ -142,8 +142,9 @@ public partial class HerbExaminationActionMainCheck : Node
             "Physics moves the healer without recording a distant examination");
         handler.WaitInsteadOfExamination = true;
         await Submit("Healer, please say hello and keep going.");
-        Require(turns.Activity?.Response?.Speech is not null && action.Running,
-            "An ordinary answer completes while examination travel continues");
+        Require(main.GetNode<ExplorationReadingPause>("ExplorationReadingPause").Active
+            && turns.Activity?.Response?.Speech is not null && action.Running,
+            "An ordinary answer and requested examination travel continue during the reading hold");
         handler.WaitInsteadOfExamination = false;
         await Arrived();
         Require(action.CompletedCount == 1 && world.EventLog.Entries.Count == before + 1,

@@ -3,8 +3,8 @@
 31 December 2026, Sydney. After Kit reached main the next open exploration
 item was point-and-click movement, conditional on prototype testing. The
 owner explicitly chose “Add the short approach” for both keyboard and mouse,
-keeping the river, artwork and conversation unchanged. This is a prototype,
-not a record of a human playtest or a final retention decision.
+keeping the river, artwork and conversation unchanged. The prototype was
+retained on merge. This record does not claim a human playtest.
 
 ## What changed
 
@@ -56,3 +56,21 @@ It uses the normal follow camera and hides unrelated HUD layers. It reissues
 a synthetic click if the capture window loses focus and writes two frames
 under `artifacts/walking/`. The separate automated check verifies cancellation
 without reissuing a click.
+
+## Closure, 31 December 2026 (Sydney)
+
+The owner requested “Merge PR #510 into main and record the closure.”
+This settles retention of click-to-walk and the short approach to Kit.
+[PR #510](https://github.com/hherb/allrpcs/pull/510) merged into main at
+[`e793d696a8f5355fb0d0acf472537f2cbb9d2132`](https://github.com/hherb/allrpcs/commit/e793d696a8f5355fb0d0acf472537f2cbb9d2132)
+at 12:32:12 AEDT. Its tree matched tested head
+`46767762ebc25ec378a05d33b8046beb7f741e8c` exactly.
+
+All 219 local quality stages passed without retries. All four
+[hosted checks](https://github.com/hherb/allrpcs/actions/runs/52866970533)
+passed. The [Godot run](https://github.com/hherb/allrpcs/actions/runs/52866970533/job/163662556421)
+reported 386 passes and zero failures. All three quarantined checks also
+passed, both locally and on GitHub. The automated journey demonstrated
+travel from spawn, redirection, blocked ground, interruption and access
+to Kit before and after reading the tally. The separate owner playthrough
+to an ending remains open.
