@@ -84,16 +84,16 @@ The previously blocked native shutdown follow-up is [#496](https://github.com/hh
 <!-- active-slice:start -->
 ## Next bounded slice
 
-**exploration-debug-overlay — Show exploration state in a debug overlay** (ready).
+**exploration-debug-overlay — Show exploration state in a debug overlay** (in_progress).
 
 Roadmap item: - [ ] Add a debug overlay for position, region, navigation target, and current world-
 time event.
 
-Missing deliverable: An optional, read-only view of the Seeker's position, current region,
-navigation target and current world-time event in Main.
+Missing deliverable: Review and owner acceptance of the implemented F3 exploration overlay and its
+Main verification results.
 
-Keep the overlay off by default. Read existing game state and show when there is no target or event.
-Do not change gameplay to supply diagnostic values.
+See docs/superpowers/evidence/exploration-debug-overlay.md. Keep the debug view off by default and
+read-only. Leave the roadmap item open until owner acceptance.
 
 Done when: In Main, verify the four fields against live state while moving between regions, setting
 and clearing a target, and advancing an event. Showing or hiding the overlay must not change input

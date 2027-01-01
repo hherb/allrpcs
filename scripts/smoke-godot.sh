@@ -85,6 +85,7 @@ run_check 30 ALLRPCS_OPTIONAL_OVERLAY_VISIBILITY_CHECK=1 \
 run_check 120 ALLRPCS_NAVIGATION_CHECK=1 godot --headless --path "$repository_root/game"
 run_check 2400 ALLRPCS_CLICK_WALK_CHECK=1 godot --fixed-fps 60 --headless --path "$repository_root/game"
 run_check 1200 ALLRPCS_EXPLORATION_READING_PAUSE_CHECK=1 godot --fixed-fps 60 --headless --path "$repository_root/game"
+run_check 600 ALLRPCS_EXPLORATION_DEBUG_OVERLAY_CHECK=1 godot --fixed-fps 60 --headless --path "$repository_root/game"
 run_check 120 ALLRPCS_OPENING_REGION_PROJECTION_CHECK=1 \
     godot --headless --path "$repository_root/game"
 run_check 120 ALLRPCS_OPENING_REGION_FIRST_PATIENT_SCENE_CHECK=1 \

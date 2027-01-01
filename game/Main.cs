@@ -105,6 +105,10 @@ public partial class Main : Node
             FocusedSearchInputCoordinator.InitialResultText;
         UpdateModeStatus(force: true);
 
+#if DEBUG
+        if (OS.IsDebugBuild()) { AddChild(new ExplorationDebugOverlay { Name = "ExplorationDebugOverlay" }); }
+#endif
+
         // A launch offers Continue when a save exists, Start as the remembered Seeker when only that
         // exists, otherwise Seeker customization (slice step 1). Embedding proof scenes and requested
         // checks keep the ordinary start state.
