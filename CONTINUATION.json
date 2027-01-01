@@ -1460,6 +1460,16 @@
           "sha256": "44197ffa7ca61255244f325ba260e647bb9f315568f7d2578e111c34c672527a"
         }
       ]
+    },
+    {
+      "id": "exploration-debug-overlay",
+      "reason": "Owner requested merge and continuation after review. PR #514 merged into #513's branch at 0e8ee50c on 2027-01-01. Close the read-only F3 exploration overlay.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/exploration-debug-overlay.md",
+          "sha256": "cc28c4f34dc1deb451ec5318ec72c9ce78b6a9da4d5000ffa1209ef39c1b81fb"
+        }
+      ]
     }
   ],
   "closed_workstreams": [
@@ -2214,6 +2224,16 @@
           "sha256": "44197ffa7ca61255244f325ba260e647bb9f315568f7d2578e111c34c672527a"
         }
       ]
+    },
+    {
+      "id": "exploration-debug-overlay",
+      "reason": "Owner requested merge and continuation after review. PR #514 merged into #513's branch at 0e8ee50c on 2027-01-01. Close the read-only F3 exploration overlay.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/exploration-debug-overlay.md",
+          "sha256": "cc28c4f34dc1deb451ec5318ec72c9ce78b6a9da4d5000ffa1209ef39c1b81fb"
+        }
+      ]
     }
   ],
   "reopenings": [
@@ -2646,20 +2666,20 @@
     }
   ],
   "active_slice": {
-    "id": "exploration-debug-overlay",
-    "title": "Show exploration state in a debug overlay",
+    "id": "nells-wages",
+    "title": "Take Kit's account back to Orin",
     "status": "in_progress",
-    "workstream": "exploration-debug-overlay",
-    "authority_status": "owner_requested_exploration_debug_overlay_2027-01-01",
-    "roadmap_item": "- [ ] Add a debug overlay for position, region, navigation target, and current world-time event.",
-    "missing_deliverable": "Review and owner acceptance of the implemented F3 exploration overlay and its Main verification results.",
-    "instructions": "See docs/superpowers/evidence/exploration-debug-overlay.md. Keep the debug view off by default and read-only. Leave the roadmap item open until owner acceptance.",
-    "completion_condition": "In Main, verify the four fields against live state while moving between regions, setting and clearing a target, and advancing an event. Showing or hiding the overlay must not change input focus, movement or world time.",
+    "workstream": "nells-wages",
+    "authority_status": "owner_requested_continuation_after_514_play_first_2027-01-01",
+    "roadmap_item": "- [ ] Let the Seeker bring Kit's account of Nell's wages to Orin and decide whether to name Kit.",
+    "missing_deliverable": "Owner review and acceptance of the new witness choice and remembered responses in the village square.",
+    "instructions": "See docs/superpowers/evidence/nells-wages.md. Keep the exchange optional, fully playable by text and independent of treatment. Preserve the wagon leads and patient consultation. Leave the item open until owner acceptance.",
+    "completion_condition": "Verify both choices and deferral in Main, including a revisit, one testimony per answer, and restoring checkpoints before and after the choice without advancing illness or changing the ending.",
     "outputs": [
-      "game/ExplorationDebugOverlaySmokeCheck.cs",
-      "docs/superpowers/evidence/exploration-debug-overlay.md"
+      "game/NellWagesSmokeCheck.cs",
+      "docs/superpowers/evidence/nells-wages.md"
     ],
-    "boundary": "Exploration diagnostics only. Preserve accepted controls, click-to-walk, disease pause, story encounters and save data."
+    "boundary": "New optional testimony only. No change to the tally, Kit's original answers, treatment rules, accepted artwork, geography or save format."
   },
   "deferred_slices": [
     {

@@ -20,7 +20,7 @@ public partial class OpeningRegionSageConsultationInputCoordinator : Node
         "Consultation: move closer to the village sage.";
     internal const string ConsultedStatusText = "Sage consulted. Press Q to save.";
 
-    private const float ConsultationRangePixels = 64.0f;
+    internal const float ConsultationRangePixels = 64.0f;
     private const float WhisperHearingRangePixels = 24.0f;
     private static readonly StringName ConsultationAction = new("sage_consult");
 
@@ -76,7 +76,7 @@ public partial class OpeningRegionSageConsultationInputCoordinator : Node
 
         if (testimony.Testimony is not { } patientTestimony)
         {
-            TellLastLoad();
+            if (!GetNode<NellWagesPanel>("../NellWages").TryOpen(TellLastLoad)) { TellLastLoad(); }
             GetViewport().SetInputAsHandled();
             return;
         }
