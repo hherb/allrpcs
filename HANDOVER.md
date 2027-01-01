@@ -53,6 +53,7 @@ on 2027-01-01 when [PR #514](https://github.com/hherb/allrpcs/pull/514) merged i
 The owner accepted and closed [Nell’s wages](docs/superpowers/evidence/nells-wages.md)
 on 2027-01-01. [PR #515](https://github.com/hherb/allrpcs/pull/515) reached main with
 the overlay through [PR #513](https://github.com/hherb/allrpcs/pull/513) at `767ce5ba`.
+The closure record merged in [PR #516](https://github.com/hherb/allrpcs/pull/516) at `f0dd797e`.
 
 The ending-screen correction (#458) is owner-merged as [PR #495](https://github.com/hherb/allrpcs/pull/495)
 on 2026-12-06. Final PR CI passed all four jobs (378 Godot passes, zero failures, three
@@ -90,15 +91,16 @@ The previously blocked native shutdown follow-up is [#496](https://github.com/hh
 <!-- active-slice:start -->
 ## Next bounded slice
 
-**kit-witness-news — Tell Kit whose name went in the wage book** (ready).
+**kit-witness-news — Tell Kit whose name went in the wage book** (in_progress).
 
 Roadmap item: - [ ] Let the Seeker tell Kit whose name went in the wage book and hear his response.
 
 Missing deliverable: An optional return conversation on the north bank in which Kit reacts
 differently depending on whether Orin named him or stood as witness himself.
 
-Offer the topic only after Orin has given a recorded answer. Kit must not know the decision until
-the Seeker tells him. Leave his earlier topics and Orin's witness choice intact.
+Implemented on play/kit-witness-news after PR #516. Await owner review before closure. Only Orin's
+recorded answer offers the topic; Kit learns it only if told. Keep the earlier topics and the
+witness choice intact.
 
 Done when: In Main, verify no disclosure after deferral or a silent visit, a distinct heard response
 for each witness, no duplicate testimony on revisit, and correct knowledge after restoring earlier
