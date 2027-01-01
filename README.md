@@ -37,6 +37,18 @@ If you turn over the wash tally, Kit can answer one more question. You can
 find the slip first or come back later. **J** keeps Kit's replies under
 Testimony, separate from the written note in Observations.
 
+## Take Nell’s case to Orin
+
+Turn over the laundry tally, then ask Kit **You paid. Why charge Nell?** Before
+the patient testifies, return to the village square and press **K** beside Orin.
+He finds a day struck out of Nell’s pay. Who will stand as witness?
+
+Choose **Name Kit as witness** or **Keep Kit’s name out**. Orin’s reply goes into
+Testimony and the wage book remembers the name on your next visit. **Decide later**
+or Escape leaves the question open. **Ask about the wagon** continues Orin’s other
+story without deciding. Use the mouse or left/right and Enter. After the patient
+testifies, K takes you straight to the treatment consultation.
+
 ## The sixth shirt
 
 Cross the stream north of the square and follow the path northwest into

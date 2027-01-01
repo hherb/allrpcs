@@ -109,6 +109,7 @@ done
 run_check 180 ALLRPCS_SERA_NOTEBOOK_CHECK=1 godot --headless --path "$repository_root/game"
 run_check 240 ALLRPCS_LAUNDRY_ACCOUNT_CHECK=1 godot --headless --path "$repository_root/game"
 run_check 300 ALLRPCS_KIT_NORTH_BANK_CHECK=1 godot --headless --path "$repository_root/game"
+run_check 600 ALLRPCS_NELL_WAGES_CHECK=1 godot --fixed-fps 60 --headless --path "$repository_root/game"
 run_check 30 ALLRPCS_OPENING_REGION_FIRST_PATIENT_RECOVERY_RESTORATION_CHECK=1 \
     godot --headless --path "$repository_root/game"
 run_check 120 ALLRPCS_OPENING_REGION_REMEDY_PREPARATION_SCENE_CHECK=1 \

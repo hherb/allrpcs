@@ -47,6 +47,9 @@ merged into main at `e793d696`.
 The owner accepted and closed the [disease pause](docs/superpowers/evidence/exploration-reading-pause.md)
 on 2027-01-01. [PR #512](https://github.com/hherb/allrpcs/pull/512) reached main through
 [PR #511](https://github.com/hherb/allrpcs/pull/511) at `028f1f55`.
+The [F3 exploration overlay](docs/superpowers/evidence/exploration-debug-overlay.md) closed
+on 2027-01-01 when [PR #514](https://github.com/hherb/allrpcs/pull/514) merged into
+[PR #513's branch](https://github.com/hherb/allrpcs/pull/513) at `0e8ee50c`.
 
 The ending-screen correction (#458) is owner-merged as [PR #495](https://github.com/hherb/allrpcs/pull/495)
 on 2026-12-06. Final PR CI passed all four jobs (378 Godot passes, zero failures, three
@@ -84,28 +87,29 @@ The previously blocked native shutdown follow-up is [#496](https://github.com/hh
 <!-- active-slice:start -->
 ## Next bounded slice
 
-**exploration-debug-overlay — Show exploration state in a debug overlay** (in_progress).
+**nells-wages — Take Kit's account back to Orin** (in_progress).
 
-Roadmap item: - [ ] Add a debug overlay for position, region, navigation target, and current world-
-time event.
+Roadmap item: - [ ] Let the Seeker bring Kit's account of Nell's wages to Orin and decide whether to
+name Kit.
 
-Missing deliverable: Review and owner acceptance of the implemented F3 exploration overlay and its
-Main verification results.
+Missing deliverable: Owner review and acceptance of the new witness choice and remembered responses
+in the village square.
 
-See docs/superpowers/evidence/exploration-debug-overlay.md. Keep the debug view off by default and
-read-only. Leave the roadmap item open until owner acceptance.
+See docs/superpowers/evidence/nells-wages.md. Keep the exchange optional, fully playable by text and
+independent of treatment. Preserve the wagon leads and patient consultation. Leave the item open
+until owner acceptance.
 
-Done when: In Main, verify the four fields against live state while moving between regions, setting
-and clearing a target, and advancing an event. Showing or hiding the overlay must not change input
-focus, movement or world time.
+Done when: Verify both choices and deferral in Main, including a revisit, one testimony per answer,
+and restoring checkpoints before and after the choice without advancing illness or changing the
+ending.
 
 Expected outputs:
 
-- `game/ExplorationDebugOverlaySmokeCheck.cs`
-- `docs/superpowers/evidence/exploration-debug-overlay.md`
+- `game/NellWagesSmokeCheck.cs`
+- `docs/superpowers/evidence/nells-wages.md`
 
-Boundary: Exploration diagnostics only. Preserve accepted controls, click-to-walk, disease pause,
-story encounters and save data.
+Boundary: New optional testimony only. No change to the tally, Kit's original answers, treatment
+rules, accepted artwork, geography or save format.
 <!-- active-slice:end -->
 
 ## Verification and local exceptions

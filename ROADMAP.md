@@ -107,8 +107,9 @@ release hardening. Give players reasons to leave the square and return with a di
   or the first bell, with a new question available after reading the tally.
   - [Kit's conversation](docs/superpowers/evidence/kit-north-bank.md) reached
     main through PRs #509 and #508.
+- [ ] Let the Seeker bring Kit's account of Nell's wages to Orin and decide whether to name Kit.
 
-## Phase 1 — Remaining exploration work
+## Phase 1 — Exploration
 
 - [x] Implement point-and-click movement if retained after prototype testing.
   - [Click-to-walk and the north-bank approach](docs/superpowers/evidence/seeker-click-to-walk.md)
@@ -117,7 +118,9 @@ release hardening. Give players reasons to leave the square and return with a di
   - The owner accepted the [reading and dialogue hold](docs/superpowers/evidence/exploration-reading-pause.md)
     on 2027-01-01. [PR #512](https://github.com/hherb/allrpcs/pull/512) reached main
     through [PR #511](https://github.com/hherb/allrpcs/pull/511).
-- [ ] Add a debug overlay for position, region, navigation target, and current world-time event.
+- [x] Add a debug overlay for position, region, navigation target, and current world-time event.
+  - The [read-only F3 overlay](docs/superpowers/evidence/exploration-debug-overlay.md)
+    merged in [PR #514](https://github.com/hherb/allrpcs/pull/514) into #513's branch.
 
 ## Code health and playable vertical slice (owner request 2026-10-17)
 

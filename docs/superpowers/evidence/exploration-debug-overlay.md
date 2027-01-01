@@ -1,6 +1,20 @@
 # Exploration debug overlay
 
-The owner requested this Phase 1 slice on 1 January 2027. In a debug build, start playing
+## Closure, 1 January 2027 (Sydney)
+
+The owner requested “Merge PR #514 after reviewing the exploration debug overlay, then continue with the next slice”.
+[PR #514](https://github.com/hherb/allrpcs/pull/514) merged into the branch for
+[PR #513](https://github.com/hherb/allrpcs/pull/513) at
+[`0e8ee50c`](https://github.com/hherb/allrpcs/commit/0e8ee50c2f9021485e37bf820969f279a4ded9dc).
+The merge tree matched tested head `a0fe5b0b`. The initial scene-order defect was fixed;
+the unchanged channel and woodland checks passed. All 219 local stages passed without retries,
+with 6,193 .NET tests, 388 Godot passes and all three quarantine-listed checks passing.
+All four [hosted checks](https://github.com/hherb/allrpcs/actions/runs/53121735384) passed.
+This closes the overlay, not the separate owner playthrough.
+
+## Controls
+
+In a debug build, start playing
 and press **F3** to toggle the lower-right panel. It starts hidden, stops updating when hidden
 and is not added to release Main. No shortcut or visibility preference is saved.
 
@@ -44,4 +58,4 @@ then operated the Healer command instead of the panel.
 Separate rendered Main captures at 1280×720 and 1920×1080 showed the live destination
 on the north-bank approach and the path toward the laundry. The panel stayed 16 pixels
 from the right and bottom edges in both views. These are automated checks, not a human
-playthrough or acceptance record.
+playthrough.
