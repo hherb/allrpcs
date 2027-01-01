@@ -107,7 +107,11 @@ release hardening. Give players reasons to leave the square and return with a di
   or the first bell, with a new question available after reading the tally.
   - [Kit's conversation](docs/superpowers/evidence/kit-north-bank.md) reached
     main through PRs #509 and #508.
-- [ ] Let the Seeker bring Kit's account of Nell's wages to Orin and decide whether to name Kit.
+- [x] Let the Seeker bring Kit's account of Nell's wages to Orin and decide whether to name Kit.
+  - The owner accepted [Nell’s wages](docs/superpowers/evidence/nells-wages.md) on 2027-01-01.
+    [PR #515](https://github.com/hherb/allrpcs/pull/515) reached main through
+    [PR #513](https://github.com/hherb/allrpcs/pull/513).
+- [ ] Let the Seeker tell Kit whose name went in the wage book and hear his response.
 
 ## Phase 1 — Exploration
 

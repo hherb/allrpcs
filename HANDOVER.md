@@ -50,6 +50,9 @@ on 2027-01-01. [PR #512](https://github.com/hherb/allrpcs/pull/512) reached main
 The [F3 exploration overlay](docs/superpowers/evidence/exploration-debug-overlay.md) closed
 on 2027-01-01 when [PR #514](https://github.com/hherb/allrpcs/pull/514) merged into
 [PR #513's branch](https://github.com/hherb/allrpcs/pull/513) at `0e8ee50c`.
+The owner accepted and closed [Nell’s wages](docs/superpowers/evidence/nells-wages.md)
+on 2027-01-01. [PR #515](https://github.com/hherb/allrpcs/pull/515) reached main with
+the overlay through [PR #513](https://github.com/hherb/allrpcs/pull/513) at `767ce5ba`.
 
 The ending-screen correction (#458) is owner-merged as [PR #495](https://github.com/hherb/allrpcs/pull/495)
 on 2026-12-06. Final PR CI passed all four jobs (378 Godot passes, zero failures, three
@@ -87,29 +90,27 @@ The previously blocked native shutdown follow-up is [#496](https://github.com/hh
 <!-- active-slice:start -->
 ## Next bounded slice
 
-**nells-wages — Take Kit's account back to Orin** (in_progress).
+**kit-witness-news — Tell Kit whose name went in the wage book** (ready).
 
-Roadmap item: - [ ] Let the Seeker bring Kit's account of Nell's wages to Orin and decide whether to
-name Kit.
+Roadmap item: - [ ] Let the Seeker tell Kit whose name went in the wage book and hear his response.
 
-Missing deliverable: Owner review and acceptance of the new witness choice and remembered responses
-in the village square.
+Missing deliverable: An optional return conversation on the north bank in which Kit reacts
+differently depending on whether Orin named him or stood as witness himself.
 
-See docs/superpowers/evidence/nells-wages.md. Keep the exchange optional, fully playable by text and
-independent of treatment. Preserve the wagon leads and patient consultation. Leave the item open
-until owner acceptance.
+Offer the topic only after Orin has given a recorded answer. Kit must not know the decision until
+the Seeker tells him. Leave his earlier topics and Orin's witness choice intact.
 
-Done when: Verify both choices and deferral in Main, including a revisit, one testimony per answer,
-and restoring checkpoints before and after the choice without advancing illness or changing the
-ending.
+Done when: In Main, verify no disclosure after deferral or a silent visit, a distinct heard response
+for each witness, no duplicate testimony on revisit, and correct knowledge after restoring earlier
+and later saves.
 
 Expected outputs:
 
-- `game/NellWagesSmokeCheck.cs`
-- `docs/superpowers/evidence/nells-wages.md`
+- `game/KitWitnessNewsSmokeCheck.cs`
+- `docs/superpowers/evidence/kit-witness-news.md`
 
-Boundary: New optional testimony only. No change to the tally, Kit's original answers, treatment
-rules, accepted artwork, geography or save format.
+Boundary: New follow-up dialogue only. Do not reopen the closed exchanges, settle the debt, alter
+treatment or change artwork, geography or save format.
 <!-- active-slice:end -->
 
 ## Verification and local exceptions

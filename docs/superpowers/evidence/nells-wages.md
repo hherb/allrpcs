@@ -1,8 +1,24 @@
 # Nell’s wages
 
-After the F3 overlay closed, the next play-first slice gives the Seeker a reason to
-return to the village square with what Kit said. It adds a new conversation without
-changing the notebook, the tally, Kit’s existing lines or the original wagon story.
+## Owner-accepted closure, 1 January 2027 (Sydney)
+
+The owner requested “Start the Nell's Wages closure and record it in the ledger”.
+This closes the optional exchange with Orin: name Kit, keep his name out or defer.
+Orin remembers the chosen witness across visits and saves. The closure does not
+mean Nell has been repaid or that the player has told Kit what happened.
+
+[PR #515](https://github.com/hherb/allrpcs/pull/515) merged into the branch for
+[PR #513](https://github.com/hherb/allrpcs/pull/513) at
+[`f255d10d`](https://github.com/hherb/allrpcs/commit/f255d10d63c6f72273579ce8c58fd6985d9ca137).
+The combined changes reached main at
+[`767ce5ba`](https://github.com/hherb/allrpcs/commit/767ce5bac069c70e8b85bd1567218c2a3bf36d1b)
+at 23:06:50 AEDT. The merged tree matched [the tested head](https://github.com/hherb/allrpcs/commit/0318cfcaa4969722de6e354e9abb7b6c0cd81bf9)
+exactly. All four [post-merge checks](https://github.com/hherb/allrpcs/actions/runs/53136117791) passed.
+
+The clean local gate passed all 219 stages without retries, including 6,196 .NET tests.
+Godot reported 389 passes, and all three quarantine-listed checks passed. The Main check
+confirmed that the player can still follow the wagon story and complete treatment without
+choosing a witness.
 
 ## How to play
 
@@ -47,4 +63,4 @@ keyboard selection of both witnesses, rejection of a forced second choice, resto
 and rewound checkpoints, and the original treatment ending with no witness chosen.
 The application tests cover attribution and journal round trips. The renderer uses a
 disposable viewport and writes the question and Orin’s response to `artifacts/nells-wages/`.
-These checks are not a human playthrough, a live model evaluation or owner acceptance.
+These automated checks do not establish a human playthrough or live model evaluation.

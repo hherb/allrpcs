@@ -1470,6 +1470,16 @@
           "sha256": "cc28c4f34dc1deb451ec5318ec72c9ce78b6a9da4d5000ffa1209ef39c1b81fb"
         }
       ]
+    },
+    {
+      "id": "nells-wages",
+      "reason": "Owner accepted and closed Nell's Wages on 2027-01-01. PR #515 reached main through PR #513 at 767ce5ba. Close the optional witness choice with Orin, deferral and remembered outcomes across visits and saves.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/nells-wages.md",
+          "sha256": "1cb8cdab9e252336a0c2de062c0c41d9aa9d08412b00196888fe14a7ddc90374"
+        }
+      ]
     }
   ],
   "closed_workstreams": [
@@ -2234,6 +2244,16 @@
           "sha256": "cc28c4f34dc1deb451ec5318ec72c9ce78b6a9da4d5000ffa1209ef39c1b81fb"
         }
       ]
+    },
+    {
+      "id": "nells-wages",
+      "reason": "Owner accepted and closed Nell's Wages on 2027-01-01. PR #515 reached main through PR #513 at 767ce5ba. Close the optional witness choice with Orin, deferral and remembered outcomes across visits and saves.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/nells-wages.md",
+          "sha256": "1cb8cdab9e252336a0c2de062c0c41d9aa9d08412b00196888fe14a7ddc90374"
+        }
+      ]
     }
   ],
   "reopenings": [
@@ -2666,20 +2686,20 @@
     }
   ],
   "active_slice": {
-    "id": "nells-wages",
-    "title": "Take Kit's account back to Orin",
-    "status": "in_progress",
-    "workstream": "nells-wages",
-    "authority_status": "owner_requested_continuation_after_514_play_first_2027-01-01",
-    "roadmap_item": "- [ ] Let the Seeker bring Kit's account of Nell's wages to Orin and decide whether to name Kit.",
-    "missing_deliverable": "Owner review and acceptance of the new witness choice and remembered responses in the village square.",
-    "instructions": "See docs/superpowers/evidence/nells-wages.md. Keep the exchange optional, fully playable by text and independent of treatment. Preserve the wagon leads and patient consultation. Leave the item open until owner acceptance.",
-    "completion_condition": "Verify both choices and deferral in Main, including a revisit, one testimony per answer, and restoring checkpoints before and after the choice without advancing illness or changing the ending.",
+    "id": "kit-witness-news",
+    "title": "Tell Kit whose name went in the wage book",
+    "status": "ready",
+    "workstream": "kit-witness-news",
+    "authority_status": "proposed_next_play_first_item",
+    "roadmap_item": "- [ ] Let the Seeker tell Kit whose name went in the wage book and hear his response.",
+    "missing_deliverable": "An optional return conversation on the north bank in which Kit reacts differently depending on whether Orin named him or stood as witness himself.",
+    "instructions": "Offer the topic only after Orin has given a recorded answer. Kit must not know the decision until the Seeker tells him. Leave his earlier topics and Orin's witness choice intact.",
+    "completion_condition": "In Main, verify no disclosure after deferral or a silent visit, a distinct heard response for each witness, no duplicate testimony on revisit, and correct knowledge after restoring earlier and later saves.",
     "outputs": [
-      "game/NellWagesSmokeCheck.cs",
-      "docs/superpowers/evidence/nells-wages.md"
+      "game/KitWitnessNewsSmokeCheck.cs",
+      "docs/superpowers/evidence/kit-witness-news.md"
     ],
-    "boundary": "New optional testimony only. No change to the tally, Kit's original answers, treatment rules, accepted artwork, geography or save format."
+    "boundary": "New follow-up dialogue only. Do not reopen the closed exchanges, settle the debt, alter treatment or change artwork, geography or save format."
   },
   "deferred_slices": [
     {
