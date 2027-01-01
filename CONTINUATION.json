@@ -2688,12 +2688,12 @@
   "active_slice": {
     "id": "kit-witness-news",
     "title": "Tell Kit whose name went in the wage book",
-    "status": "ready",
+    "status": "in_progress",
     "workstream": "kit-witness-news",
-    "authority_status": "proposed_next_play_first_item",
+    "authority_status": "owner_requested_next_slice_after_pr_516_2027-01-01",
     "roadmap_item": "- [ ] Let the Seeker tell Kit whose name went in the wage book and hear his response.",
     "missing_deliverable": "An optional return conversation on the north bank in which Kit reacts differently depending on whether Orin named him or stood as witness himself.",
-    "instructions": "Offer the topic only after Orin has given a recorded answer. Kit must not know the decision until the Seeker tells him. Leave his earlier topics and Orin's witness choice intact.",
+    "instructions": "Implemented on play/kit-witness-news after PR #516. Await owner review before closure. Only Orin's recorded answer offers the topic; Kit learns it only if told. Keep the earlier topics and the witness choice intact.",
     "completion_condition": "In Main, verify no disclosure after deferral or a silent visit, a distinct heard response for each witness, no duplicate testimony on revisit, and correct knowledge after restoring earlier and later saves.",
     "outputs": [
       "game/KitWitnessNewsSmokeCheck.cs",

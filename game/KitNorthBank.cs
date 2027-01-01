@@ -1,6 +1,7 @@
 using Allrpcs.Application.Dialogue;
 using Allrpcs.Application.Journal;
 using Allrpcs.Domain.Dialogue;
+using Allrpcs.Domain.Identifiers;
 using Godot;
 using Point = System.Numerics.Vector2;
 
@@ -17,7 +18,8 @@ public partial class KitNorthBank : Node2D
     private JournalController journal = null!;
     private CanvasLayer panel = null!;
     private Label hint = null!, words = null!, status = null!;
-    private Button shirt = null!, bell = null!, pay = null!, leave = null!;
+    private CharacterId orin = null!;
+    private Button shirt = null!, bell = null!, pay = null!, leave = null!, news = null!;
     private Button[] choices = [];
 
     private bool InRange => seeker.GlobalPosition.Y < OpeningRegionStreamLaundryGeometry.StreamTop
@@ -30,6 +32,8 @@ public partial class KitNorthBank : Node2D
         controls = GetNode<ControlSettingsController>("../ControlSettingsController");
         restore = GetNode<SaveSnapshotRestorationController>("../SaveSnapshotRestorationController");
         journal = GetNode<JournalController>("../JournalController");
+        orin = GetNode<TemporaryOrdinaryCharacterParticipantSource>("../TemporaryOrdinaryCharacterParticipantSource")
+            .Participants[1].Identity.Id;
         hint = GetNode<Label>("Hint");
         panel = GetNode<CanvasLayer>("Conversation");
         var card = panel.GetNode<Control>("Shade/Card");
@@ -39,6 +43,8 @@ public partial class KitNorthBank : Node2D
         bell = card.GetNode<Button>("Topics/Bell");
         pay = card.GetNode<Button>("Topics/Pay");
         leave = card.GetNode<Button>("Topics/Leave");
+        news = card.GetNode<Button>("News");
+        news.Pressed += () => Ask(news);
         shirt.Pressed += () => Ask(shirt);
         bell.Pressed += () => Ask(bell);
         pay.Pressed += () => Ask(pay);
@@ -80,20 +86,27 @@ public partial class KitNorthBank : Node2D
         }
         if (journal.Journal is not { } current) { return; }
         pay.Visible = KitConversation.PaymentAnswer(current) is not null;
-        choices = pay.Visible ? [shirt, bell, pay, leave] : [shirt, bell, leave];
+        var offer = KitWitnessNews.Read(current, orin);
+        news.Visible = offer is not null;
+        news.Text = offer?.Topic ?? string.Empty;
+        words.OffsetBottom = news.Visible ? 158 : 181;
+        status.OffsetLeft = news.Visible ? 510 : 32;
+        choices = new[] { news, shirt, bell, pay, leave }.Where(button => button.Visible).ToArray();
         seeker.SuspendForModal(this);
         panel.Show();
-        words.Text = KitConversation.Greeting(current);
+        words.Text = offer?.Revisit ?? KitConversation.Greeting(current);
         status.Text = "Ask Kit";
         (pay.Visible ? pay : shirt).GrabFocus();
     }
 
     private void Ask(Button topic)
     {
-        if (!panel.Visible || !InRange || journal.Journal is not { } before) { return; }
-        // Check the observation again at activation, even for a programmatically pressed button.
-        string? answer = topic == shirt ? KitConversation.Shirt
-            : topic == bell ? KitConversation.Bell : KitConversation.PaymentAnswer(before);
+        if (!panel.Visible || !topic.Visible || !InRange || journal.Journal is not { } before) { return; }
+        // Never disclose a different decision from the one the Seeker selected.
+        var offer = topic == news ? KitWitnessNews.Read(before, orin) : null;
+        if (topic == news && offer?.Topic != news.Text) { return; }
+        string? answer = topic == shirt ? KitConversation.Shirt : topic == bell ? KitConversation.Bell
+            : topic == pay ? KitConversation.PaymentAnswer(before) : offer?.Reply;
         if (answer is null) { return; }
         var dialogue = GetNode<DialogueEventController>("../DialogueEventController");
         var delivery = new DialogueDelivery(new DialogueUtterance(KitConversation.Speaker, answer),
@@ -105,8 +118,13 @@ public partial class KitNorthBank : Node2D
         var after = HeardTestimonyTransition.Record(before, speech);
         bool repeated = ReferenceEquals(before, after);
         words.Text = answer;
-        status.Text = repeated ? "Already in Testimony"
-            : journal.TryReplace(before, after) ? "Added to Testimony" : "Could not add to Testimony";
+        if (!repeated && !journal.TryReplace(before, after))
+        {
+            status.Text = "Could not add to Testimony";
+            return;
+        }
+        status.Text = repeated ? "Already in Testimony" : "Added to Testimony";
+        if (topic == news) { news.Text = KitWitnessNews.Read(after, orin)!.Topic; }
     }
 
     /// <inheritdoc />
@@ -117,6 +135,8 @@ public partial class KitNorthBank : Node2D
         GetViewport().SetInputAsHandled();
         if (ControlInputMatcher.Pressed(@event, "ui_cancel")) { Close(); return; }
         int index = Array.FindIndex(choices, option => option.HasFocus());
+        if (news.Visible && ControlInputMatcher.Pressed(@event, "ui_up")) { news.GrabFocus(); return; }
+        if (news.HasFocus() && ControlInputMatcher.Pressed(@event, "ui_down")) { pay.GrabFocus(); return; }
         if (ControlInputMatcher.Pressed(@event, "ui_accept"))
         {
             if (index >= 0) { choices[index].EmitSignal(BaseButton.SignalName.Pressed); }
