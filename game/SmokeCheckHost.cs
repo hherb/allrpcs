@@ -469,6 +469,7 @@ internal static class SmokeCheckHost
         Check<DialogueOwnershipMainSmokeCheck>("SpaceHoldSpeechController", "ALLRPCS_DIALOGUE_OWNERSHIP_CHECK"),
         Check<SliceEndScreenSmokeCheck>("SliceEndOverlay", "ALLRPCS_SLICE_END_SCREEN_CHECK"),
         Check<SeraNotebookSmokeCheck>("SeraEncounter", "ALLRPCS_SERA_NOTEBOOK_CHECK"),
+        Check<SeraTwoAccountsSmokeCheck>("SeraEncounter", "ALLRPCS_SERA_TWO_ACCOUNTS_CHECK"),
         Check<LaundryAccountSmokeCheck>("LaundryTally", "ALLRPCS_LAUNDRY_ACCOUNT_CHECK"),
         Check<KitNorthBankSmokeCheck>("KitNorthBank", "ALLRPCS_KIT_NORTH_BANK_CHECK"),
         Check<KitWitnessNewsSmokeCheck>("KitNorthBank", "ALLRPCS_KIT_WITNESS_NEWS_CHECK"),

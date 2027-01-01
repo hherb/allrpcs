@@ -107,6 +107,7 @@ for lead in redwick explore; do
         godot --fixed-fps 60 --headless --path "$repository_root/game"
 done
 run_check 180 ALLRPCS_SERA_NOTEBOOK_CHECK=1 godot --headless --path "$repository_root/game"
+run_check 600 ALLRPCS_SERA_TWO_ACCOUNTS_CHECK=1 godot --fixed-fps 60 --headless --path "$repository_root/game"
 run_check 240 ALLRPCS_LAUNDRY_ACCOUNT_CHECK=1 godot --headless --path "$repository_root/game"
 run_check 300 ALLRPCS_KIT_NORTH_BANK_CHECK=1 godot --headless --path "$repository_root/game"
 run_check 600 ALLRPCS_KIT_WITNESS_NEWS_CHECK=1 godot --fixed-fps 60 --headless --path "$repository_root/game"

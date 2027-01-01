@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "timezone": "Australia/Sydney",
   "authority_order": [
     "Current direct owner instruction",
@@ -1480,6 +1480,16 @@
           "sha256": "1cb8cdab9e252336a0c2de062c0c41d9aa9d08412b00196888fe14a7ddc90374"
         }
       ]
+    },
+    {
+      "id": "kit-witness-news",
+      "reason": "Owner merged PR #517 at b26c4e3a on 2027-01-02 Sydney time and requested the next slice. Close Kit's optional witness disclosure, silent visits and both remembered replies.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/kit-witness-news.md",
+          "sha256": "8bc458ae9cbaef8a353e86893a6b4deceec8df986c287146ab3231d92d900338"
+        }
+      ]
     }
   ],
   "closed_workstreams": [
@@ -2254,6 +2264,16 @@
           "sha256": "1cb8cdab9e252336a0c2de062c0c41d9aa9d08412b00196888fe14a7ddc90374"
         }
       ]
+    },
+    {
+      "id": "kit-witness-news",
+      "reason": "Owner merged PR #517 at b26c4e3a on 2027-01-02 Sydney time and requested the next slice. Close Kit's optional witness disclosure, silent visits and both remembered replies.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/kit-witness-news.md",
+          "sha256": "8bc458ae9cbaef8a353e86893a6b4deceec8df986c287146ab3231d92d900338"
+        }
+      ]
     }
   ],
   "reopenings": [
@@ -2686,20 +2706,20 @@
     }
   ],
   "active_slice": {
-    "id": "kit-witness-news",
-    "title": "Tell Kit whose name went in the wage book",
+    "id": "sera-two-accounts",
+    "title": "First bell and noon at Redwick",
     "status": "in_progress",
-    "workstream": "kit-witness-news",
-    "authority_status": "owner_requested_next_slice_after_pr_516_2027-01-01",
-    "roadmap_item": "- [ ] Let the Seeker tell Kit whose name went in the wage book and hear his response.",
-    "missing_deliverable": "An optional return conversation on the north bank in which Kit reacts differently depending on whether Orin named him or stood as witness himself.",
-    "instructions": "Implemented on play/kit-witness-news after PR #516. Await owner review before closure. Only Orin's recorded answer offers the topic; Kit learns it only if told. Keep the earlier topics and the witness choice intact.",
-    "completion_condition": "In Main, verify no disclosure after deferral or a silent visit, a distinct heard response for each witness, no duplicate testimony on revisit, and correct knowledge after restoring earlier and later saves.",
+    "workstream": "sera-two-accounts",
+    "authority_status": "owner_requested_next_play_first_slice_after_pr_517_2027-01-02",
+    "roadmap_item": "- [ ] Compare the wash tally with Sera’s notebook and ask her about first bell and noon at Redwick.",
+    "missing_deliverable": "Two optional questions at Redwick that distinguish what Sera saw at Nell’s bedside and at the ford from what Kit saw at the laundry.",
+    "instructions": "Implemented on play/sera-two-accounts for owner review. Both recollections unlock a question about the square. Keep both discovery orders, safe deferral and separation from wage and disease outcomes.",
+    "completion_condition": "In Main verify both sources are needed, both answers are heard once in either order, safe deferral, retained ownership and correct progress after save and rewind.",
     "outputs": [
-      "game/KitWitnessNewsSmokeCheck.cs",
-      "docs/superpowers/evidence/kit-witness-news.md"
+      "game/SeraTwoAccountsSmokeCheck.cs",
+      "docs/superpowers/evidence/sera-two-accounts.md"
     ],
-    "boundary": "New follow-up dialogue only. Do not reopen the closed exchanges, settle the debt, alter treatment or change artwork, geography or save format."
+    "boundary": "New cross-questioning only. Preserve the notebook and wage decisions, clinical truth, accepted artwork, geography and save format."
   },
   "deferred_slices": [
     {

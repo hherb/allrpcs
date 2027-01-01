@@ -138,7 +138,52 @@ custom_minimum_size = Vector2(208, 46)
 theme_override_styles/normal = SubResource("button")
 text = "Keep as evidence"
 
+[node name="Back" type="Button" parent="Encounter/Shade/Card/Options"]
+visible = false
+custom_minimum_size = Vector2(208, 46)
+theme_override_styles/normal = SubResource("button")
+text = "Back to notebook"
+
 [node name="Close" type="Button" parent="Encounter/Shade/Card/Options"]
 custom_minimum_size = Vector2(168, 46)
 theme_override_styles/normal = SubResource("button")
 text = "Leave"
+
+[node name="Accounts" type="Panel" parent="Encounter/Shade/Card"]
+visible = false
+offset_top = -108.0
+offset_right = 944.0
+offset_bottom = -8.0
+theme_override_styles/panel = SubResource("card")
+
+[node name="Bell" type="Button" parent="Encounter/Shade/Card/Accounts"]
+offset_left = 16.0
+offset_top = 15.0
+offset_right = 312.0
+offset_bottom = 85.0
+theme_override_styles/normal = SubResource("button")
+
+[node name="Ford" type="Button" parent="Encounter/Shade/Card/Accounts"]
+offset_left = 324.0
+offset_top = 15.0
+offset_right = 620.0
+offset_bottom = 85.0
+theme_override_styles/normal = SubResource("button")
+
+[node name="Hint" type="Label" parent="Encounter/Shade/Card/Accounts"]
+offset_left = 632.0
+offset_top = 15.0
+offset_right = 928.0
+offset_bottom = 85.0
+theme_override_colors/font_color = Color(1, 0.815, 0.50, 1)
+text = "Kit’s tally: the laundry steps\nSera’s book: the ford"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Square" type="Button" parent="Encounter/Shade/Card/Accounts"]
+visible = false
+offset_left = 632.0
+offset_top = 15.0
+offset_right = 928.0
+offset_bottom = 85.0
+theme_override_styles/normal = SubResource("button")
