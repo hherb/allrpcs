@@ -20,6 +20,8 @@ public partial class SeekerClickWalk : Node2D
     private double rejected;
     private bool OverlaysOpen => dialogue.Visible || settings.Visible;
     internal bool Active => pending.HasValue || next < route.Length;
+    // Only an accepted route has a destination. A rejected marker is not a navigation target.
+    internal Vector2? Destination => next < route.Length ? route[^1] : null;
     internal bool Rejected => rejected > 0;
 
     /// <inheritdoc />

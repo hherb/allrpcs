@@ -44,6 +44,12 @@ through [PR #508](https://github.com/hherb/allrpcs/pull/508) at `d288cacc` on 20
 [Click-to-walk and the approach to Kit](docs/superpowers/evidence/seeker-click-to-walk.md)
 were retained and closed on 2026-12-31 after [PR #510](https://github.com/hherb/allrpcs/pull/510)
 merged into main at `e793d696`.
+The owner accepted and closed the [disease pause](docs/superpowers/evidence/exploration-reading-pause.md)
+on 2027-01-01. [PR #512](https://github.com/hherb/allrpcs/pull/512) reached main through
+[PR #511](https://github.com/hherb/allrpcs/pull/511) at `028f1f55`.
+The [F3 exploration overlay](docs/superpowers/evidence/exploration-debug-overlay.md) closed
+on 2027-01-01 when [PR #514](https://github.com/hherb/allrpcs/pull/514) merged into
+[PR #513's branch](https://github.com/hherb/allrpcs/pull/513) at `0e8ee50c`.
 
 The ending-screen correction (#458) is owner-merged as [PR #495](https://github.com/hherb/allrpcs/pull/495)
 on 2026-12-06. Final PR CI passed all four jobs (378 Godot passes, zero failures, three
@@ -81,29 +87,29 @@ The previously blocked native shutdown follow-up is [#496](https://github.com/hh
 <!-- active-slice:start -->
 ## Next bounded slice
 
-**exploration-reading-pause — Give the Seeker time to read and talk** (in_progress).
+**nells-wages — Take Kit's account back to Orin** (in_progress).
 
-Roadmap item: - [ ] Pause disease time and world decisions during dialogue, reading, and inventory
-use.
+Roadmap item: - [ ] Let the Seeker bring Kit's account of Nell's wages to Orin and decide whether to
+name Kit.
 
-Missing deliverable: Review and acceptance of the implemented reading, dialogue and notebook hold in
-Main, with the product quality results.
+Missing deliverable: Owner review and acceptance of the new witness choice and remembered responses
+in the village square.
 
-Retain the scene-local hold, responsive replies and explicit player actions. See
-docs/superpowers/evidence/exploration-reading-pause.md. Do not close this item or select a successor
-before owner acceptance.
+See docs/superpowers/evidence/nells-wages.md. Keep the exchange optional, fully playable by text and
+independent of treatment. Preserve the wagon leads and patient consultation. Leave the item open
+until owner acceptance.
 
-Done when: In Main, verify each covered activity prevents background progression, nested views stay
-protected until the last closes, and normal play resumes without a catch-up burst or duplicated
-decisions.
+Done when: Verify both choices and deferral in Main, including a revisit, one testimony per answer,
+and restoring checkpoints before and after the choice without advancing illness or changing the
+ending.
 
 Expected outputs:
 
-- `game/ExplorationReadingPauseSmokeCheck.cs`
-- `docs/superpowers/evidence/exploration-reading-pause.md`
+- `game/NellWagesSmokeCheck.cs`
+- `docs/superpowers/evidence/nells-wages.md`
 
-Boundary: Activity timing only. Preserve event-driven disease rules, accepted controls, dialogue
-presentation, click-to-walk and the closed encounters. No release or human playtest claims.
+Boundary: New optional testimony only. No change to the tally, Kit's original answers, treatment
+rules, accepted artwork, geography or save format.
 <!-- active-slice:end -->
 
 ## Verification and local exceptions

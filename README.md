@@ -15,6 +15,17 @@ Use **F** beside him. Head northwest to the laundry, turn over the tally,
 and return to ask about Nell's wages. If a notice opens, dismiss it and
 click again to continue.
 
+## Inspect exploration in a debug build
+
+Press **F3** during play to show or hide the bottom-right diagnostics. The panel starts
+hidden. If you assign F3 to a control, that control takes priority.
+
+Position and Target are world coordinates in pixels. Region is the environmental region;
+Nearest is the closest named place, not proof of a visit. Target shows the accepted click-to-walk
+destination, not a rejected click. Time event is the most recent event that advanced world time.
+An absent target or event reads `none`. The [overlay check](docs/superpowers/evidence/exploration-debug-overlay.md)
+exercises the panel while walking.
+
 ## Meet Kit on the north bank
 
 Cross the stream north of the square. Just to the right of the bridge, look
@@ -25,6 +36,18 @@ the first bell. Use the mouse or left/right and Enter. Escape lets you leave.
 If you turn over the wash tally, Kit can answer one more question. You can
 find the slip first or come back later. **J** keeps Kit's replies under
 Testimony, separate from the written note in Observations.
+
+## Take Nell’s case to Orin
+
+Turn over the laundry tally, then ask Kit **You paid. Why charge Nell?** Before
+the patient testifies, return to the village square and press **K** beside Orin.
+He finds a day struck out of Nell’s pay. Who will stand as witness?
+
+Choose **Name Kit as witness** or **Keep Kit’s name out**. Orin’s reply goes into
+Testimony and the wage book remembers the name on your next visit. **Decide later**
+or Escape leaves the question open. **Ask about the wagon** continues Orin’s other
+story without deciding. Use the mouse or left/right and Enter. After the patient
+testifies, K takes you straight to the treatment consultation.
 
 ## The sixth shirt
 

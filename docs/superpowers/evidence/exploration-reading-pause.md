@@ -1,7 +1,22 @@
 # Time to read and talk
 
-On 2027-01-01 the owner requested the disease pause slice and the reading and dialogue hold.
-This implements the open Phase 1 exploration item. It is not an acceptance record or a human playtest.
+## Owner-accepted closure, 1 January 2027 (Sydney)
+
+The owner requested “Update the disease pause roadmap item and ledger to record the owner-accepted closure”.
+This closes the Phase 1 hold for dialogue, reading and inventory decisions, including overlapping
+views and resumption without catch-up. It does not close the separate owner playthrough to an ending.
+
+[PR #512](https://github.com/hherb/allrpcs/pull/512) reached main through
+[PR #511](https://github.com/hherb/allrpcs/pull/511) at
+[`028f1f55`](https://github.com/hherb/allrpcs/commit/028f1f559c053e9b68e244ebac7603227f363999).
+The merged tree matched the tested [PR #512 head](https://github.com/hherb/allrpcs/commit/1145672636dac2cf7ad5c53f280680ed51a630c2)
+exactly. All four [post-merge checks](https://github.com/hherb/allrpcs/actions/runs/53063451425) passed.
+
+A clean checkout of that head passed all 219 local quality stages without retries, including
+6,193 .NET tests. Godot reported 387 passes; all three quarantine-listed checks also passed.
+The separate disposable stage-transition check confirmed that the hold still worked at Wasting:
+with Final Decline due, closing dialogue left the witness list protected. Closing the last reader
+allowed exactly one transition. This additional check was not part of the registered suite.
 
 ## What waits
 
