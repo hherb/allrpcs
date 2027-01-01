@@ -473,6 +473,7 @@ internal static class SmokeCheckHost
         Check<KitNorthBankSmokeCheck>("KitNorthBank", "ALLRPCS_KIT_NORTH_BANK_CHECK"),
         Check<SeekerClickWalkSmokeCheck>("SeekerClickWalk", "ALLRPCS_CLICK_WALK_CHECK"),
         Check<ExplorationReadingPauseSmokeCheck>("ExplorationReadingPause", "ALLRPCS_EXPLORATION_READING_PAUSE_CHECK"),
+        Check<ExplorationDebugOverlaySmokeCheck>("ExplorationReadingPause", "ALLRPCS_EXPLORATION_DEBUG_OVERLAY_CHECK"),
     ];
 
     /// <summary>Called from <see cref="Main._EnterTree"/>, while Main's children are not yet ready.</summary>

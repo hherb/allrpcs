@@ -15,6 +15,17 @@ Use **F** beside him. Head northwest to the laundry, turn over the tally,
 and return to ask about Nell's wages. If a notice opens, dismiss it and
 click again to continue.
 
+## Inspect exploration in a debug build
+
+Press **F3** during play to show or hide the bottom-right diagnostics. The panel starts
+hidden. If you assign F3 to a control, that control takes priority.
+
+Position and Target are world coordinates in pixels. Region is the environmental region;
+Nearest is the closest named place, not proof of a visit. Target shows the accepted click-to-walk
+destination, not a rejected click. Time event is the most recent event that advanced world time.
+An absent target or event reads `none`. The [overlay check](docs/superpowers/evidence/exploration-debug-overlay.md)
+exercises the panel while walking.
+
 ## Meet Kit on the north bank
 
 Cross the stream north of the square. Just to the right of the bridge, look
