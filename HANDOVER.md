@@ -56,6 +56,8 @@ the overlay through [PR #513](https://github.com/hherb/allrpcs/pull/513) at `767
 The closure record merged in [PR #516](https://github.com/hherb/allrpcs/pull/516) at `f0dd797e`.
 [Kit’s return conversation](docs/superpowers/evidence/kit-witness-news.md) closed on 2027-01-02
 after the owner merged [PR #517](https://github.com/hherb/allrpcs/pull/517) at `b26c4e3a`.
+[First Bell and Noon at Redwick](docs/superpowers/evidence/sera-two-accounts.md) closed on
+2027-01-02 when [PR #518](https://github.com/hherb/allrpcs/pull/518) merged at `5000a270`.
 
 The ending-screen correction (#458) is owner-merged as [PR #495](https://github.com/hherb/allrpcs/pull/495)
 on 2026-12-06. Final PR CI passed all four jobs (378 Godot passes, zero failures, three
@@ -93,27 +95,28 @@ The previously blocked native shutdown follow-up is [#496](https://github.com/hh
 <!-- active-slice:start -->
 ## Next bounded slice
 
-**sera-two-accounts — First bell and noon at Redwick** (in_progress).
+**square-exclusion-order — The watch order in the village square** (in_progress).
 
-Roadmap item: - [ ] Compare the wash tally with Sera’s notebook and ask her about first bell and
-noon at Redwick.
+Roadmap item: - [ ] Find the order barring Orin’s son in the square and choose whether to post the
+Seeker’s account.
 
-Missing deliverable: Two optional questions at Redwick that distinguish what Sera saw at Nell’s
-bedside and at the ford from what Kit saw at the laundry.
+Missing deliverable: A readable notice in the square and an optional visible counterstatement based
+on Sera’s actual words at Redwick.
 
-Implemented on play/sera-two-accounts for owner review. Both recollections unlock a question about
-the square. Keep both discovery orders, safe deferral and separation from wage and disease outcomes.
+Implemented on play/square-exclusion-order for owner review. The north side of the square holds the
+notice. After hearing Sera’s answer about the square, the Seeker can pin a signed account or leave
+it untouched.
 
-Done when: In Main verify both sources are needed, both answers are heard once in either order, safe
-deferral, retained ownership and correct progress after save and rewind.
+Done when: In Main verify approach, both discovery orders, a locked and a deferred posting, explicit
+posting, a single retained copy and correct visible state across restores.
 
 Expected outputs:
 
-- `game/SeraTwoAccountsSmokeCheck.cs`
-- `docs/superpowers/evidence/sera-two-accounts.md`
+- `game/SquareOrderSmokeCheck.cs`
+- `docs/superpowers/evidence/square-exclusion-order.md`
 
-Boundary: New cross-questioning only. Preserve the notebook and wage decisions, clinical truth,
-accepted artwork, geography and save format.
+Boundary: One optional square artifact. Do not lift the order, speak for Sera, diagnose Nell, change
+Orin’s controls, alter accepted terrain, or change the save format.
 <!-- active-slice:end -->
 
 ## Verification and local exceptions

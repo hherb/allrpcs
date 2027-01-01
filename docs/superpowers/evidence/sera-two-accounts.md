@@ -2,7 +2,7 @@
 
 2 January 2027, Sydney. After the owner merged [Kit’s return](https://github.com/hherb/allrpcs/pull/517)
 and requested the next slice, the two written accounts became a new line of
-questioning at Redwick. This slice is open for owner review.
+questioning at Redwick.
 
 ## Play it
 
@@ -47,3 +47,13 @@ six focused Godot checks passed (the new exchange, notebook, tally, Kit’s
 return, wages and reading pause). Some runs printed ObjectDB shutdown warnings.
 The notebook and all three answers were rendered in Main at 1280 × 720 with
 a review camera and unrelated overlays hidden. These are not human playtest results.
+
+## Closure, 2 January 2027 (Sydney)
+
+The owner requested review and merge of [PR #518](https://github.com/hherb/allrpcs/pull/518).
+Main at `5000a270` matches the verified tree of `43d1fd72`. The
+[full quality report](https://github.com/hherb/allrpcs/pull/518#issuecomment-8291460983)
+records 219 stages without retries, 6,201 .NET tests, 391 Godot passes and
+three passing quarantined checks. All four [PR jobs](https://github.com/hherb/allrpcs/actions/runs/53197236358)
+passed. Close the comparison and Sera’s testimony. Nothing has yet been posted
+in the square and her promise is not evidence that the watch lifted its order.

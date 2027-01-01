@@ -114,7 +114,10 @@ release hardening. Give players reasons to leave the square and return with a di
 - [x] Let the Seeker tell Kit whose name went in the wage book and hear his response.
   - [Kit’s return conversation](docs/superpowers/evidence/kit-witness-news.md) reached main
     via [PR #517](https://github.com/hherb/allrpcs/pull/517) on 2027-01-02.
-- [ ] Compare the wash tally with Sera’s notebook and ask her about first bell and noon at Redwick.
+- [x] Compare the wash tally with Sera’s notebook and ask her about first bell and noon at Redwick.
+  - [First Bell and Noon](docs/superpowers/evidence/sera-two-accounts.md) reached main
+    through [PR #518](https://github.com/hherb/allrpcs/pull/518) on 2027-01-02.
+- [ ] Find the order barring Orin’s son in the square and choose whether to post the Seeker’s account.
 
 ## Phase 1 — Exploration
 

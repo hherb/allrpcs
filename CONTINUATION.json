@@ -1490,6 +1490,16 @@
           "sha256": "8bc458ae9cbaef8a353e86893a6b4deceec8df986c287146ab3231d92d900338"
         }
       ]
+    },
+    {
+      "id": "sera-two-accounts",
+      "reason": "Owner requested review and merge of PR #518, now on main at 5000a270 on 2027-01-02. Close both Redwick recollections and Sera's promise, not a public correction.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/sera-two-accounts.md",
+          "sha256": "a58fee1154591c2f984fefc144f066a5cee49c6707e9ac87a9ecd02020829caf"
+        }
+      ]
     }
   ],
   "closed_workstreams": [
@@ -2274,6 +2284,16 @@
           "sha256": "8bc458ae9cbaef8a353e86893a6b4deceec8df986c287146ab3231d92d900338"
         }
       ]
+    },
+    {
+      "id": "sera-two-accounts",
+      "reason": "Owner requested review and merge of PR #518, now on main at 5000a270 on 2027-01-02. Close both Redwick recollections and Sera's promise, not a public correction.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/sera-two-accounts.md",
+          "sha256": "a58fee1154591c2f984fefc144f066a5cee49c6707e9ac87a9ecd02020829caf"
+        }
+      ]
     }
   ],
   "reopenings": [
@@ -2706,20 +2726,20 @@
     }
   ],
   "active_slice": {
-    "id": "sera-two-accounts",
-    "title": "First bell and noon at Redwick",
+    "id": "square-exclusion-order",
+    "title": "The watch order in the village square",
     "status": "in_progress",
-    "workstream": "sera-two-accounts",
-    "authority_status": "owner_requested_next_play_first_slice_after_pr_517_2027-01-02",
-    "roadmap_item": "- [ ] Compare the wash tally with Sera’s notebook and ask her about first bell and noon at Redwick.",
-    "missing_deliverable": "Two optional questions at Redwick that distinguish what Sera saw at Nell’s bedside and at the ford from what Kit saw at the laundry.",
-    "instructions": "Implemented on play/sera-two-accounts for owner review. Both recollections unlock a question about the square. Keep both discovery orders, safe deferral and separation from wage and disease outcomes.",
-    "completion_condition": "In Main verify both sources are needed, both answers are heard once in either order, safe deferral, retained ownership and correct progress after save and rewind.",
+    "workstream": "square-exclusion-order",
+    "authority_status": "owner_requested_next_play_first_slice_after_pr_518_2027-01-02",
+    "roadmap_item": "- [ ] Find the order barring Orin’s son in the square and choose whether to post the Seeker’s account.",
+    "missing_deliverable": "A readable notice in the square and an optional visible counterstatement based on Sera’s actual words at Redwick.",
+    "instructions": "Implemented on play/square-exclusion-order for owner review. The north side of the square holds the notice. After hearing Sera’s answer about the square, the Seeker can pin a signed account or leave it untouched.",
+    "completion_condition": "In Main verify approach, both discovery orders, a locked and a deferred posting, explicit posting, a single retained copy and correct visible state across restores.",
     "outputs": [
-      "game/SeraTwoAccountsSmokeCheck.cs",
-      "docs/superpowers/evidence/sera-two-accounts.md"
+      "game/SquareOrderSmokeCheck.cs",
+      "docs/superpowers/evidence/square-exclusion-order.md"
     ],
-    "boundary": "New cross-questioning only. Preserve the notebook and wage decisions, clinical truth, accepted artwork, geography and save format."
+    "boundary": "One optional square artifact. Do not lift the order, speak for Sera, diagnose Nell, change Orin’s controls, alter accepted terrain, or change the save format."
   },
   "deferred_slices": [
     {
