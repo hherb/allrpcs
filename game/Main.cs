@@ -106,7 +106,13 @@ public partial class Main : Node
         UpdateModeStatus(force: true);
 
 #if DEBUG
-        if (OS.IsDebugBuild()) { AddChild(new ExplorationDebugOverlay { Name = "ExplorationDebugOverlay" }); }
+        if (OS.IsDebugBuild())
+        {
+            var overlay = new ExplorationDebugOverlay { Name = "ExplorationDebugOverlay" };
+            AddChild(overlay);
+            // Keep the examination and whole-channel owners together at the end of Main.
+            MoveChild(overlay, examinationAction.GetIndex());
+        }
 #endif
 
         // A launch offers Continue when a save exists, Start as the remembered Seeker when only that
