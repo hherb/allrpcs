@@ -1520,6 +1520,16 @@
           "sha256": "9cae1ac6f212633c1292644fd1001085ca4d645e46c3261329af4f8b7239e593"
         }
       ]
+    },
+    {
+      "id": "shrine-two-knots",
+      "reason": "Owner requested review and merge of PR #521, now on main at 1c2049a1 on 2027-01-02. Close the carter’s basket, Redwick signal, undo and restored knots.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/shrine-two-knots.md",
+          "sha256": "6fea6edd78f931ac87fa917da65d426099a4d479ccb2ddb72f4bca396d56fd82"
+        }
+      ]
     }
   ],
   "closed_workstreams": [
@@ -2334,6 +2344,16 @@
           "sha256": "9cae1ac6f212633c1292644fd1001085ca4d645e46c3261329af4f8b7239e593"
         }
       ]
+    },
+    {
+      "id": "shrine-two-knots",
+      "reason": "Owner requested review and merge of PR #521, now on main at 1c2049a1 on 2027-01-02. Close the carter’s basket, Redwick signal, undo and restored knots.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/shrine-two-knots.md",
+          "sha256": "6fea6edd78f931ac87fa917da65d426099a4d479ccb2ddb72f4bca396d56fd82"
+        }
+      ]
     }
   ],
   "reopenings": [
@@ -2766,20 +2786,20 @@
     }
   ],
   "active_slice": {
-    "id": "shrine-two-knots",
-    "title": "Two knots on the shrine road",
+    "id": "vale-road-book",
+    "title": "Vale’s road book",
     "status": "in_progress",
-    "workstream": "shrine-two-knots",
-    "authority_status": "owner_requested_next_play_first_slice_after_pr_520_2027-01-02",
-    "roadmap_item": "- [ ] Find the carter’s basket on the shrine road and choose whether to answer the Redwick signal.",
-    "missing_deliverable": "A discoverable roadside basket, a request from the missing carter and an optional two-knot reply after Orin decodes the message.",
-    "instructions": "Implemented on play/shrine-two-knots for owner review. Either discovery order works. The loose first knot can be undone; only the second knot leaves a signal on the bridge south of the old shrine.",
-    "completion_condition": "Walk to the basket, check both encounter orders, the exact testimony gate, safe deferral, one visible and journalled reply and restores before and after tying it.",
+    "workstream": "vale-road-book",
+    "authority_status": "owner_requested_next_play_first_slice_after_pr_521_2027-01-02",
+    "roadmap_item": "- [ ] Find Vale’s road book at the southern fork and choose where to leave a letter for the carter.",
+    "missing_deliverable": "A courier’s written request with two selectable destinations: the wagon after inspecting the strap, or the shrine bridge after reading the basket tag.",
+    "instructions": "Implemented on play/vale-road-book for owner review. Check either road first, preview the cost of each address and leave the line blank or write one direction in ink.",
+    "completion_condition": "Walk to the fork in Main, prove both gates and both choices with real discoveries, cancel and defer safely, then verify one saved entry and correct behaviour on rewind.",
     "outputs": [
-      "game/ShrineSignalSmokeCheck.cs",
-      "docs/superpowers/evidence/shrine-two-knots.md"
+      "game/ValeRoadBookSmokeCheck.cs",
+      "docs/superpowers/evidence/vale-road-book.md"
     ],
-    "boundary": "One optional object on the existing road. No shrine inscription access, new terrain, changed watch order, automatic delivery, treatment or save format change."
+    "boundary": "Written encounter only. No character art promotion, private role disclosure, automatic delivery, changed shrine signal, treatment, geography or save schema."
   },
   "deferred_slices": [
     {

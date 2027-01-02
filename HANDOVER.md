@@ -62,6 +62,8 @@ The [watch order](docs/superpowers/evidence/square-exclusion-order.md) closed on
 when [PR #519](https://github.com/hherb/allrpcs/pull/519) merged at `7c33ee76`.
 [Orin and the loose nail](docs/superpowers/evidence/orin-watch-order.md) closed on 2027-01-02
 when [PR #520](https://github.com/hherb/allrpcs/pull/520) merged at `76a3b7e5`.
+[Two knots on the shrine road](docs/superpowers/evidence/shrine-two-knots.md) closed on
+2027-01-02 when [PR #521](https://github.com/hherb/allrpcs/pull/521) merged at `1c2049a1`.
 
 The ending-screen correction (#458) is owner-merged as [PR #495](https://github.com/hherb/allrpcs/pull/495)
 on 2026-12-06. Final PR CI passed all four jobs (378 Godot passes, zero failures, three
@@ -99,27 +101,27 @@ The previously blocked native shutdown follow-up is [#496](https://github.com/hh
 <!-- active-slice:start -->
 ## Next bounded slice
 
-**shrine-two-knots — Two knots on the shrine road** (in_progress).
+**vale-road-book — Vale’s road book** (in_progress).
 
-Roadmap item: - [ ] Find the carter’s basket on the shrine road and choose whether to answer the
-Redwick signal.
+Roadmap item: - [ ] Find Vale’s road book at the southern fork and choose where to leave a letter
+for the carter.
 
-Missing deliverable: A discoverable roadside basket, a request from the missing carter and an
-optional two-knot reply after Orin decodes the message.
+Missing deliverable: A courier’s written request with two selectable destinations: the wagon after
+inspecting the strap, or the shrine bridge after reading the basket tag.
 
-Implemented on play/shrine-two-knots for owner review. Either discovery order works. The loose first
-knot can be undone; only the second knot leaves a signal on the bridge south of the old shrine.
+Implemented on play/vale-road-book for owner review. Check either road first, preview the cost of
+each address and leave the line blank or write one direction in ink.
 
-Done when: Walk to the basket, check both encounter orders, the exact testimony gate, safe deferral,
-one visible and journalled reply and restores before and after tying it.
+Done when: Walk to the fork in Main, prove both gates and both choices with real discoveries, cancel
+and defer safely, then verify one saved entry and correct behaviour on rewind.
 
 Expected outputs:
 
-- `game/ShrineSignalSmokeCheck.cs`
-- `docs/superpowers/evidence/shrine-two-knots.md`
+- `game/ValeRoadBookSmokeCheck.cs`
+- `docs/superpowers/evidence/vale-road-book.md`
 
-Boundary: One optional object on the existing road. No shrine inscription access, new terrain,
-changed watch order, automatic delivery, treatment or save format change.
+Boundary: Written encounter only. No character art promotion, private role disclosure, automatic
+delivery, changed shrine signal, treatment, geography or save schema.
 <!-- active-slice:end -->
 
 ## Verification and local exceptions
