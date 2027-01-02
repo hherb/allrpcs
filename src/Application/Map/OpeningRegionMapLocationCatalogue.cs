@@ -17,6 +17,7 @@ public sealed class OpeningRegionMapLocationCatalogue
         "abandoned-wagon",
         "closed-deeper-forest-path",
         "redwick",
+        "bleach-green",
     ];
 
     /// <summary>Creates a complete catalogue from exact canonical definitions.</summary>

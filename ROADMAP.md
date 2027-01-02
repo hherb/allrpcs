@@ -126,7 +126,10 @@ release hardening. Give players reasons to leave the square and return with a di
 - [x] Find the carter’s basket on the shrine road and choose whether to answer the Redwick signal.
   - [Two knots on the shrine road](docs/superpowers/evidence/shrine-two-knots.md)
     reached main in [PR #521](https://github.com/hherb/allrpcs/pull/521) on 2027-01-02.
-- [ ] Find Vale’s road book at the southern fork and choose where to leave a letter for the carter.
+- [x] Find Vale’s road book at the southern fork and choose where to leave a letter for the carter.
+  - [Vale’s road book](docs/superpowers/evidence/vale-road-book.md) reached main in
+    [PR #522](https://github.com/hherb/allrpcs/pull/522) on 2027-01-02.
+- [ ] Walk the Bleach Green loop from the north bank to the Redwick road and ask Kit about a split tally.
 
 ## Phase 1 — Exploration
 

@@ -53,3 +53,12 @@ checks passed: the road book, shrine signal, click walking, reading pause
 and Orin’s wagon-first route. Some runs logged ObjectDB warnings at exit.
 The 1280 × 720 review image uses staged positioning, synthetic focus and
 a review camera with unrelated labels hidden. It is not a human playtest.
+
+## Closure, 2 January 2027 (Sydney)
+
+The owner requested review and merge of [PR #522](https://github.com/hherb/allrpcs/pull/522).
+Main at `0f88d242` matches the tested tree of `2887fb66`. All 219
+[local stages](https://github.com/hherb/allrpcs/pull/522#issuecomment-8302119637)
+and all four [post-merge jobs](https://github.com/hherb/allrpcs/actions/runs/53269666683)
+passed. Close the book, both discovery gates, reversible previews and the
+single saved direction. This does not establish that Vale delivered the letter.

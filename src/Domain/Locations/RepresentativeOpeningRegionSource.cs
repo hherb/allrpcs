@@ -5,6 +5,17 @@ namespace Allrpcs.Domain.Locations;
 /// <summary>Authors the complete location topology required by the opening vertical slice.</summary>
 public static class RepresentativeOpeningRegionSource
 {
+    /// <summary>The drying ground links the stream's north bank to the Redwick road.</summary>
+    public static OpeningRegionSnapshot WithBleachGreen(OpeningRegionSnapshot original)
+    {
+        var villages = WithRedwick(original);
+        var stream = villages.Locations.Single(place => place.Identity.Id.Value == "stream");
+        var market = villages.Locations.Single(place => place.Identity.Id.Value == "redwick");
+        var green = Location("bleach-green", "Bleach Green", "A drying ground on the path around the head of the water.");
+        return new OpeningRegionSnapshot(villages.EntryLocation, [.. villages.Locations, green],
+            [.. villages.Connections, new(stream, green), new(green, market)]);
+    }
+
     /// <summary>Extends the original scenario without changing its retained location identities.</summary>
     public static OpeningRegionSnapshot WithRedwick(OpeningRegionSnapshot original)
     {

@@ -118,6 +118,16 @@ offset_bottom = 211.0
 theme_override_styles/normal = SubResource("button")
 theme_override_styles/focus = SubResource("focus")
 
+[node name="Tally" type="Button" parent="Conversation/Shade/Card"]
+visible = false
+offset_left = 506.0
+offset_top = 163.0
+offset_right = 747.0
+offset_bottom = 211.0
+theme_override_styles/normal = SubResource("button")
+theme_override_styles/focus = SubResource("focus")
+text = "The split tally"
+
 [node name="Topics" type="HBoxContainer" parent="Conversation/Shade/Card"]
 offset_left = 32.0
 offset_top = 223.0

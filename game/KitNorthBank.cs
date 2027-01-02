@@ -20,6 +20,7 @@ public partial class KitNorthBank : Node2D
     private Label hint = null!, words = null!, status = null!;
     private CharacterId orin = null!;
     private Button shirt = null!, bell = null!, pay = null!, leave = null!, news = null!;
+    private Button tally = null!;
     private Button[] choices = [];
 
     private bool InRange => seeker.GlobalPosition.Y < OpeningRegionStreamLaundryGeometry.StreamTop
@@ -44,6 +45,8 @@ public partial class KitNorthBank : Node2D
         pay = card.GetNode<Button>("Topics/Pay");
         leave = card.GetNode<Button>("Topics/Leave");
         news = card.GetNode<Button>("News");
+        tally = card.GetNode<Button>("Tally");
+        tally.Pressed += () => Ask(tally);
         news.Pressed += () => Ask(news);
         shirt.Pressed += () => Ask(shirt);
         bell.Pressed += () => Ask(bell);
@@ -89,9 +92,12 @@ public partial class KitNorthBank : Node2D
         var offer = KitWitnessNews.Read(current, orin);
         news.Visible = offer is not null;
         news.Text = offer?.Topic ?? string.Empty;
-        words.OffsetBottom = news.Visible ? 158 : 181;
-        status.OffsetLeft = news.Visible ? 510 : 32;
-        choices = new[] { news, shirt, bell, pay, leave }.Where(button => button.Visible).ToArray();
+        tally.Visible = SplitTally.Matched(current);
+        words.OffsetBottom = news.Visible || tally.Visible ? 158 : 181;
+        status.OffsetLeft = tally.Visible || news.Visible ? 510 : 32;
+        status.OffsetTop = tally.Visible ? 24 : 185;
+        status.OffsetBottom = tally.Visible ? 52 : 213;
+        choices = new[] { news, tally, shirt, bell, pay, leave }.Where(button => button.Visible).ToArray();
         seeker.SuspendForModal(this);
         panel.Show();
         words.Text = offer?.Revisit ?? KitConversation.Greeting(current);
@@ -105,7 +111,9 @@ public partial class KitNorthBank : Node2D
         // Never disclose a different decision from the one the Seeker selected.
         var offer = topic == news ? KitWitnessNews.Read(before, orin) : null;
         if (topic == news && offer?.Topic != news.Text) { return; }
-        string? answer = topic == shirt ? KitConversation.Shirt : topic == bell ? KitConversation.Bell
+        if (topic == tally && !SplitTally.Matched(before)) { return; }
+        string? answer = topic == tally ? SplitTally.Reply
+            : topic == shirt ? KitConversation.Shirt : topic == bell ? KitConversation.Bell
             : topic == pay ? KitConversation.PaymentAnswer(before) : offer?.Reply;
         if (answer is null) { return; }
         var dialogue = GetNode<DialogueEventController>("../DialogueEventController");
@@ -135,8 +143,16 @@ public partial class KitNorthBank : Node2D
         GetViewport().SetInputAsHandled();
         if (ControlInputMatcher.Pressed(@event, "ui_cancel")) { Close(); return; }
         int index = Array.FindIndex(choices, option => option.HasFocus());
-        if (news.Visible && ControlInputMatcher.Pressed(@event, "ui_up")) { news.GrabFocus(); return; }
-        if (news.HasFocus() && ControlInputMatcher.Pressed(@event, "ui_down")) { pay.GrabFocus(); return; }
+        if ((news.Visible || tally.Visible) && ControlInputMatcher.Pressed(@event, "ui_up"))
+        {
+            (tally.Visible && (!news.Visible || leave.HasFocus()) ? tally : news).GrabFocus();
+            return;
+        }
+        if ((news.HasFocus() || tally.HasFocus()) && ControlInputMatcher.Pressed(@event, "ui_down"))
+        {
+            (pay.Visible ? pay : shirt).GrabFocus();
+            return;
+        }
         if (ControlInputMatcher.Pressed(@event, "ui_accept"))
         {
             if (index >= 0) { choices[index].EmitSignal(BaseButton.SignalName.Pressed); }

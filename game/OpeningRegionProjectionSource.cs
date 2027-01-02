@@ -30,9 +30,13 @@ public partial class OpeningRegionProjectionSource : Node2D
     public OpeningRegionProjection Projection { get; private set; } = null!;
 
     // Scenario and audio bindings own the original eleven anchors. Travel adds the
-    // eastern village without rebinding those owners or replacing their approved layout.
+    // eastern village and drying ground without rebinding those owners.
     internal OpeningRegionProjection TravelProjection { get; private set; } = null!;
     internal static readonly Vector2 Redwick = new(2864, 900);
+    internal static readonly Vector2 BleachGreen = new(2672, 352);
+    // Validate the wider spacing on the travel graph itself. Its drying ground
+    // needs a visit radius covering both work stations, not just a doorway.
+    private const float TravelLandmarkClearancePixels = 288.0f;
 
     /// <inheritdoc />
     public override void _Ready()
@@ -69,11 +73,11 @@ public partial class OpeningRegionProjectionSource : Node2D
             MinimumPathClearancePixels,
             MinimumLandmarkClearancePixels,
             anchors);
-        var travel = RepresentativeOpeningRegionSource.WithRedwick(topology);
+        var travel = RepresentativeOpeningRegionSource.WithBleachGreen(topology);
+        OpeningRegionAnchor At(string id, Vector2 point) => new(
+            travel.Locations.Single(place => place.Identity.Id.Value == id), ToNumerics(point));
         TravelProjection = new OpeningRegionProjection(travel, WorldBounds, MinimumPathClearancePixels,
-            MinimumLandmarkClearancePixels, [.. anchors,
-                new OpeningRegionAnchor(
-                travel.Locations.Single(place => place.Identity.Id.Value == "redwick"), ToNumerics(Redwick))]);
+            TravelLandmarkClearancePixels, [.. anchors, At("redwick", Redwick), At("bleach-green", BleachGreen)]);
     }
 
     private static NumericsVector2 ToNumerics(Vector2 position) =>

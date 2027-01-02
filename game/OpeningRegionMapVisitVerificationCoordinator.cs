@@ -12,7 +12,18 @@ public partial class OpeningRegionMapVisitVerificationCoordinator : Node
 {
     private const float VisitRadiusPixels = 24.0f;
     private const float MarketRadiusPixels = 48.0f;
+    private const float GreenRadiusPixels = 140.0f;
     private bool atStall;
+
+    private static float Radius(string id) => id switch
+    {
+        "redwick" => MarketRadiusPixels,
+        "bleach-green" => GreenRadiusPixels,
+        _ => VisitRadiusPixels
+    };
+
+    private OpeningRegionProjection ProjectionFor(string id) => id is "redwick" or "bleach-green"
+        ? projectionSource.TravelProjection : projectionSource.Projection;
 
     private SeekerMapController map = null!;
     private OpeningRegionInvestigationRouteProgressController routeProgress = null!;
@@ -52,7 +63,8 @@ public partial class OpeningRegionMapVisitVerificationCoordinator : Node
         bool inside = seeker.Position.DistanceTo(OpeningRegionProjectionSource.Redwick) <= MarketRadiusPixels;
         bool entering = inside && !atStall;
         atStall = inside;
-        if (entering && map.Map is null)
+        if (map.Map is null && (entering
+            || seeker.Position.DistanceTo(OpeningRegionProjectionSource.BleachGreen) <= GreenRadiusPixels))
         {
             if (!GetNode<SeekerMapOpenCloseInputController>("../SeekerMapOpenCloseInputController")
                 .TryPrepareStoryMap()) { return false; }
@@ -70,8 +82,8 @@ public partial class OpeningRegionMapVisitVerificationCoordinator : Node
         NumericsVector2 seekerPosition = ToNumerics(seeker.Position);
         foreach (OpeningRegionAnchor anchor in projectionSource.TravelProjection.Anchors)
         {
-            bool redwick = anchor.Location.Identity.Id.Value == "redwick";
-            float radius = redwick ? MarketRadiusPixels : VisitRadiusPixels;
+            string id = anchor.Location.Identity.Id.Value;
+            float radius = Radius(id);
             MapLocationDefinition? location = catalogue.Locations.SingleOrDefault(candidate =>
                 string.Equals(
                     candidate.Id.Value,
@@ -88,7 +100,7 @@ public partial class OpeningRegionMapVisitVerificationCoordinator : Node
                 currentMap,
                 seekerCharacter.Character.Identity.Id,
                 seekerPosition,
-                redwick ? projectionSource.TravelProjection : projectionSource.Projection,
+                ProjectionFor(id),
                 anchor,
                 location);
         }
@@ -111,10 +123,10 @@ public partial class OpeningRegionMapVisitVerificationCoordinator : Node
         ArgumentNullException.ThrowIfNull(anchor);
         ArgumentNullException.ThrowIfNull(location);
 
-        bool redwick = anchor.Location.Identity.Id.Value == "redwick";
+        string id = anchor.Location.Identity.Id.Value;
         if (!ReferenceEquals(map.Map, expectedMap)
             || !ReferenceEquals(seekerCharacter.Character.Identity.Id, seekerId)
-            || !ReferenceEquals(redwick ? projectionSource.TravelProjection : projectionSource.Projection, projection)
+            || !ReferenceEquals(ProjectionFor(id), projection)
             || ToNumerics(seeker.Position) != seekerPosition)
         {
             return false;
@@ -128,7 +140,7 @@ public partial class OpeningRegionMapVisitVerificationCoordinator : Node
                 seekerId,
                 anchor,
                 seekerPosition,
-                redwick ? MarketRadiusPixels : VisitRadiusPixels);
+                Radius(id));
         }
         catch (ArgumentException)
         {
@@ -140,7 +152,8 @@ public partial class OpeningRegionMapVisitVerificationCoordinator : Node
             return false;
         }
 
-        if (redwick)
+        if (id == "bleach-green") { return true; }
+        if (id == "redwick")
         {
             ShowMarketMessage();
             return true;
