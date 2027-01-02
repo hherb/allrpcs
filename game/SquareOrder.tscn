@@ -1,0 +1,177 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://SquareOrderReader.cs" id="reader"]
+[ext_resource type="Texture2D" path="res://art/runtime/objects/scrolls-03.png" id="paper"]
+
+[sub_resource type="StyleBoxFlat" id="tray"]
+bg_color = Color(0.07, 0.15, 0.155, 0.99)
+border_width_top = 3
+border_color = Color(0.86, 0.65, 0.35, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.05, 0.035, 0.02, 0.42)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="order"]
+bg_color = Color(0.96, 0.9, 0.75, 1)
+border_width_left = 6
+border_color = Color(0.62, 0.22, 0.13, 1)
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+
+[sub_resource type="StyleBoxFlat" id="button"]
+bg_color = Color(0.15, 0.26, 0.26, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="focus"]
+draw_center = false
+border_width_left = 2
+border_width_right = 2
+border_width_top = 2
+border_width_bottom = 2
+border_color = Color(1, 0.815, 0.50, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="pin"]
+bg_color = Color(0.60, 0.20, 0.12, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+shadow_size = 2
+
+[node name="SquareOrder" type="Node2D"]
+script = ExtResource("reader")
+
+[node name="Notice" type="Sprite2D" parent="."]
+z_index = -1
+rotation = -0.15
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("paper")
+
+[node name="Pin" type="Panel" parent="Notice"]
+offset_left = -3.0
+offset_top = -14.0
+offset_right = 5.0
+offset_bottom = -6.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("pin")
+
+[node name="SecondSheet" type="Sprite2D" parent="."]
+visible = false
+z_index = -1
+position = Vector2(32, 5)
+rotation = 0.06
+scale = Vector2(0.84, 0.84)
+texture = ExtResource("paper")
+
+[node name="Hint" type="Label" parent="."]
+visible = false
+z_index = 6
+offset_left = -100.0
+offset_top = -52.0
+offset_right = 100.0
+offset_bottom = -24.0
+horizontal_alignment = 1
+mouse_filter = 2
+theme_override_constants/outline_size = 6
+theme_override_colors/font_outline_color = Color(0.09, 0.07, 0.04, 1)
+
+[node name="Reader" type="CanvasLayer" parent="."]
+visible = false
+layer = 9
+
+[node name="Shade" type="ColorRect" parent="Reader"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.025, 0.045, 0.05, 0.32)
+
+[node name="Card" type="Panel" parent="Reader/Shade"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -482.0
+offset_top = -416.0
+offset_right = 482.0
+offset_bottom = -32.0
+theme_override_styles/panel = SubResource("tray")
+
+[node name="Paper" type="Panel" parent="Reader/Shade/Card"]
+offset_left = 24.0
+offset_top = 26.0
+offset_right = 469.0
+offset_bottom = 292.0
+theme_override_styles/panel = SubResource("order")
+
+[node name="Title" type="Label" parent="Reader/Shade/Card"]
+offset_left = 54.0
+offset_top = 46.0
+offset_right = 449.0
+offset_bottom = 82.0
+theme_override_colors/font_color = Color(0.47, 0.15, 0.09, 1)
+theme_override_font_sizes/font_size = 22
+text = "By order of the watch"
+
+[node name="Order" type="Label" parent="Reader/Shade/Card"]
+offset_left = 54.0
+offset_top = 98.0
+offset_right = 444.0
+offset_bottom = 276.0
+theme_override_colors/font_color = Color(0.18, 0.14, 0.10, 1)
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
+
+[node name="Heading" type="Label" parent="Reader/Shade/Card"]
+offset_left = 504.0
+offset_top = 46.0
+offset_right = 935.0
+offset_bottom = 82.0
+theme_override_colors/font_color = Color(1, 0.815, 0.50, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="Account" type="Label" parent="Reader/Shade/Card"]
+offset_left = 504.0
+offset_top = 98.0
+offset_right = 935.0
+offset_bottom = 290.0
+theme_override_colors/font_color = Color(1, 0.966, 0.874, 1)
+theme_override_font_sizes/font_size = 19
+autowrap_mode = 3
+
+[node name="Status" type="Label" parent="Reader/Shade/Card"]
+offset_left = 30.0
+offset_top = 306.0
+offset_right = 469.0
+offset_bottom = 370.0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.95, 0.83, 0.64, 1)
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+
+[node name="Post" type="Button" parent="Reader/Shade/Card"]
+visible = false
+offset_left = 504.0
+offset_top = 314.0
+offset_right = 708.0
+offset_bottom = 362.0
+theme_override_styles/normal = SubResource("button")
+theme_override_styles/focus = SubResource("focus")
+text = "Pin my account"
+
+[node name="Leave" type="Button" parent="Reader/Shade/Card"]
+offset_left = 720.0
+offset_top = 314.0
+offset_right = 935.0
+offset_bottom = 362.0
+theme_override_styles/normal = SubResource("button")
+theme_override_styles/focus = SubResource("focus")
+text = "Leave"

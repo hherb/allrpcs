@@ -1,4 +1,4 @@
-[gd_scene load_steps=259 format=3]
+[gd_scene load_steps=260 format=3]
 
 [ext_resource type="Script" path="res://Main.cs" id="1_main"]
 [ext_resource type="Script" path="res://Seeker.cs" id="2_seeker"]
@@ -446,6 +446,7 @@
 [ext_resource type="PackedScene" path="res://LaundryTally.tscn" id="laundry_tally"]
 [ext_resource type="PackedScene" path="res://KitNorthBank.tscn" id="kit_bank"]
 [ext_resource type="PackedScene" path="res://NellWagesPanel.tscn" id="nell_wages"]
+[ext_resource type="PackedScene" path="res://SquareOrder.tscn" id="square_order"]
 [ext_resource type="Script" path="res://SeekerClickWalk.cs" id="click_walk"]
 [ext_resource type="Script" path="res://ExplorationReadingPause.cs" id="reading_pause"]
 
@@ -3880,6 +3881,9 @@ position = Vector2(1459, 306)
 position = Vector2(1892, 355)
 
 [node name="NellWages" parent="." instance=ExtResource("nell_wages")]
+
+[node name="SquareOrder" parent="." instance=ExtResource("square_order")]
+position = Vector2(2288, 816)
 
 [node name="SeekerClickWalk" type="Node2D" parent="."]
 script = ExtResource("click_walk")
