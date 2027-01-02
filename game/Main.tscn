@@ -1,4 +1,4 @@
-[gd_scene load_steps=260 format=3]
+[gd_scene load_steps=261 format=3]
 
 [ext_resource type="Script" path="res://Main.cs" id="1_main"]
 [ext_resource type="Script" path="res://Seeker.cs" id="2_seeker"]
@@ -447,6 +447,7 @@
 [ext_resource type="PackedScene" path="res://KitNorthBank.tscn" id="kit_bank"]
 [ext_resource type="PackedScene" path="res://NellWagesPanel.tscn" id="nell_wages"]
 [ext_resource type="PackedScene" path="res://SquareOrder.tscn" id="square_order"]
+[ext_resource type="PackedScene" path="res://ShrineBasket.tscn" id="shrine_basket"]
 [ext_resource type="Script" path="res://SeekerClickWalk.cs" id="click_walk"]
 [ext_resource type="Script" path="res://ExplorationReadingPause.cs" id="reading_pause"]
 
@@ -3222,6 +3223,14 @@ offset_bottom = 23.0
 theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
 mouse_filter = 2
 
+[node name="ShrineLead" type="Label" parent="CommandOverlay/Panel"]
+visible = false
+offset_left = 12.0
+offset_right = 736.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
+mouse_filter = 2
+
 [node name="SaveLoadPanel" type="ColorRect" parent="CommandOverlay"]
 offset_left = 772.0
 offset_top = 12.0
@@ -3884,6 +3893,9 @@ position = Vector2(1892, 355)
 
 [node name="SquareOrder" parent="." instance=ExtResource("square_order")]
 position = Vector2(2288, 816)
+
+[node name="ShrineBasket" parent="." instance=ExtResource("shrine_basket")]
+position = Vector2(632, 548)
 
 [node name="SeekerClickWalk" type="Node2D" parent="."]
 script = ExtResource("click_walk")

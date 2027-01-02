@@ -1510,6 +1510,16 @@
           "sha256": "7cfc88b462fafe9233d484aafdfcae0481d65446a718acb6ea43010069d1b9e9"
         }
       ]
+    },
+    {
+      "id": "orin-watch-order",
+      "reason": "Owner requested review and merge of PR #520, now on main at 76a3b7e5 on 2027-01-02. Close Orin’s nail story, silence, private and posted replies and their saved consequences.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/orin-watch-order.md",
+          "sha256": "9cae1ac6f212633c1292644fd1001085ca4d645e46c3261329af4f8b7239e593"
+        }
+      ]
     }
   ],
   "closed_workstreams": [
@@ -2314,6 +2324,16 @@
           "sha256": "7cfc88b462fafe9233d484aafdfcae0481d65446a718acb6ea43010069d1b9e9"
         }
       ]
+    },
+    {
+      "id": "orin-watch-order",
+      "reason": "Owner requested review and merge of PR #520, now on main at 76a3b7e5 on 2027-01-02. Close Orin’s nail story, silence, private and posted replies and their saved consequences.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/orin-watch-order.md",
+          "sha256": "9cae1ac6f212633c1292644fd1001085ca4d645e46c3261329af4f8b7239e593"
+        }
+      ]
     }
   ],
   "reopenings": [
@@ -2746,20 +2766,20 @@
     }
   ],
   "active_slice": {
-    "id": "orin-watch-order",
-    "title": "Orin and the loose nail",
+    "id": "shrine-two-knots",
+    "title": "Two knots on the shrine road",
     "status": "in_progress",
-    "workstream": "orin-watch-order",
-    "authority_status": "owner_requested_next_play_first_slice_after_pr_519_2027-01-02",
-    "roadmap_item": "- [ ] Ask Orin about the loose nail and choose whether to tell him about Sera or show the posted account.",
-    "missing_deliverable": "An optional encounter at the square revealing who tried to pull the nail and how Orin responds to private news or a public challenge.",
-    "instructions": "Implemented on play/orin-watch-order for owner review. Read the order, then use K at Orin. Opening the encounter or posting alone does not tell him. The wagon, wage choice and clinical consultation remain available.",
-    "completion_condition": "In Main verify silence, private and posted replies including a later posting, retained testimony without duplicates, restoration and access to earlier topics.",
+    "workstream": "shrine-two-knots",
+    "authority_status": "owner_requested_next_play_first_slice_after_pr_520_2027-01-02",
+    "roadmap_item": "- [ ] Find the carter’s basket on the shrine road and choose whether to answer the Redwick signal.",
+    "missing_deliverable": "A discoverable roadside basket, a request from the missing carter and an optional two-knot reply after Orin decodes the message.",
+    "instructions": "Implemented on play/shrine-two-knots for owner review. Either discovery order works. The loose first knot can be undone; only the second knot leaves a signal on the bridge south of the old shrine.",
+    "completion_condition": "Walk to the basket, check both encounter orders, the exact testimony gate, safe deferral, one visible and journalled reply and restores before and after tying it.",
     "outputs": [
-      "game/OrinWatchOrderSmokeCheck.cs",
-      "docs/superpowers/evidence/orin-watch-order.md"
+      "game/ShrineSignalSmokeCheck.cs",
+      "docs/superpowers/evidence/shrine-two-knots.md"
     ],
-    "boundary": "Conversation only. No automatic posting, change to the order, witness choice, treatment, geography, artwork or save format."
+    "boundary": "One optional object on the existing road. No shrine inscription access, new terrain, changed watch order, automatic delivery, treatment or save format change."
   },
   "deferred_slices": [
     {

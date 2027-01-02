@@ -60,6 +60,8 @@ after the owner merged [PR #517](https://github.com/hherb/allrpcs/pull/517) at `
 2027-01-02 when [PR #518](https://github.com/hherb/allrpcs/pull/518) merged at `5000a270`.
 The [watch order](docs/superpowers/evidence/square-exclusion-order.md) closed on 2027-01-02
 when [PR #519](https://github.com/hherb/allrpcs/pull/519) merged at `7c33ee76`.
+[Orin and the loose nail](docs/superpowers/evidence/orin-watch-order.md) closed on 2027-01-02
+when [PR #520](https://github.com/hherb/allrpcs/pull/520) merged at `76a3b7e5`.
 
 The ending-screen correction (#458) is owner-merged as [PR #495](https://github.com/hherb/allrpcs/pull/495)
 on 2026-12-06. Final PR CI passed all four jobs (378 Godot passes, zero failures, three
@@ -97,28 +99,27 @@ The previously blocked native shutdown follow-up is [#496](https://github.com/hh
 <!-- active-slice:start -->
 ## Next bounded slice
 
-**orin-watch-order — Orin and the loose nail** (in_progress).
+**shrine-two-knots — Two knots on the shrine road** (in_progress).
 
-Roadmap item: - [ ] Ask Orin about the loose nail and choose whether to tell him about Sera or show
-the posted account.
+Roadmap item: - [ ] Find the carter’s basket on the shrine road and choose whether to answer the
+Redwick signal.
 
-Missing deliverable: An optional encounter at the square revealing who tried to pull the nail and
-how Orin responds to private news or a public challenge.
+Missing deliverable: A discoverable roadside basket, a request from the missing carter and an
+optional two-knot reply after Orin decodes the message.
 
-Implemented on play/orin-watch-order for owner review. Read the order, then use K at Orin. Opening
-the encounter or posting alone does not tell him. The wagon, wage choice and clinical consultation
-remain available.
+Implemented on play/shrine-two-knots for owner review. Either discovery order works. The loose first
+knot can be undone; only the second knot leaves a signal on the bridge south of the old shrine.
 
-Done when: In Main verify silence, private and posted replies including a later posting, retained
-testimony without duplicates, restoration and access to earlier topics.
+Done when: Walk to the basket, check both encounter orders, the exact testimony gate, safe deferral,
+one visible and journalled reply and restores before and after tying it.
 
 Expected outputs:
 
-- `game/OrinWatchOrderSmokeCheck.cs`
-- `docs/superpowers/evidence/orin-watch-order.md`
+- `game/ShrineSignalSmokeCheck.cs`
+- `docs/superpowers/evidence/shrine-two-knots.md`
 
-Boundary: Conversation only. No automatic posting, change to the order, witness choice, treatment,
-geography, artwork or save format.
+Boundary: One optional object on the existing road. No shrine inscription access, new terrain,
+changed watch order, automatic delivery, treatment or save format change.
 <!-- active-slice:end -->
 
 ## Verification and local exceptions

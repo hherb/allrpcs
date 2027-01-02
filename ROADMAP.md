@@ -120,7 +120,10 @@ release hardening. Give players reasons to leave the square and return with a di
 - [x] Find the order barring Orin’s son in the square and choose whether to post the Seeker’s account.
   - [The watch order](docs/superpowers/evidence/square-exclusion-order.md) reached main in
     [PR #519](https://github.com/hherb/allrpcs/pull/519) on 2027-01-02.
-- [ ] Ask Orin about the loose nail and choose whether to tell him about Sera or show the posted account.
+- [x] Ask Orin about the loose nail and choose whether to tell him about Sera or show the posted account.
+  - [Orin and the loose nail](docs/superpowers/evidence/orin-watch-order.md) reached main
+    in [PR #520](https://github.com/hherb/allrpcs/pull/520) on 2027-01-02.
+- [ ] Find the carter’s basket on the shrine road and choose whether to answer the Redwick signal.
 
 ## Phase 1 — Exploration
 

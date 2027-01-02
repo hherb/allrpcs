@@ -2,7 +2,7 @@
 
 2 January 2027, Sydney. The owner requested the next slice after the
 [watch order](https://github.com/hherb/allrpcs/pull/519) reached main.
-This optional conversation is open for review.
+This optional conversation follows the Seeker’s discovery of the order.
 
 ## Play it
 
@@ -50,3 +50,13 @@ Godot checks passed (this conversation, wages, the order, Sera, Kit and the
 reading pause). Some checks printed ObjectDB warnings at shutdown. All three
 replies rendered in a 1280 × 720 offscreen viewport using a review camera,
 synthetic focus and hidden unrelated overlays.
+
+## Closure, 2 January 2027 (Sydney)
+
+The owner requested review and merge of [PR #520](https://github.com/hherb/allrpcs/pull/520).
+Main at `76a3b7e5` has the same tree as tested head `70422237`. The
+[verification record](https://github.com/hherb/allrpcs/pull/520#issuecomment-8296001526)
+and [CI run](https://github.com/hherb/allrpcs/actions/runs/53225054838) cover
+219 local stages, 6,208 .NET tests, 393 Godot passes and three passing
+quarantined checks. Close the loose nail, both disclosure paths, silence
+and restored replies. Orin’s son is still outside the village.
