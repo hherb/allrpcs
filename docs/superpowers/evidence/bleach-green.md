@@ -61,3 +61,10 @@ passed: the continuous green walk, both Kit checks, click walking, reading
 pause, F3, map verification, two Redwick routes, navigation, original
 projection, map panel and map open/close. Some runs printed ObjectDB
 warnings at shutdown.
+
+The [first full run](https://github.com/hherb/allrpcs/actions/runs/53273367569/job/164979008775)
+exposed a walkable patch under the basket at the Healer’s excluded
+destination (2800, 300). The trail now approaches the rack from farther
+south and the apron stops at the basket’s edge. The unchanged Healer
+command check and the green walk both passed after the fix. The latter
+now also rejects a ground click on the basket itself.

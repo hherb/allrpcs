@@ -29,7 +29,7 @@ public partial class GreyboxNavigation : NavigationRegion2D
         new(2048, 236),
         new(2232, 190),
         new(2400, 218),
-        new(2552, 308),
+        new(2552, 336),
         OpeningRegionProjectionSource.BleachGreen,
         new(2544, 456),
         new(2456, 540),
@@ -670,7 +670,9 @@ public partial class GreyboxNavigation : NavigationRegion2D
             AddRouteCells(cells, GreenTrail[i - 1], GreenTrail[i], halfWidthPixels);
         }
         var green = OpeningRegionProjectionSource.BleachGreen;
-        AddAreaCells(cells, green.X - 200 + margin, green.Y - 84 + margin,
+        // Stop the apron at the basket's southern edge. Both work stations are
+        // inspected from the front, never by walking through their footprints.
+        AddAreaCells(cells, green.X - 200 + margin, green.Y - 40 + margin,
             green.X + 200 - margin, green.Y + 84 - margin);
         // The east road must not introduce a horizontal collision edge inside the
         // square. The authored SquareTop wall owns contact, not the route grid.

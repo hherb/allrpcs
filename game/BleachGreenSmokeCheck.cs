@@ -63,7 +63,7 @@ public partial class BleachGreenSmokeCheck : Node
         var green = OpeningRegionProjectionSource.BleachGreen;
         async Task Inspect(bool rack, int count)
         {
-            await Walk(green + new Vector2(rack ? -116 : 118, -24));
+            await Walk(green + new Vector2(rack ? -116 : 118, -8));
             Require(!panel.Visible && Visited("bleach-green"), "Map visit is not an inspection");
             PressKey(Key.F);
             var time = world.WorldTime;
@@ -98,9 +98,15 @@ public partial class BleachGreenSmokeCheck : Node
         Click(new(2240, 380));
         await Frames();
         Require(walk.Rejected && !walk.Active, "No shortcut through the water");
-        await Walk(new(2552, 308));
+        await Walk(new(2552, 336));
         await Walk(green);
         Require(Visited("bleach-green") && !Visited("redwick") && Pieces() == 0, "Green alone on map");
+        var basket = main.GetNode<Node2D>("BleachGreen/Basket").GlobalPosition;
+        var start = seeker.GlobalPosition;
+        Click(basket);
+        await Frames();
+        Require(walk.Rejected && !walk.Active && seeker.GlobalPosition == start,
+            "The basket is a landmark, not a walking destination");
         string arrival = Capture();
         await Inspect(true, 1);
         await Inspect(true, 1);
@@ -151,7 +157,7 @@ public partial class BleachGreenSmokeCheck : Node
 
         async Task BackToKit()
         {
-            await Walk(new(2552, 308));
+            await Walk(new(2552, 336));
             foreach (var point in bank.Reverse()) { await Walk(point); }
             PressKey(Key.F);
             await Frames();
