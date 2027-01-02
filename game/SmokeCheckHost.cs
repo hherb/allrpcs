@@ -479,6 +479,7 @@ internal static class SmokeCheckHost
         Check<ShrineSignalSmokeCheck>("ShrineBasket", "ALLRPCS_SHRINE_SIGNAL_CHECK"),
         Check<ValeRoadBookSmokeCheck>("ValeRoadBook", "ALLRPCS_VALE_ROAD_BOOK_CHECK"),
         Check<BleachGreenSmokeCheck>("BleachGreen", "ALLRPCS_BLEACH_GREEN_CHECK"),
+        Check<ClerksWindowSmokeCheck>("ClerksWindow", "ALLRPCS_CLERKS_WINDOW_CHECK"),
         Check<SeekerClickWalkSmokeCheck>("SeekerClickWalk", "ALLRPCS_CLICK_WALK_CHECK"),
         Check<ExplorationReadingPauseSmokeCheck>("ExplorationReadingPause", "ALLRPCS_EXPLORATION_READING_PAUSE_CHECK"),
         Check<ExplorationDebugOverlaySmokeCheck>("ExplorationReadingPause", "ALLRPCS_EXPLORATION_DEBUG_OVERLAY_CHECK"),
