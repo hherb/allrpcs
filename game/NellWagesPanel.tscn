@@ -151,6 +151,33 @@ offset_bottom = 168.0
 theme_override_colors/font_color = Color(0.09, 0.24, 0.23, 1)
 theme_override_font_sizes/font_size = 19
 
+[node name="Order" type="Panel" parent="Shade/Card"]
+visible = false
+offset_left = 717.0
+offset_top = 28.0
+offset_right = 960.0
+offset_bottom = 212.0
+theme_override_styles/panel = SubResource("paper")
+
+[node name="Title" type="Label" parent="Shade/Card/Order"]
+offset_left = 23.0
+offset_top = 15.0
+offset_right = 224.0
+offset_bottom = 38.0
+theme_override_colors/font_color = Color(0.51, 0.17, 0.11, 1)
+theme_override_font_sizes/font_size = 14
+text = "BY ORDER OF THE WATCH"
+
+[node name="Excerpt" type="Label" parent="Shade/Card/Order"]
+offset_left = 23.0
+offset_top = 55.0
+offset_right = 224.0
+offset_bottom = 164.0
+theme_override_colors/font_color = Color(0.17, 0.17, 0.12, 1)
+theme_override_font_sizes/font_size = 19
+text = "“Bar the carter, Orin’s son, from the village.”"
+autowrap_mode = 3
+
 [node name="Choices" type="HBoxContainer" parent="Shade/Card"]
 offset_left = 32.0
 offset_top = 230.0
@@ -166,6 +193,20 @@ text = "Name Kit as witness"
 [node name="Protect" type="Button" parent="Shade/Card/Choices"]
 size_flags_horizontal = 3
 text = "Keep Kit’s name out"
+
+[node name="Nail" type="Button" parent="Shade/Card/Choices"]
+visible = false
+size_flags_horizontal = 3
+text = "Whose blood?"
+
+[node name="Share" type="Button" parent="Shade/Card/Choices"]
+visible = false
+size_flags_horizontal = 3
+
+[node name="Wages" type="Button" parent="Shade/Card/Choices"]
+visible = false
+size_flags_horizontal = 3
+text = "Nell’s wages"
 
 [node name="Wagon" type="Button" parent="Shade/Card/Choices"]
 size_flags_horizontal = 3

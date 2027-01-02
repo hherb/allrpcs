@@ -117,7 +117,10 @@ release hardening. Give players reasons to leave the square and return with a di
 - [x] Compare the wash tally with Sera’s notebook and ask her about first bell and noon at Redwick.
   - [First Bell and Noon](docs/superpowers/evidence/sera-two-accounts.md) reached main
     through [PR #518](https://github.com/hherb/allrpcs/pull/518) on 2027-01-02.
-- [ ] Find the order barring Orin’s son in the square and choose whether to post the Seeker’s account.
+- [x] Find the order barring Orin’s son in the square and choose whether to post the Seeker’s account.
+  - [The watch order](docs/superpowers/evidence/square-exclusion-order.md) reached main in
+    [PR #519](https://github.com/hherb/allrpcs/pull/519) on 2027-01-02.
+- [ ] Ask Orin about the loose nail and choose whether to tell him about Sera or show the posted account.
 
 ## Phase 1 — Exploration
 
