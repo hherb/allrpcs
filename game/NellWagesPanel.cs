@@ -7,7 +7,7 @@ using Point = System.Numerics.Vector2;
 
 namespace Allrpcs.Game;
 
-/// <summary>Orin can take a statement about Nell without starting the clinical consultation.</summary>
+/// <summary>Orin's optional square conversations, separate from the clinical consultation.</summary>
 public partial class NellWagesPanel : CanvasLayer
 {
     private const float Reach = OpeningRegionSageConsultationInputCoordinator.ConsultationRangePixels;
@@ -20,6 +20,10 @@ public partial class NellWagesPanel : CanvasLayer
     private ControlSettingsController controls = null!;
     private Label lead = null!, words = null!, note = null!, status = null!;
     private Button nameKit = null!, protect = null!, wagon = null!, leave = null!;
+    private Button nail = null!, share = null!, wages = null!;
+    private Label heading = null!;
+    private Control slip = null!, order = null!;
+    private OrinWatchOrder? watch;
     private Action? otherNews;
     private Button[] choices = [];
     private JournalSnapshot? lastJournal;
@@ -42,6 +46,9 @@ public partial class NellWagesPanel : CanvasLayer
         controls = GetNode<ControlSettingsController>("../ControlSettingsController");
         lead = GetNode<Label>("../CommandOverlay/Panel/NellLead");
         var card = GetNode<Control>("Shade/Card");
+        heading = card.GetNode<Label>("Heading");
+        slip = card.GetNode<Control>("Slip");
+        order = card.GetNode<Control>("Order");
         words = card.GetNode<Label>("Words");
         status = card.GetNode<Label>("Status");
         note = card.GetNode<Label>("Slip/Witness");
@@ -49,6 +56,12 @@ public partial class NellWagesPanel : CanvasLayer
         protect = card.GetNode<Button>("Choices/Protect");
         wagon = card.GetNode<Button>("Choices/Wagon");
         leave = card.GetNode<Button>("Choices/Leave");
+        nail = card.GetNode<Button>("Choices/Nail");
+        share = card.GetNode<Button>("Choices/Share");
+        wages = card.GetNode<Button>("Choices/Wages");
+        nail.Pressed += () => AskAboutOrder(nail);
+        share.Pressed += () => AskAboutOrder(share);
+        wages.Pressed += OpenWages;
         nameKit.Pressed += () => Answer(NellWages.Named);
         protect.Pressed += () => Answer(NellWages.Protected);
         leave.Pressed += Close;
@@ -93,16 +106,60 @@ public partial class NellWagesPanel : CanvasLayer
     {
         if (Visible) { return true; }
         var state = Current();
-        if (state == WageAccount.Unavailable || !InRange || patient.Testimony is not null) { return false; }
+        if (!InRange || patient.Testimony is not null || journal.Journal is not { } current) { return false; }
+        var topic = OrinWatchOrder.Read(current, orin);
+        if (topic is null && state == WageAccount.Unavailable) { return false; }
         otherNews = tellLastLoad;
         seeker.SuspendForModal(this);
         Show();
-        Present(state, false);
+        if (topic is null) { Present(state, false); }
+        else { PresentOrder(topic); }
         return true;
+    }
+
+    private void PresentOrder(OrinWatchOrder topic)
+    {
+        watch = topic;
+        heading.Text = "ORIN   /   The watch order";
+        slip.Visible = nameKit.Visible = protect.Visible = false;
+        order.Visible = nail.Visible = true;
+        wages.Visible = Current() != WageAccount.Unavailable;
+        share.Visible = topic.News is not null;
+        share.Text = topic.Told ? "Hear his reply again"
+            : topic.News == OrinWatchOrder.Posted ? "Show my posted note" : "Tell him about Sera";
+        wagon.Text = "The wagon";
+        leave.Text = "Leave";
+        choices = new[] { nail, share, wages, wagon, leave }.Where(button => button.Visible).ToArray();
+        words.Text = topic.Opening;
+        status.Text = "Ask Orin";
+        leave.GrabFocus();
+    }
+
+    private void AskAboutOrder(Button button)
+    {
+        if (!Visible || !button.Visible || !InRange || patient.Testimony is not null || watch is null
+            || journal.Journal is not { } before || OrinWatchOrder.Read(before, orin) != watch) { return; }
+        string? reply = button == nail ? OrinWatchOrder.Nail : watch.News;
+        if (reply is null || !TryRecord(before, reply)) { return; }
+        PresentOrder(OrinWatchOrder.Read(journal.Journal!, orin)!);
+        words.Text = reply;
+        status.Text = ReferenceEquals(before, journal.Journal) ? "Already in Testimony" : "Added to Testimony";
+    }
+
+    private void OpenWages()
+    {
+        if (!Visible || !wages.Visible || !InRange || patient.Testimony is not null
+            || Current() == WageAccount.Unavailable) { return; }
+        Present(Current(), false);
     }
 
     private void Present(WageAccount state, bool justAnswered)
     {
+        watch = null;
+        heading.Text = "ORIN   /   Nell’s wages";
+        slip.Visible = true;
+        order.Visible = nail.Visible = share.Visible = wages.Visible = false;
+        wagon.Text = "Ask about the wagon";
         bool pending = state == WageAccount.Undecided;
         bool named = state == WageAccount.KitNamed;
         nameKit.Visible = protect.Visible = pending;
@@ -120,8 +177,13 @@ public partial class NellWagesPanel : CanvasLayer
 
     private void Answer(string reply)
     {
-        if (!Visible || !InRange || patient.Testimony is not null || journal.Journal is not { } before
+        if (!Visible || watch is not null || !InRange || patient.Testimony is not null || journal.Journal is not { } before
             || Current() != WageAccount.Undecided) { return; }
+        if (TryRecord(before, reply)) { Present(Current(), true); }
+    }
+
+    private bool TryRecord(JournalSnapshot before, string reply)
+    {
         var dialogue = GetNode<DialogueEventController>("../DialogueEventController");
         var delivery = new DialogueDelivery(new DialogueUtterance(orin, reply), DialogueDeliveryMode.OrdinarySpeech);
         var source = sage.GlobalPosition;
@@ -132,9 +194,9 @@ public partial class NellWagesPanel : CanvasLayer
             || !journal.TryReplace(before, HeardTestimonyTransition.Record(before, speech)))
         {
             status.Text = "Couldn’t record Orin’s reply. Try again.";
-            return;
+            return false;
         }
-        Present(Current(), true);
+        return true;
     }
 
     private void OnWagon()

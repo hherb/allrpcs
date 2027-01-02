@@ -58,6 +58,8 @@ The closure record merged in [PR #516](https://github.com/hherb/allrpcs/pull/516
 after the owner merged [PR #517](https://github.com/hherb/allrpcs/pull/517) at `b26c4e3a`.
 [First Bell and Noon at Redwick](docs/superpowers/evidence/sera-two-accounts.md) closed on
 2027-01-02 when [PR #518](https://github.com/hherb/allrpcs/pull/518) merged at `5000a270`.
+The [watch order](docs/superpowers/evidence/square-exclusion-order.md) closed on 2027-01-02
+when [PR #519](https://github.com/hherb/allrpcs/pull/519) merged at `7c33ee76`.
 
 The ending-screen correction (#458) is owner-merged as [PR #495](https://github.com/hherb/allrpcs/pull/495)
 on 2026-12-06. Final PR CI passed all four jobs (378 Godot passes, zero failures, three
@@ -95,28 +97,28 @@ The previously blocked native shutdown follow-up is [#496](https://github.com/hh
 <!-- active-slice:start -->
 ## Next bounded slice
 
-**square-exclusion-order — The watch order in the village square** (in_progress).
+**orin-watch-order — Orin and the loose nail** (in_progress).
 
-Roadmap item: - [ ] Find the order barring Orin’s son in the square and choose whether to post the
-Seeker’s account.
+Roadmap item: - [ ] Ask Orin about the loose nail and choose whether to tell him about Sera or show
+the posted account.
 
-Missing deliverable: A readable notice in the square and an optional visible counterstatement based
-on Sera’s actual words at Redwick.
+Missing deliverable: An optional encounter at the square revealing who tried to pull the nail and
+how Orin responds to private news or a public challenge.
 
-Implemented on play/square-exclusion-order for owner review. The north side of the square holds the
-notice. After hearing Sera’s answer about the square, the Seeker can pin a signed account or leave
-it untouched.
+Implemented on play/orin-watch-order for owner review. Read the order, then use K at Orin. Opening
+the encounter or posting alone does not tell him. The wagon, wage choice and clinical consultation
+remain available.
 
-Done when: In Main verify approach, both discovery orders, a locked and a deferred posting, explicit
-posting, a single retained copy and correct visible state across restores.
+Done when: In Main verify silence, private and posted replies including a later posting, retained
+testimony without duplicates, restoration and access to earlier topics.
 
 Expected outputs:
 
-- `game/SquareOrderSmokeCheck.cs`
-- `docs/superpowers/evidence/square-exclusion-order.md`
+- `game/OrinWatchOrderSmokeCheck.cs`
+- `docs/superpowers/evidence/orin-watch-order.md`
 
-Boundary: One optional square artifact. Do not lift the order, speak for Sera, diagnose Nell, change
-Orin’s controls, alter accepted terrain, or change the save format.
+Boundary: Conversation only. No automatic posting, change to the order, witness choice, treatment,
+geography, artwork or save format.
 <!-- active-slice:end -->
 
 ## Verification and local exceptions

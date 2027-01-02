@@ -2,7 +2,7 @@
 
 2 January 2027, Sydney. The owner requested the next slice after
 [First Bell and Noon at Redwick](https://github.com/hherb/allrpcs/pull/518).
-The new square encounter is open for review.
+The notice gives the Seeker a choice about challenging the watch.
 
 ## Play it
 
@@ -51,3 +51,13 @@ a whisper and an unheard answer. The build, changed-file formatting, 6,204
 wages, reading pause and click walking). Some checks logged an ObjectDB
 warning at shutdown. The 1280 × 720 preview used an offscreen viewport and
 synthetic focus events, not a human playtest.
+
+## Closure, 2 January 2027 (Sydney)
+
+The owner requested review and merge of [PR #519](https://github.com/hherb/allrpcs/pull/519).
+Main at `7c33ee76` has the same tree as reviewed head `78d68bbd`. The
+[verification record](https://github.com/hherb/allrpcs/pull/519#issuecomment-8294851212)
+and [PR checks](https://github.com/hherb/allrpcs/actions/runs/53216355472)
+cover 219 local stages, 6,204 .NET tests, 392 Godot passes and three passing
+quarantined checks. Close discovery, optional posting and restoration of the
+second sheet. Posting neither lifts the order nor tells Orin.

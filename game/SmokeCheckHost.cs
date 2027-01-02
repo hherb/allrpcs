@@ -474,6 +474,7 @@ internal static class SmokeCheckHost
         Check<KitNorthBankSmokeCheck>("KitNorthBank", "ALLRPCS_KIT_NORTH_BANK_CHECK"),
         Check<KitWitnessNewsSmokeCheck>("KitNorthBank", "ALLRPCS_KIT_WITNESS_NEWS_CHECK"),
         Check<NellWagesSmokeCheck>("NellWages", "ALLRPCS_NELL_WAGES_CHECK"),
+        Check<OrinWatchOrderSmokeCheck>("NellWages", "ALLRPCS_ORIN_WATCH_ORDER_CHECK"),
         Check<SquareOrderSmokeCheck>("SquareOrder", "ALLRPCS_SQUARE_ORDER_CHECK"),
         Check<SeekerClickWalkSmokeCheck>("SeekerClickWalk", "ALLRPCS_CLICK_WALK_CHECK"),
         Check<ExplorationReadingPauseSmokeCheck>("ExplorationReadingPause", "ALLRPCS_EXPLORATION_READING_PAUSE_CHECK"),

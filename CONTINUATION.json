@@ -1500,6 +1500,16 @@
           "sha256": "a58fee1154591c2f984fefc144f066a5cee49c6707e9ac87a9ecd02020829caf"
         }
       ]
+    },
+    {
+      "id": "square-exclusion-order",
+      "reason": "Owner requested review and merge of PR #519, now on main at 7c33ee76 on 2027-01-02. Close the watch order, optional posting, safe deferral and saved second sheet.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/square-exclusion-order.md",
+          "sha256": "7cfc88b462fafe9233d484aafdfcae0481d65446a718acb6ea43010069d1b9e9"
+        }
+      ]
     }
   ],
   "closed_workstreams": [
@@ -2294,6 +2304,16 @@
           "sha256": "a58fee1154591c2f984fefc144f066a5cee49c6707e9ac87a9ecd02020829caf"
         }
       ]
+    },
+    {
+      "id": "square-exclusion-order",
+      "reason": "Owner requested review and merge of PR #519, now on main at 7c33ee76 on 2027-01-02. Close the watch order, optional posting, safe deferral and saved second sheet.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/square-exclusion-order.md",
+          "sha256": "7cfc88b462fafe9233d484aafdfcae0481d65446a718acb6ea43010069d1b9e9"
+        }
+      ]
     }
   ],
   "reopenings": [
@@ -2726,20 +2746,20 @@
     }
   ],
   "active_slice": {
-    "id": "square-exclusion-order",
-    "title": "The watch order in the village square",
+    "id": "orin-watch-order",
+    "title": "Orin and the loose nail",
     "status": "in_progress",
-    "workstream": "square-exclusion-order",
-    "authority_status": "owner_requested_next_play_first_slice_after_pr_518_2027-01-02",
-    "roadmap_item": "- [ ] Find the order barring Orin’s son in the square and choose whether to post the Seeker’s account.",
-    "missing_deliverable": "A readable notice in the square and an optional visible counterstatement based on Sera’s actual words at Redwick.",
-    "instructions": "Implemented on play/square-exclusion-order for owner review. The north side of the square holds the notice. After hearing Sera’s answer about the square, the Seeker can pin a signed account or leave it untouched.",
-    "completion_condition": "In Main verify approach, both discovery orders, a locked and a deferred posting, explicit posting, a single retained copy and correct visible state across restores.",
+    "workstream": "orin-watch-order",
+    "authority_status": "owner_requested_next_play_first_slice_after_pr_519_2027-01-02",
+    "roadmap_item": "- [ ] Ask Orin about the loose nail and choose whether to tell him about Sera or show the posted account.",
+    "missing_deliverable": "An optional encounter at the square revealing who tried to pull the nail and how Orin responds to private news or a public challenge.",
+    "instructions": "Implemented on play/orin-watch-order for owner review. Read the order, then use K at Orin. Opening the encounter or posting alone does not tell him. The wagon, wage choice and clinical consultation remain available.",
+    "completion_condition": "In Main verify silence, private and posted replies including a later posting, retained testimony without duplicates, restoration and access to earlier topics.",
     "outputs": [
-      "game/SquareOrderSmokeCheck.cs",
-      "docs/superpowers/evidence/square-exclusion-order.md"
+      "game/OrinWatchOrderSmokeCheck.cs",
+      "docs/superpowers/evidence/orin-watch-order.md"
     ],
-    "boundary": "One optional square artifact. Do not lift the order, speak for Sera, diagnose Nell, change Orin’s controls, alter accepted terrain, or change the save format."
+    "boundary": "Conversation only. No automatic posting, change to the order, witness choice, treatment, geography, artwork or save format."
   },
   "deferred_slices": [
     {
