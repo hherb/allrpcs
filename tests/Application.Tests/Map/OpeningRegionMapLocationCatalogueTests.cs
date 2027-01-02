@@ -18,6 +18,7 @@ public sealed class OpeningRegionMapLocationCatalogueTests
         "abandoned-wagon",
         "closed-deeper-forest-path",
         "redwick",
+        "bleach-green",
     ];
 
     [Fact]
@@ -41,6 +42,7 @@ public sealed class OpeningRegionMapLocationCatalogueTests
                 "Abandoned Wagon",
                 "Closed Forest Path",
                 "Redwick",
+                "Bleach Green",
             ],
             catalogue.Locations.Select(location => location.DisplayLabel));
     }

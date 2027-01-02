@@ -1530,6 +1530,16 @@
           "sha256": "6fea6edd78f931ac87fa917da65d426099a4d479ccb2ddb72f4bca396d56fd82"
         }
       ]
+    },
+    {
+      "id": "vale-road-book",
+      "reason": "Owner requested review and merge of PR #522, now on main at 0f88d242 on 2027-01-02. Close Vale’s written request, both leads, deferral and the single saved address.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/vale-road-book.md",
+          "sha256": "bc8d19594851abd5b67069a75f6b036c8815c4bdfe32a7d2c19015a73fdfe7f2"
+        }
+      ]
     }
   ],
   "closed_workstreams": [
@@ -2354,6 +2364,16 @@
           "sha256": "6fea6edd78f931ac87fa917da65d426099a4d479ccb2ddb72f4bca396d56fd82"
         }
       ]
+    },
+    {
+      "id": "vale-road-book",
+      "reason": "Owner requested review and merge of PR #522, now on main at 0f88d242 on 2027-01-02. Close Vale’s written request, both leads, deferral and the single saved address.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/vale-road-book.md",
+          "sha256": "bc8d19594851abd5b67069a75f6b036c8815c4bdfe32a7d2c19015a73fdfe7f2"
+        }
+      ]
     }
   ],
   "reopenings": [
@@ -2786,20 +2806,20 @@
     }
   ],
   "active_slice": {
-    "id": "vale-road-book",
-    "title": "Vale’s road book",
+    "id": "bleach-green",
+    "title": "Bleach Green and the split tally",
     "status": "in_progress",
-    "workstream": "vale-road-book",
-    "authority_status": "owner_requested_next_play_first_slice_after_pr_521_2027-01-02",
-    "roadmap_item": "- [ ] Find Vale’s road book at the southern fork and choose where to leave a letter for the carter.",
-    "missing_deliverable": "A courier’s written request with two selectable destinations: the wagon after inspecting the strap, or the shrine bridge after reading the basket tag.",
-    "instructions": "Implemented on play/vale-road-book for owner review. Check either road first, preview the cost of each address and leave the line blank or write one direction in ink.",
-    "completion_condition": "Walk to the fork in Main, prove both gates and both choices with real discoveries, cancel and defer safely, then verify one saved entry and correct behaviour on rewind.",
+    "workstream": "bleach-green",
+    "authority_status": "owner_requested_next_play_first_slice_after_pr_522_2027-01-02",
+    "roadmap_item": "- [ ] Walk the Bleach Green loop from the north bank to the Redwick road and ask Kit about a split tally.",
+    "missing_deliverable": "A through path around the head of the water, a mapped drying ground and two physical clues that give Kit a new question.",
+    "instructions": "Implemented on play/bleach-green for owner review. Reach the green from either side and inspect the rack and basket in either order. Both halves unlock the new question for Kit.",
+    "completion_condition": "Walk the loop both ways, verify map and discovery boundaries, hear the optional answer and restore partial and complete progress.",
     "outputs": [
-      "game/ValeRoadBookSmokeCheck.cs",
-      "docs/superpowers/evidence/vale-road-book.md"
+      "game/BleachGreenSmokeCheck.cs",
+      "docs/superpowers/evidence/bleach-green.md"
     ],
-    "boundary": "Written encounter only. No character art promotion, private role disclosure, automatic delivery, changed shrine signal, treatment, geography or save schema."
+    "boundary": "Travel extension and one new topic only. Retain the original scenario anchors, channel and existing artwork. No new crossing, change to wages, clinical inference or save schema."
   },
   "deferred_slices": [
     {

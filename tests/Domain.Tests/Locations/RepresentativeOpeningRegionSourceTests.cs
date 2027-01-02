@@ -6,6 +6,19 @@ namespace Allrpcs.Domain.Tests.Locations;
 public sealed class RepresentativeOpeningRegionSourceTests
 {
     [Fact]
+    public void BleachGreenJoinsTheNorthBankAndTheMarketWithoutMovingTheOriginalSites()
+    {
+        var original = RepresentativeOpeningRegionSource.Create();
+        var travel = RepresentativeOpeningRegionSource.WithBleachGreen(original);
+        Assert.True(OpeningRegionContinuityPolicy.IsContinuous(travel));
+        Assert.Equal(original.Locations, travel.Locations.Take(original.Locations.Count));
+        Assert.Equal(original.Connections, travel.Connections.Take(original.Connections.Count));
+        Assert.True(HasConnection(travel, "stream", "bleach-green"));
+        Assert.True(HasConnection(travel, "bleach-green", "redwick"));
+        Assert.True(HasConnection(travel, "redwick", "healer-garden"));
+    }
+
+    [Fact]
     public void RedwickAddsAThroughRouteWithoutReplacingTheOpeningRegion()
     {
         var original = RepresentativeOpeningRegionSource.Create();

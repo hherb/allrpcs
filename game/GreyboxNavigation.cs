@@ -21,6 +21,21 @@ public partial class GreyboxNavigation : NavigationRegion2D
         (JunctionSizePixels / 2.0f) - OpeningJunctionPivotPixels,
         (JunctionSizePixels / 2.0f) - OpeningJunctionPivotPixels);
     private const float HalfPathWidthPixels = OpeningRegionLayoutGeometry.PathWidthPixels / 2.0f;
+    // One centreline for the trail paint, body boundary and inset click grid.
+    // It goes around the water and joins the east road west of the houses.
+    private static readonly Vector2[] GreenTrail =
+    [
+        new(1856, 392),
+        new(2048, 236),
+        new(2232, 190),
+        new(2400, 218),
+        new(2552, 308),
+        OpeningRegionProjectionSource.BleachGreen,
+        new(2544, 456),
+        new(2456, 540),
+        new(2440, 724),
+        new(2464, 900)
+    ];
     private static readonly int ColumnCount = (int)(
         OpeningRegionLayoutGeometry.WorldWidthPixels
         / OpeningRegionLayoutGeometry.RouteCellSizePixels);
@@ -121,6 +136,19 @@ public partial class GreyboxNavigation : NavigationRegion2D
         lane.Material = edge;
         lane.ZIndex = -75;
         AddChild(lane);
+        AddChild(new Line2D
+        {
+            Name = "BleachGreenTrail",
+            Points = GreenTrail,
+            Width = OpeningRegionLayoutGeometry.PathWidthPixels,
+            JointMode = Line2D.LineJointMode.Round,
+            BeginCapMode = Line2D.LineCapMode.Round,
+            Texture = StraightPathTexture,
+            TextureMode = Line2D.LineTextureMode.Tile,
+            TextureRepeat = TextureRepeatEnum.Enabled,
+            Material = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/bleach-green-trail.gdshader") },
+            ZIndex = -76
+        });
     }
 
     private void AddRoutePresentation()
@@ -637,6 +665,13 @@ public partial class GreyboxNavigation : NavigationRegion2D
         AddRouteCells(cells, OpeningRegionLayoutGeometry.Anchors["village-square"], market, halfWidthPixels);
         AddRouteCells(cells, market, OpeningRegionLayoutGeometry.Anchors["healer-garden"], halfWidthPixels);
         float margin = addAnchorClearance ? OpeningRegionProjectionSource.MinimumPathClearancePixels : 0.0f;
+        for (int i = 1; i < GreenTrail.Length; i++)
+        {
+            AddRouteCells(cells, GreenTrail[i - 1], GreenTrail[i], halfWidthPixels);
+        }
+        var green = OpeningRegionProjectionSource.BleachGreen;
+        AddAreaCells(cells, green.X - 200 + margin, green.Y - 84 + margin,
+            green.X + 200 - margin, green.Y + 84 - margin);
         // The east road must not introduce a horizontal collision edge inside the
         // square. The authored SquareTop wall owns contact, not the route grid.
         var square = OpeningRegionVillageTransitionGeometry.VillageSquareBounds;

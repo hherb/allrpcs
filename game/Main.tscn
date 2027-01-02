@@ -1,4 +1,4 @@
-[gd_scene load_steps=262 format=3]
+[gd_scene load_steps=263 format=3]
 
 [ext_resource type="Script" path="res://Main.cs" id="1_main"]
 [ext_resource type="Script" path="res://Seeker.cs" id="2_seeker"]
@@ -449,6 +449,7 @@
 [ext_resource type="PackedScene" path="res://SquareOrder.tscn" id="square_order"]
 [ext_resource type="PackedScene" path="res://ShrineBasket.tscn" id="shrine_basket"]
 [ext_resource type="PackedScene" path="res://ValeRoadBook.tscn" id="vale_book"]
+[ext_resource type="PackedScene" path="res://BleachGreen.tscn" id="bleach_green"]
 [ext_resource type="Script" path="res://SeekerClickWalk.cs" id="click_walk"]
 [ext_resource type="Script" path="res://ExplorationReadingPause.cs" id="reading_pause"]
 
@@ -3900,6 +3901,8 @@ position = Vector2(632, 548)
 
 [node name="ValeRoadBook" parent="." instance=ExtResource("vale_book")]
 position = Vector2(1500, 1400)
+
+[node name="BleachGreen" parent="." instance=ExtResource("bleach_green")]
 
 [node name="SeekerClickWalk" type="Node2D" parent="."]
 script = ExtResource("click_walk")
