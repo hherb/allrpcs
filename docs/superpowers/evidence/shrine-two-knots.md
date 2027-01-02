@@ -2,7 +2,7 @@
 
 2 January 2027, Sydney. The owner requested the next slice after
 [Orin and the loose nail](https://github.com/hherb/allrpcs/pull/520).
-This optional exploration encounter is open for review.
+This optional exploration encounter connects Redwick to the shrine road.
 
 ## Play the route
 
@@ -53,3 +53,13 @@ checks passed: the signal, Orin, the watch order, reading pause, click
 walking and both Redwick round trips. Some runs printed ObjectDB warnings
 on exit. The 1280 × 720 preview used a review camera, synthetic focus and
 hidden unrelated overlays. It is not a human playtest.
+
+## Closure, 2 January 2027 (Sydney)
+
+The owner requested review and merge of [PR #521](https://github.com/hherb/allrpcs/pull/521).
+Main at `1c2049a1` matches the tested tree of `c8771d60`. The
+[verification record](https://github.com/hherb/allrpcs/pull/521#issuecomment-8297961208)
+and [PR checks](https://github.com/hherb/allrpcs/actions/runs/53236830386)
+cover 219 local stages, 6,211 .NET tests, 394 Godot passes and three passing
+quarantined cases. Close the basket, the reversible first knot and the
+completed signal. No delivery or reunion is implied.

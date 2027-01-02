@@ -123,7 +123,10 @@ release hardening. Give players reasons to leave the square and return with a di
 - [x] Ask Orin about the loose nail and choose whether to tell him about Sera or show the posted account.
   - [Orin and the loose nail](docs/superpowers/evidence/orin-watch-order.md) reached main
     in [PR #520](https://github.com/hherb/allrpcs/pull/520) on 2027-01-02.
-- [ ] Find the carter’s basket on the shrine road and choose whether to answer the Redwick signal.
+- [x] Find the carter’s basket on the shrine road and choose whether to answer the Redwick signal.
+  - [Two knots on the shrine road](docs/superpowers/evidence/shrine-two-knots.md)
+    reached main in [PR #521](https://github.com/hherb/allrpcs/pull/521) on 2027-01-02.
+- [ ] Find Vale’s road book at the southern fork and choose where to leave a letter for the carter.
 
 ## Phase 1 — Exploration
 
