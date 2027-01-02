@@ -66,6 +66,8 @@ when [PR #520](https://github.com/hherb/allrpcs/pull/520) merged at `76a3b7e5`.
 2027-01-02 when [PR #521](https://github.com/hherb/allrpcs/pull/521) merged at `1c2049a1`.
 [Vale’s road book](docs/superpowers/evidence/vale-road-book.md) closed on 2027-01-02
 when [PR #522](https://github.com/hherb/allrpcs/pull/522) merged at `0f88d242`.
+[Bleach Green and the split tally](docs/superpowers/evidence/bleach-green.md) closed on
+2027-01-02 when [PR #523](https://github.com/hherb/allrpcs/pull/523) merged at `38e5ad66`.
 
 The ending-screen correction (#458) is owner-merged as [PR #495](https://github.com/hherb/allrpcs/pull/495)
 on 2026-12-06. Final PR CI passed all four jobs (378 Godot passes, zero failures, three
@@ -103,27 +105,27 @@ The previously blocked native shutdown follow-up is [#496](https://github.com/hh
 <!-- active-slice:start -->
 ## Next bounded slice
 
-**bleach-green — Bleach Green and the split tally** (in_progress).
+**clerks-window — The clerk’s window at Redwick** (in_progress).
 
-Roadmap item: - [ ] Walk the Bleach Green loop from the north bank to the Redwick road and ask Kit
-about a split tally.
+Roadmap item: - [ ] Question the Redwick wage clerk about the split tally and choose where to leave
+Nell’s claim.
 
-Missing deliverable: A through path around the head of the water, a mapped drying ground and two
-physical clues that give Kit a new question.
+Missing deliverable: A clerk who answers from the west window, explains the missing half and offers
+a signed wage claim with a private or public destination.
 
-Implemented on play/bleach-green for owner review. Reach the green from either side and inspect the
-rack and basket in either order. Both halves unlock the new question for Kit.
+Implemented on play/clerks-window for owner review. Ask about the charge first or bring both
+observations and Kit’s testimony. Compare the private and public claim before deciding.
 
-Done when: Walk the loop both ways, verify map and discovery boundaries, hear the optional answer
-and restore partial and complete progress.
+Done when: Reach the window in Main, check both evidence gates, defer or confirm either destination,
+and verify the statement, notice and testimony on return and rewind.
 
 Expected outputs:
 
-- `game/BleachGreenSmokeCheck.cs`
-- `docs/superpowers/evidence/bleach-green.md`
+- `game/ClerksWindowSmokeCheck.cs`
+- `docs/superpowers/evidence/clerks-window.md`
 
-Boundary: Travel extension and one new topic only. Retain the original scenario anchors, channel and
-existing artwork. No new crossing, change to wages, clinical inference or save schema.
+Boundary: One authored exchange behind an existing window. No character art promotion, new
+navigation, outing Kit, automatic payment, clinical change or save schema change.
 <!-- active-slice:end -->
 
 ## Verification and local exceptions

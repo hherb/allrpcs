@@ -68,3 +68,12 @@ destination (2800, 300). The trail now approaches the rack from farther
 south and the apron stops at the basket’s edge. The unchanged Healer
 command check and the green walk both passed after the fix. The latter
 now also rejects a ground click on the basket itself.
+
+## Closure, 2 January 2027 (Sydney)
+
+The owner requested review and merge of [PR #523](https://github.com/hherb/allrpcs/pull/523).
+Main at `38e5ad66` matches the reviewed tree of `445b4a12`. All 219
+[local stages](https://github.com/hherb/allrpcs/pull/523#issuecomment-8304280320)
+and all four [PR jobs](https://github.com/hherb/allrpcs/actions/runs/53275693435)
+passed. Close the walking loop, map visit, two inspections and Kit’s
+optional reply. Kit did not establish who took the clerk’s half.

@@ -1540,6 +1540,16 @@
           "sha256": "bc8d19594851abd5b67069a75f6b036c8815c4bdfe32a7d2c19015a73fdfe7f2"
         }
       ]
+    },
+    {
+      "id": "bleach-green",
+      "reason": "Owner requested review and merge of PR #523, now on main at 38e5ad66 on 2027-01-02. Close the north loop, green map visit, both tally halves and Kit’s account of the split.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/bleach-green.md",
+          "sha256": "429ae81c8d4af57d66077c42a350d5b323346ae8992856611e44d8c4a565a9dd"
+        }
+      ]
     }
   ],
   "closed_workstreams": [
@@ -2374,6 +2384,16 @@
           "sha256": "bc8d19594851abd5b67069a75f6b036c8815c4bdfe32a7d2c19015a73fdfe7f2"
         }
       ]
+    },
+    {
+      "id": "bleach-green",
+      "reason": "Owner requested review and merge of PR #523, now on main at 38e5ad66 on 2027-01-02. Close the north loop, green map visit, both tally halves and Kit’s account of the split.",
+      "evidence": [
+        {
+          "path": "docs/superpowers/evidence/bleach-green.md",
+          "sha256": "429ae81c8d4af57d66077c42a350d5b323346ae8992856611e44d8c4a565a9dd"
+        }
+      ]
     }
   ],
   "reopenings": [
@@ -2806,20 +2826,20 @@
     }
   ],
   "active_slice": {
-    "id": "bleach-green",
-    "title": "Bleach Green and the split tally",
+    "id": "clerks-window",
+    "title": "The clerk’s window at Redwick",
     "status": "in_progress",
-    "workstream": "bleach-green",
-    "authority_status": "owner_requested_next_play_first_slice_after_pr_522_2027-01-02",
-    "roadmap_item": "- [ ] Walk the Bleach Green loop from the north bank to the Redwick road and ask Kit about a split tally.",
-    "missing_deliverable": "A through path around the head of the water, a mapped drying ground and two physical clues that give Kit a new question.",
-    "instructions": "Implemented on play/bleach-green for owner review. Reach the green from either side and inspect the rack and basket in either order. Both halves unlock the new question for Kit.",
-    "completion_condition": "Walk the loop both ways, verify map and discovery boundaries, hear the optional answer and restore partial and complete progress.",
+    "workstream": "clerks-window",
+    "authority_status": "owner_requested_next_play_first_slice_after_pr_523_2027-01-02",
+    "roadmap_item": "- [ ] Question the Redwick wage clerk about the split tally and choose where to leave Nell’s claim.",
+    "missing_deliverable": "A clerk who answers from the west window, explains the missing half and offers a signed wage claim with a private or public destination.",
+    "instructions": "Implemented on play/clerks-window for owner review. Ask about the charge first or bring both observations and Kit’s testimony. Compare the private and public claim before deciding.",
+    "completion_condition": "Reach the window in Main, check both evidence gates, defer or confirm either destination, and verify the statement, notice and testimony on return and rewind.",
     "outputs": [
-      "game/BleachGreenSmokeCheck.cs",
-      "docs/superpowers/evidence/bleach-green.md"
+      "game/ClerksWindowSmokeCheck.cs",
+      "docs/superpowers/evidence/clerks-window.md"
     ],
-    "boundary": "Travel extension and one new topic only. Retain the original scenario anchors, channel and existing artwork. No new crossing, change to wages, clinical inference or save schema."
+    "boundary": "One authored exchange behind an existing window. No character art promotion, new navigation, outing Kit, automatic payment, clinical change or save schema change."
   },
   "deferred_slices": [
     {

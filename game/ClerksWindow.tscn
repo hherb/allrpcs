@@ -1,0 +1,202 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://ClerksWindow.cs" id="clerk"]
+[ext_resource type="Texture2D" path="res://art/runtime/objects/scrolls-03.png" id="sheet"]
+
+[sub_resource type="StyleBoxFlat" id="card"]
+bg_color = Color(0.066, 0.142, 0.15, 0.995)
+border_width_top = 3
+border_color = Color(0.90, 0.68, 0.36, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_left = 14
+corner_radius_bottom_right = 14
+shadow_size = 10
+shadow_color = Color(0.06, 0.04, 0.03, 0.5)
+
+[sub_resource type="StyleBoxFlat" id="paper"]
+bg_color = Color(0.975, 0.911, 0.765, 1)
+border_width_left = 5
+border_color = Color(0.62, 0.26, 0.13, 1)
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+
+[sub_resource type="StyleBoxFlat" id="button"]
+bg_color = Color(0.16, 0.28, 0.27, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="StyleBoxFlat" id="focus"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.82, 0.50, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[node name="ClerksWindow" type="Node2D"]
+script = ExtResource("clerk")
+
+[node name="Notice" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(22, -104)
+rotation = 0.08
+scale = Vector2(0.81, 0.81)
+z_index = -2
+texture = ExtResource("sheet")
+
+[node name="Prompt" type="Label" parent="."]
+visible = false
+z_index = 6
+offset_left = -120.0
+offset_top = 92.0
+offset_right = 120.0
+offset_bottom = 120.0
+horizontal_alignment = 1
+theme_override_constants/outline_size = 6
+theme_override_colors/font_outline_color = Color(0.11, 0.07, 0.04, 1)
+
+[node name="Conversation" type="CanvasLayer" parent="."]
+visible = false
+layer = 9
+
+[node name="Shade" type="ColorRect" parent="Conversation"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.02, 0.04, 0.03, 0.22)
+
+[node name="Card" type="Panel" parent="Conversation/Shade"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -500.0
+offset_right = 500.0
+offset_top = -371.0
+offset_bottom = -26.0
+theme_override_styles/panel = SubResource("card")
+
+[node name="Title" type="Label" parent="Conversation/Shade/Card"]
+offset_left = 34.0
+offset_top = 26.0
+offset_right = 548.0
+offset_bottom = 61.0
+theme_override_colors/font_color = Color(1, 0.816, 0.51, 1)
+theme_override_font_sizes/font_size = 23
+
+[node name="Words" type="Label" parent="Conversation/Shade/Card"]
+offset_left = 34.0
+offset_top = 75.0
+offset_right = 551.0
+offset_bottom = 204.0
+theme_override_colors/font_color = Color(1, 0.98, 0.91, 1)
+theme_override_font_sizes/font_size = 19
+autowrap_mode = 3
+
+[node name="Hint" type="Label" parent="Conversation/Shade/Card"]
+offset_left = 34.0
+offset_top = 212.0
+offset_right = 550.0
+offset_bottom = 254.0
+theme_override_colors/font_color = Color(0.95, 0.80, 0.56, 1)
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+
+[node name="Paper" type="Panel" parent="Conversation/Shade/Card"]
+offset_left = 577.0
+offset_top = 24.0
+offset_right = 968.0
+offset_bottom = 250.0
+theme_override_styles/panel = SubResource("paper")
+
+[node name="Heading" type="Label" parent="Conversation/Shade/Card/Paper"]
+offset_left = 26.0
+offset_top = 17.0
+offset_right = 373.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color(0.52, 0.20, 0.09, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="Text" type="Label" parent="Conversation/Shade/Card/Paper"]
+offset_left = 26.0
+offset_top = 54.0
+offset_right = 369.0
+offset_bottom = 211.0
+theme_override_colors/font_color = Color(0.18, 0.14, 0.09, 1)
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+
+[node name="Options" type="Control" parent="Conversation/Shade/Card"]
+offset_left = 33.0
+offset_top = 271.0
+offset_right = 968.0
+offset_bottom = 321.0
+
+[node name="Charge" type="Button" parent="Conversation/Shade/Card/Options"]
+visible = false
+offset_left = 0.0
+offset_right = 202.0
+offset_bottom = 50.0
+theme_override_styles/normal = SubResource("button")
+theme_override_styles/focus = SubResource("focus")
+text = "Why charge Nell?"
+
+[node name="Challenge" type="Button" parent="Conversation/Shade/Card/Options"]
+visible = false
+offset_left = 218.0
+offset_right = 492.0
+offset_bottom = 50.0
+theme_override_styles/normal = SubResource("button")
+theme_override_styles/focus = SubResource("focus")
+text = "Who took the other half?"
+
+[node name="Seal" type="Button" parent="Conversation/Shade/Card/Options"]
+visible = false
+offset_left = 0.0
+offset_right = 211.0
+offset_bottom = 50.0
+theme_override_styles/normal = SubResource("button")
+theme_override_styles/focus = SubResource("focus")
+text = "Preview sealed claim"
+
+[node name="Post" type="Button" parent="Conversation/Shade/Card/Options"]
+visible = false
+offset_left = 227.0
+offset_right = 450.0
+offset_bottom = 50.0
+theme_override_styles/normal = SubResource("button")
+theme_override_styles/focus = SubResource("focus")
+text = "Preview public claim"
+
+[node name="Back" type="Button" parent="Conversation/Shade/Card/Options"]
+visible = false
+offset_left = 0.0
+offset_right = 165.0
+offset_bottom = 50.0
+theme_override_styles/normal = SubResource("button")
+theme_override_styles/focus = SubResource("focus")
+text = "Go back"
+
+[node name="Confirm" type="Button" parent="Conversation/Shade/Card/Options"]
+visible = false
+offset_left = 500.0
+offset_right = 704.0
+offset_bottom = 50.0
+theme_override_styles/normal = SubResource("button")
+theme_override_styles/focus = SubResource("focus")
+text = "Seal the claim"
+
+[node name="Leave" type="Button" parent="Conversation/Shade/Card/Options"]
+visible = true
+offset_left = 753.0
+offset_right = 935.0
+offset_bottom = 50.0
+theme_override_styles/normal = SubResource("button")
+theme_override_styles/focus = SubResource("focus")
+text = "Leave"

@@ -129,7 +129,10 @@ release hardening. Give players reasons to leave the square and return with a di
 - [x] Find Vale’s road book at the southern fork and choose where to leave a letter for the carter.
   - [Vale’s road book](docs/superpowers/evidence/vale-road-book.md) reached main in
     [PR #522](https://github.com/hherb/allrpcs/pull/522) on 2027-01-02.
-- [ ] Walk the Bleach Green loop from the north bank to the Redwick road and ask Kit about a split tally.
+- [x] Walk the Bleach Green loop from the north bank to the Redwick road and ask Kit about a split tally.
+  - [Bleach Green](docs/superpowers/evidence/bleach-green.md) reached main in
+    [PR #523](https://github.com/hherb/allrpcs/pull/523) on 2027-01-02.
+- [ ] Question the Redwick wage clerk about the split tally and choose where to leave Nell’s claim.
 
 ## Phase 1 — Exploration
 
