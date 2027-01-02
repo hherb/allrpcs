@@ -476,6 +476,7 @@ internal static class SmokeCheckHost
         Check<NellWagesSmokeCheck>("NellWages", "ALLRPCS_NELL_WAGES_CHECK"),
         Check<OrinWatchOrderSmokeCheck>("NellWages", "ALLRPCS_ORIN_WATCH_ORDER_CHECK"),
         Check<SquareOrderSmokeCheck>("SquareOrder", "ALLRPCS_SQUARE_ORDER_CHECK"),
+        Check<ShrineSignalSmokeCheck>("ShrineBasket", "ALLRPCS_SHRINE_SIGNAL_CHECK"),
         Check<SeekerClickWalkSmokeCheck>("SeekerClickWalk", "ALLRPCS_CLICK_WALK_CHECK"),
         Check<ExplorationReadingPauseSmokeCheck>("ExplorationReadingPause", "ALLRPCS_EXPLORATION_READING_PAUSE_CHECK"),
         Check<ExplorationDebugOverlaySmokeCheck>("ExplorationReadingPause", "ALLRPCS_EXPLORATION_DEBUG_OVERLAY_CHECK"),

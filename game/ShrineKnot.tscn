@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[node name="Knot" type="Node2D"]
+
+[node name="Loop" type="Line2D" parent="."]
+points = PackedVector2Array(-22, 0, -13, 1, -4, -4, 1, -13, 9, -16, 15, -13, 16, -6, 10, -1, -6, 2, -14, 6, -16, 12, -11, 16, -4, 15, 0, 10, 6, 0, 21, 0)
+width = 11.0
+default_color = Color(0.38, 0.08, 0.045, 1)
+joint_mode = 2
+antialiased = true
+
+[node name="Twine" type="Line2D" parent="."]
+points = PackedVector2Array(-22, 0, -13, 1, -4, -4, 1, -13, 9, -16, 15, -13, 16, -6, 10, -1, -6, 2, -14, 6, -16, 12, -11, 16, -4, 15, 0, 10, 6, 0, 21, 0)
+width = 6.0
+default_color = Color(0.80, 0.22, 0.115, 1)
+joint_mode = 2
+antialiased = true
+
+[node name="Cross" type="Line2D" parent="."]
+points = PackedVector2Array(-7, 3, -1, 1, 6, -1)
+width = 5.0
+default_color = Color(0.98, 0.43, 0.25, 1)
+antialiased = true

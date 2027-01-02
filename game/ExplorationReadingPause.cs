@@ -33,6 +33,7 @@ public partial class ExplorationReadingPause : Node
             GetNode<CanvasLayer>("../KitNorthBank/Conversation"),
             GetNode<CanvasLayer>("../NellWages"),
             GetNode<CanvasLayer>("../SquareOrder/Reader"),
+            GetNode<CanvasLayer>("../ShrineBasket/Reader"),
         ];
         foreach (var layer in layers) { layer.VisibilityChanged += Refresh; }
         // Only the list is a reading view; its parent also hosts the always-present Review button.

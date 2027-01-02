@@ -179,8 +179,7 @@ public partial class OpeningRegionSageConsultationInputCoordinator : Node
     private const string LastLoad =
         "My son took a load from the laundry by the stream.\nHis wagon came back without him. It's on the south road.\nTry Redwick, the village east of here. He leaves word at the stall.";
 
-    private const string RedwickReply =
-        "Two knots? I taught him that when he was too small to write.\nIt means ‘I'm safe’. All this time I thought he'd drowned.";
+    private const string RedwickReply = ShrineSignal.OrinReply;
 
     private static bool HeardLastLoad(JournalSnapshot journal, CharacterId orin) =>
         journal.Testimony!.Entries.Any(entry => entry.SpeakerCharacterId == orin && entry.Text == LastLoad);

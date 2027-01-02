@@ -114,6 +114,7 @@ run_check 600 ALLRPCS_KIT_WITNESS_NEWS_CHECK=1 godot --fixed-fps 60 --headless -
 run_check 600 ALLRPCS_NELL_WAGES_CHECK=1 godot --fixed-fps 60 --headless --path "$repository_root/game"
 run_check 900 ALLRPCS_ORIN_WATCH_ORDER_CHECK=1 godot --fixed-fps 60 --headless --path "$repository_root/game"
 run_check 900 ALLRPCS_SQUARE_ORDER_CHECK=1 godot --fixed-fps 60 --headless --path "$repository_root/game"
+run_check 1800 ALLRPCS_SHRINE_SIGNAL_CHECK=1 godot --fixed-fps 60 --headless --path "$repository_root/game"
 run_check 30 ALLRPCS_OPENING_REGION_FIRST_PATIENT_RECOVERY_RESTORATION_CHECK=1 \
     godot --headless --path "$repository_root/game"
 run_check 120 ALLRPCS_OPENING_REGION_REMEDY_PREPARATION_SCENE_CHECK=1 \
